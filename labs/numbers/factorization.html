@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>质因数分解 | MathLab 数学实验室</title>
+  <link rel="icon" href="../../assets/logo.svg">
+  <link rel="stylesheet" href="../../css/home.css">
+  <link rel="stylesheet" href="../../css/numbers.css">
+  <link rel="stylesheet" href="../../css/primes.css">
+  <link rel="stylesheet" href="../../css/factorization.css">
+  <script defer src="factorization-engine.js"></script>
+  <script defer src="factorization.js"></script>
+</head>
+<body id="home">
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="../../index.html#home"><img src="../../assets/logo.svg" alt="">MathLab <span>数学实验室</span></a>
+      <nav aria-label="主导航">
+        <a href="../../index.html#home">首页</a>
+        <a href="index.html" aria-current="true">数论实验室</a>
+        <a href="../../index.html#patterns">数学规律</a>
+        <a href="../../index.html#algorithms">算法实验室</a>
+      </nav>
+      <button disabled aria-label="搜索，暂未开放">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>搜索
+      </button>
+    </div>
+  </header>
+  <main>
+    <div class="hero">
+      <div class="wrap banner">
+        <div>
+          <a href="index.html">数论实验室</a>　/　质因数分解
+          <h1>质因数分解</h1>
+          <p>把整数拆成质数的乘积，再用这些质数搭出新的整数。</p>
+        </div>
+        <div class="array" aria-hidden="true"></div>
+      </div>
+    </div>
+    <div class="wrap content">
+      <div class="row jumps">
+        <a href="#tree">分解树</a><a href="#routes">路径对比</a><a href="#division">短除法与代码</a>
+        <a href="#factory">整数构建工厂</a><a href="#arena">效率竞技场</a><a href="#questions">课堂思考</a>
+      </div>
+      <section class="panel" id="tree">
+        <div class="row"><h2>质因数分解树</h2>
+          <div class="row" id="modes"><button aria-pressed="true">自动分解</button><button aria-pressed="false">自主分解</button></div>
+        </div>
+        <p>能整除一个整数的质数叫作它的质因数。试着拆开蓝色的合数，直到每个末端都变成绿色的质数。</p>
+        <div class="row">
+          <label for="treeN">整数</label><input id="treeN" inputmode="numeric" value="360" aria-describedby="treeError">
+          <small>2～10000</small>
+          <div class="row" id="treeQuick"><button>12</button><button>60</button><button>72</button><button>360</button><button>1024</button><button>9973</button></div>
+        </div>
+        <p role="alert" id="treeError"></p>
+        <div class="row actions">
+          <button id="grow">开始分解</button><button id="undo">撤销上一步</button><button id="restart">重新开始</button>
+          <div class="row keys"><span class="tested">合数</span><span class="checking">当前</span><span class="hit">质数</span></div>
+        </div>
+        <div class="canvas" id="forest" tabindex="0" aria-label="分解树，可滚动查看"></div>
+        <small>树较大时，可在点阵区域内上下或左右滚动。</small>
+        <div id="prompt" role="status"></div><div id="choices" class="row"></div>
+      </section>
+
+      <section class="panel" id="routes">
+        <h2>同一个 60，两条分解路线</h2>
+        <p>选择两种拆法。先看树的形状，再比较排好序的质因数。</p>
+        <div class="workspace">
+          <div><label>路线一　<select id="left"></select></label><div class="canvas" id="first"></div><strong id="sorted1"></strong></div>
+          <div><label>路线二　<select id="right"></select></label><div class="canvas" id="second"></div><strong id="sorted2"></strong></div>
+        </div>
+        <p id="same" role="status"></p>
+        <p><b>算术基本定理</b>　每个大于 1 的整数都能写成质数的乘积。忽略排列顺序，质因数和各自出现的次数都是唯一的。这里的例子帮助我们观察规律，严格证明还需要一般性的推理。</p>
+      </section>
+
+      <section class="panel" id="division">
+        <div class="row"><h2>动态短除法</h2>
+          <select id="method" aria-label="分解算法"><option value="A">A · 基础试除法</option><option value="B">B · 平方根优化法</option></select>
+        </div>
+        <p id="hint"></p>
+        <div class="row">
+          <label for="number">整数</label><input id="number" inputmode="numeric" value="360" aria-describedby="error">
+          <small>2～10000</small>
+          <div class="row" id="quick"><button>12</button><button>60</button><button>72</button><button>360</button><button>1024</button><button>9973</button></div>
+        </div>
+        <p id="error" role="alert"></p>
+        <div class="row actions">
+          <button id="play">开始实验</button><button id="step">单步执行</button><button id="back">上一步</button>
+          <button id="reset">重置</button><button id="finish">直接看结果</button>
+          <label class="row">速度<select id="speed"><option value="0.5">0.5×</option><option selected value="1">1×</option><option value="2">2×</option><option value="5">5×</option><option value="20">20×</option></select></label>
+        </div>
+        <div class="workspace">
+          <div>
+            <div id="ladder"></div>
+            <div id="process"></div>
+            <div id="variables"></div>
+            <p id="extracted"></p>
+            <strong id="answer" role="status"></strong>
+          </div>
+          <div>
+            <div class="row" id="languages"><button aria-pressed="true">C++98</button><button aria-pressed="false">Python</button><button id="copy">复制代码</button></div>
+            <small id="notice" role="status"></small>
+            <pre><code id="code"></code></pre>
+            <p>每次计算 n % i 都计一次，包括让 while 结束的那次。代码按顺序输出各个质因数，最后单独一行输出取模次数。</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="factory">
+        <div class="row"><h2>整数构建工厂</h2><button id="clear">清空</button><button id="random">随机生成</button></div>
+        <p>拖动滑块改变每个质数的指数。指数为 0 时，这一项的值为 1。</p>
+        <div class="workspace">
+          <div id="sliders"></div>
+          <div class="readout">
+            <div id="powers"></div><strong id="product"></strong>
+            <p id="metrics"></p><div id="divisors"></div>
+          </div>
+        </div>
+        <p>一个质数的指数为 e 时，正因数中它的指数可从 0 选到 e，共 e + 1 种选择。把各项的选择数相乘，就得到正因数个数。</p>
+      </section>
+
+      <section class="panel" id="arena">
+        <h2>算法效率竞技场</h2>
+        <div class="row">
+          <label for="large">整数</label><input id="large" inputmode="numeric" value="360" aria-describedby="warning"><small>2～1000000</small>
+          <div class="row" id="samples"><button>12</button><button>360</button><button>9973</button><button>999983</button><button>1000000</button></div>
+        </div>
+        <p id="warning" role="alert"></p><div id="bars" aria-live="polite"></div>
+        <p>两种算法都按实际执行的 % 计数。减少比例 =（A 次数 − B 次数）÷ A 次数。条长按次数线性缩放，极短的条请看数字。</p>
+      </section>
+
+      <section class="panel" id="questions">
+        <h2>课堂思考</h2>
+        <details><summary>为什么质数不能继续进行非平凡因数分解？</summary>质数只有 1 和它自己两个正因数。若能拆成两个都大于 1 的整数，它就有了第三个正因数。</details>
+        <details><summary>为什么不同分解树最终得到的质因数相同？</summary>每次拆分都保持乘积不变。根据算术基本定理，同一整数的质因数及其重数唯一，所以改变的是树的形状和提取顺序。</details>
+        <details><summary>为什么分解程序使用 while 而不是 if？</summary>12 ÷ 2 = 6，6 还能再除以 2。只用一次 if 就换下一个候选数，会漏掉重复的质因数。</details>
+        <details><summary>为什么 n 在分解过程中会不断变小？</summary>只有整除时才更新 n。每次用至少为 2 的质因数去除，得到的商至多是原来的一半。</details>
+        <details><summary>为什么平方根优化结束后，剩余的大于 1 的数字一定是质数？</summary>若余下的是合数，它必有一个不超过其平方根的质因数。但这些候选数都已试过，能整除的也已全部提取，产生矛盾。</details>
+        <details><summary>如何根据质因数分解计算两个数字的最大公约数？</summary>取共同质因数，每个取较小的指数，再相乘。例如 12 = 2² × 3，18 = 2 × 3²，最大公约数为 2 × 3 = 6。没有共同质因数时答案为 1。</details>
+      </section>
+    </div>
+  </main>
+  <footer><div class="wrap"><strong>MathLab 数学实验室</strong>让数学不再抽象，让编程变得直观。</div></footer>
+</body>
+</html>
