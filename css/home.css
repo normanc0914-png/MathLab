@@ -1,0 +1,105 @@
+:root {
+  --ink: #102047;
+  --blue: #215ff9;
+  --muted: #53627c;
+}
+* { box-sizing: border-box }
+body {
+  margin: 0;
+  background: #f5f8ff;
+  color: var(--ink);
+  font: 16px/1.65 Arial, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+}
+a { color: inherit; text-decoration: none }
+h1,h2,h3,p { margin: 0 }
+.wrap { width: min(1160px,90%); margin: auto }
+header { background: white }
+.bar,.brand,nav,button,.explore,.intro,footer .wrap { display: flex; align-items: center }
+.bar { min-height: 76px; gap: 4% }
+.brand { font: bold 26px Arial,sans-serif; letter-spacing: -1px }
+.brand img { width: 39px; margin-right: 10px }
+.brand span { font-size: 17px; letter-spacing: 0; margin-left: 10px }
+nav { margin-left: auto; gap: clamp(20px,3vw,48px); font-weight: 500 }
+nav a { padding: 23px 0; border-bottom: 3px solid transparent }
+nav a:hover,nav [aria-current] { color: var(--blue); border-color: currentColor }
+button,.explore { gap: 10px; border-radius: 10px }
+button { background: #f4f7fc; border: 1px solid #e5eaf4; font: inherit; color: #66758f; padding: 6px 24px 6px 14px }
+button svg,.explore svg { width: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round }
+
+/* 首页横幅 */
+.hero {
+  color: white;
+  background: radial-gradient(ellipse 45% 100% at 74% 52%,#173d94,transparent),linear-gradient(115deg,#071634,#0b2257 70%,#101d4d);
+  position: relative;
+}
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(#89bbff10 1px,transparent 1px),linear-gradient(90deg,#89bbff10 1px,transparent 1px);
+  background-size: 44px 44px;
+  mask-image: linear-gradient(90deg,transparent,#000);
+}
+.intro { position: relative; min-height: 365px; justify-content: space-between }
+.intro img { width: 53%; margin-right: -2% }
+h1 { font-size: clamp(36px,4.55vw,66px); line-height: 1.3; letter-spacing: -.035em }
+em { font-style: normal; color: #55deff; background: linear-gradient(110deg,#54ecff,#719eff); background-clip: text; -webkit-text-fill-color: transparent }
+.intro p { margin: 18px 0 34px; color: #d4e3ff; font-size: clamp(16px,1.42vw,20px) }
+.explore { width: fit-content; background: var(--blue); padding: 13px 28px; gap: 20px; font-size: 17px; font-weight: bold; box-shadow: 0 6px 28px #145aff55 }
+.explore:hover { background: #124dea }
+
+/* 模块 */
+#labs { padding: 44px 0 60px }
+h2 { font-size: 29px; margin-bottom: 24px }
+h2::before { content: ""; display: inline-block; width: 5px; height: 26px; background: var(--blue); vertical-align: -3px; border-radius: 5px; margin-right: 13px }
+.cards { display: grid; grid-template-columns: repeat(4,1fr); gap: 20px }
+article {
+  --accent: #2564ec;
+  --tint: #eaf2ff;
+  background: linear-gradient(155deg,var(--tint),white 52%);
+  border: 1px solid #dfe7f6;
+  border-radius: 20px;
+  padding: 26px;
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  box-shadow: 0 6px 22px #23457e08;
+}
+#patterns { --accent: #7946de; --tint: #f1ecff }
+#algorithms { --accent: #00877d; --tint: #def9f5 }
+#search { --accent: #db620d; --tint: #fff0de }
+article:target { outline: 2px solid var(--accent) }
+article svg { width: 60px; color: var(--accent) }
+h3 { font-size: 22px; margin: 14px 0 7px }
+article p { font-size: 15px; color: var(--muted); margin-bottom: 22px; line-height: 1.8 }
+article span { margin-top: auto; background: var(--tint); color: var(--accent); font-size: 14px; padding: 4px 13px; border-radius: 18px }
+article span::before { content: ""; display: inline-block; width: 6px; height: 6px; margin: 0 7px 2px 0; background: currentColor; border-radius: 50% }
+footer { background: white; border-top: 1px solid #e2eaf8; color: var(--muted); font-size: 14px }
+footer .wrap { justify-content: space-between; padding: 26px 0 }
+
+@media (max-width: 1000px) {
+  .cards { grid-template-columns: repeat(2,1fr) }
+  .bar { flex-wrap: wrap; justify-content: space-between; padding-top: 14px }
+  nav { order: 3; width: 100%; justify-content: space-between }
+  nav a { padding: 12px 0 }
+}
+@media (max-width: 760px) {
+  .intro,footer .wrap { flex-direction: column; text-align: center }
+  .intro { padding-top: 42px }
+  h1 { font-size: min(8.9vw,48px) }
+  .intro p { font-size: min(4vw,17px); margin: 14px 0 22px }
+  .intro img { width: min(95%,400px); margin: 0 }
+  .explore { margin: auto; padding: 10px 22px; font-size: 16px }
+  .brand { font-size: 21px }
+  .brand img { width: 30px; margin-right: 6px }
+  .brand span { font-size: 14px; margin-left: 6px }
+  button { font-size: 13px; padding: 5px 8px; gap: 4px }
+  nav { gap: 0; font-size: min(3.6vw,16px) }
+  #labs { padding: 28px 0 }
+  h2 { font-size: 24px; margin-bottom: 16px }
+  .cards { gap: 14px }
+}
+@media (max-width: 560px) {
+  .cards { grid-template-columns: 1fr }
+  article { padding: 22px }
+}

@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MathLab 数学实验室 | 让数学，看得见。</title>
+  <link rel="icon" href="assets/logo.svg">
+  <link rel="stylesheet" href="css/home.css">
+</head>
+<body id="home">
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="#home"><img src="assets/logo.svg" alt="">MathLab <span>数学实验室</span></a>
+      <nav aria-label="主导航">
+        <a href="#home" aria-current="page">首页</a>
+        <a href="#numbers">数论实验室</a>
+        <a href="#patterns">数学规律</a>
+        <a href="#algorithms">算法实验室</a>
+      </nav>
+      <button disabled aria-label="搜索，暂未开放">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>搜索
+      </button>
+    </div>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="wrap intro">
+        <div>
+          <h1>让数学，<em>看得见。</em></h1>
+          <p>通过互动实验，探索数字、规律与算法的奥秘。</p>
+          <a class="explore" href="#labs">开始探索
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
+          </a>
+        </div>
+        <img src="assets/torus.svg" alt="由相交曲线构成的三维环面">
+      </div>
+    </section>
+    <section id="labs" class="wrap">
+      <h2>探索实验室</h2>
+      <div class="cards">
+        <article id="numbers">
+          <svg viewBox="0 0 64 64" aria-hidden="true">
+            <g transform="rotate(-9 32 32)" fill="currentColor">
+              <rect x="5" y="5" width="25" height="25" rx="6"/><rect x="34" y="5" width="25" height="25" rx="6" opacity=".65"/>
+              <rect x="5" y="34" width="25" height="25" rx="6" opacity=".65"/><rect x="34" y="34" width="25" height="25" rx="6"/>
+              <g fill="white" font-size="18" font-weight="bold"><text x="12" y="24">2</text><text x="41" y="24">3</text><text x="12" y="53">5</text><text x="41" y="53">7</text></g>
+            </g>
+          </svg>
+          <h3>数论实验室</h3>
+          <p>认识质数与合数，从因数和倍数出发，找出最大公约数与最小公倍数。</p>
+          <span>即将开放</span>
+        </article>
+        <article id="patterns">
+          <svg viewBox="0 0 64 64" aria-hidden="true">
+            <path fill="currentColor" opacity=".16" d="M4 12h56v40H4z"/>
+            <g fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M4 12h56v40H4zM39 12v40M39 33h21M52 33v19M52 41h8" opacity=".55"/>
+              <path d="M4 12A35 40 0 0 0 39 52A21 19 0 0 0 60 33A21 21 0 0 0 39 12" stroke-width="3.5" stroke-linejoin="round"/>
+            </g>
+          </svg>
+          <h3>数学规律</h3>
+          <p>观察数列，猜猜下一个数，探索斐波那契数列背后的递推规律。</p>
+          <span>即将开放</span>
+        </article>
+        <article id="algorithms">
+          <svg viewBox="0 0 64 64" fill="currentColor" aria-hidden="true">
+            <rect x="5" y="36" width="11" height="21" rx="3" opacity=".54"/>
+            <rect x="20" y="18" width="11" height="39" rx="3"/>
+            <rect x="35" y="27" width="11" height="30" rx="3" opacity=".7"/>
+            <rect x="50" y="6" width="11" height="51" rx="3"/>
+          </svg>
+          <h3>算法实验室</h3>
+          <p>跟着图示一步步看懂排序、二分查找与枚举的执行过程。</p>
+          <span>即将开放</span>
+        </article>
+        <article id="search">
+          <svg viewBox="0 0 64 64" fill="currentColor" aria-hidden="true">
+            <path d="M12 19 40 9 54 36 27 54 12 19 54 36M40 9 27 54" stroke="currentColor" stroke-width="3" fill="none" opacity=".65"/>
+            <circle cx="12" cy="19" r="8"/><circle cx="40" cy="9" r="7"/><circle cx="54" cy="36" r="8"/><circle cx="27" cy="54" r="8"/>
+          </svg>
+          <h3>搜索实验室</h3>
+          <p>用深度优先搜索（DFS）和广度优先搜索（BFS）走迷宫，初探图论。</p>
+          <span>即将开放</span>
+        </article>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap"><strong>MathLab 数学实验室</strong>让数学不再抽象，让编程变得直观。</div></footer>
+</body>
+</html>
