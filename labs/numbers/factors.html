@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>因数探索 | MathLab 数学实验室</title>
+  <link rel="icon" href="../../assets/logo.svg">
+  <link rel="stylesheet" href="../../css/home.css">
+  <link rel="stylesheet" href="../../css/numbers.css">
+  <script defer src="factors.js"></script>
+</head>
+<body id="home">
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="../../index.html#home"><img src="../../assets/logo.svg" alt="">MathLab <span>数学实验室</span></a>
+      <nav aria-label="主导航">
+        <a href="../../index.html#home">首页</a>
+        <a href="index.html" aria-current="true">数论实验室</a>
+        <a href="../../index.html#patterns">数学规律</a>
+        <a href="../../index.html#algorithms">算法实验室</a>
+      </nav>
+      <button disabled aria-label="搜索，暂未开放">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>搜索
+      </button>
+    </div>
+  </header>
+  <main>
+    <div class="hero">
+      <div class="wrap banner">
+        <div>
+          <a href="index.html">数论实验室</a>　/　因数探索
+          <h1>因数探索</h1>
+          <p>从 1 试到 n，找出所有能整除 n 的数。</p>
+        </div>
+        <div class="array" aria-hidden="true"></div>
+      </div>
+    </div>
+    <div class="wrap content">
+      <section class="panel controls" aria-label="实验控制">
+        <div class="row">
+          <label for="number">实验数字 n</label>
+          <input id="number" inputmode="numeric" value="24" aria-describedby="error range" autocomplete="off">
+          <small id="range">1～100</small>
+          <div class="row" id="quick" aria-label="快捷数字">
+            <button>12</button><button>24</button><button>36</button><button>97</button>
+          </div>
+        </div>
+        <p id="error" role="alert"></p>
+        <div class="row actions">
+          <button id="play">开始实验</button>
+          <button id="step">单步执行</button>
+          <button id="reset">重新开始</button>
+          <label class="row">动画速度
+            <select id="speed">
+              <option value="0.5">0.5×</option>
+              <option value="1" selected>1×</option>
+              <option value="2">2×</option>
+              <option value="4">4×</option>
+            </select>
+          </label>
+        </div>
+      </section>
+      <div class="workspace">
+        <section class="panel">
+          <div class="row"><h2>数字矩阵</h2><span id="progress"></span></div>
+          <div class="row legend"><span>普通数字</span><span>正在检测</span><span>已确认的因数</span></div>
+          <div id="matrix"></div>
+          <div id="process"></div>
+        </section>
+        <section class="panel">
+          <div class="row">
+            <h2>代码同步</h2>
+            <div class="row" id="languages"><button>C++</button><button>Python</button></div>
+          </div>
+          <pre><code id="code"></code></pre>
+          <div id="variables"></div>
+          <p>已发现的因数　<strong id="found"></strong></p>
+        </section>
+      </div>
+      <section class="panel pairing">
+        <div>
+          <h2>因数配对</h2>
+          <p>选择一组因数，看看这些点能排成几行、几列。</p>
+          <div class="row" id="pairs"></div>
+        </div>
+        <figure>
+          <div id="dots" aria-hidden="true"></div>
+          <figcaption id="equation"></figcaption>
+        </figure>
+      </section>
+      <section class="panel">
+        <h2>实验结论</h2>
+        <div id="result" role="status"></div>
+      </section>
+      <section class="panel">
+        <h2>想一想</h2>
+        <details>
+          <summary>为什么因数通常成对出现？</summary>
+          如果 n 除以 a 得到整数 b，那么 a × b = n。比如 24 ÷ 3 = 8，3 和 8 就是一对因数。
+        </details>
+        <details>
+          <summary>为什么完全平方数的正因数个数为奇数？</summary>
+          以 36 为例，6 × 6 中的两个 6 只算一次。其他正因数都能两两配对，所以总数是奇数。
+        </details>
+        <details>
+          <summary>为什么判断质数只需要检查到平方根？</summary>
+          对大于 1 的整数，如果有两个大于 1 的因数相乘得到它，至少有一个不超过它的平方根。否则乘积就会比原数大。因此从 2 检查到平方根（含）就够了。
+        </details>
+        <details>
+          <summary>如何减少寻找因数时的循环次数？</summary>
+          从 i = 1 开始，只要 i × i ≤ n 就继续。每次整除时，同时记下 i 和 n ÷ i，如果两者相等就只记一次。
+        </details>
+      </section>
+
+    </div>
+  </main>
+  <footer><div class="wrap"><strong>MathLab 数学实验室</strong>让数学不再抽象，让编程变得直观。</div></footer>
+</body>
+</html>

@@ -103,3 +103,5 @@ footer .wrap { justify-content: space-between; padding: 26px 0 }
   .cards { grid-template-columns: 1fr }
   article { padding: 22px }
 }
+.enter { margin-top: auto; background: var(--blue); color: white; font-weight: bold; padding: 7px 16px; border-radius: 10px }
+.enter:hover { background: #124dea }
