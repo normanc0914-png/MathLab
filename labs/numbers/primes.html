@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>质数与合数 | MathLab 数学实验室</title>
+  <link rel="icon" href="../../assets/logo.svg">
+  <link rel="stylesheet" href="../../css/home.css">
+  <link rel="stylesheet" href="../../css/numbers.css">
+  <link rel="stylesheet" href="../../css/primes.css">
+  <script defer src="prime-engine.js"></script>
+  <script defer src="primes.js"></script>
+</head>
+<body id="home">
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="../../index.html#home"><img src="../../assets/logo.svg" alt="">MathLab <span>数学实验室</span></a>
+      <nav aria-label="主导航">
+        <a href="../../index.html#home">首页</a>
+        <a href="index.html" aria-current="true">数论实验室</a>
+        <a href="../../index.html#patterns">数学规律</a>
+        <a href="../../index.html#algorithms">算法实验室</a>
+      </nav>
+      <button disabled aria-label="搜索，暂未开放">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>搜索
+      </button>
+    </div>
+  </header>
+  <main>
+    <div class="hero">
+      <div class="wrap banner">
+        <div>
+          <a href="index.html">数论实验室</a>　/　质数与合数
+          <h1>质数与合数</h1>
+          <p>观察质数的位置，再用三种算法比一比，谁能更快得出答案？</p>
+        </div>
+        <div class="array" aria-hidden="true"></div>
+      </div>
+    </div>
+    <div class="wrap content">
+      <div class="row jumps">
+        <a href="#distribution">质数分布</a><a href="#trial">判断动画与代码</a>
+        <a href="#root">平方根原理</a><a href="#arena">效率竞技场</a><a href="#questions">课堂思考</a>
+      </div>
+      <section class="panel" id="distribution">
+        <div class="row">
+          <h2>质数分布探索</h2>
+          <select id="limit" aria-label="统计范围">
+            <option value="50">1～50</option><option selected value="100">1～100</option><option value="200">1～200</option>
+          </select>
+          <select id="mode" aria-label="突出显示">
+            <option value="all">全部展示</option><option value="prime">突出质数</option><option value="composite">突出合数</option>
+          </select>
+        </div>
+        <div class="split">
+          <div id="grid"></div>
+          <aside>
+            <div class="row keys"><span class="prime">质数</span><span class="composite">合数</span><span class="one">特殊数 1</span></div>
+            <div id="stats"></div>
+            <p>质数占比 = 质数个数 ÷ 范围内的整数个数，分母包含 1。</p>
+            <div id="inspect" role="status"></div>
+            <p>点击数字查看正因数。突出质数后，看看除了 2，还有质数出现在偶数列吗？</p>
+          </aside>
+        </div>
+      </section>
+
+      <section class="panel" id="trial">
+        <div class="row">
+          <h2>质数判断动画</h2>
+          <select id="algorithm" aria-label="判断算法">
+            <option value="A">A · 暴力枚举法</option>
+            <option value="B" selected>B · 平方根优化法</option>
+            <option value="C">C · 跳过偶数优化法</option>
+          </select>
+        </div>
+        <p id="hint"></p>
+        <div class="row">
+          <label for="number">n</label><input id="number" value="97" inputmode="numeric" aria-describedby="error">
+          <small>1～1000</small>
+          <div class="row" id="quick"><button>1</button><button>2</button><button>12</button><button>36</button><button>49</button><button>97</button><button>121</button></div>
+        </div>
+        <p id="error" role="alert"></p>
+        <div class="row actions">
+          <button id="play">开始实验</button><button id="step">单步执行</button><button id="reset">重新开始</button>
+          <label class="row">动画速度
+            <select id="speed"><option value="0.5">0.5×</option><option selected value="1">1×</option><option value="2">2×</option><option value="4">4×</option><option value="20">20×</option></select>
+          </label>
+        </div>
+        <div class="workspace">
+          <div>
+            <div class="row keys">
+              <span class="waiting">待检</span><span class="tested">已检</span>
+              <span class="checking">正在检测</span><span class="skip">无需检测</span><span class="hit">找到因数</span>
+            </div>
+            <div id="candidates"></div>
+            <div id="process"></div>
+            <div id="variables"></div>
+            <strong id="answer" role="status"></strong>
+          </div>
+          <div>
+            <div class="row" id="languages">
+              <button aria-pressed="true">C++98</button><button aria-pressed="false">Python</button>
+              <button id="copy">复制代码</button>
+            </div>
+            <small role="status" id="notice"></small>
+            <pre><code id="code"></code></pre>
+            <p>flag 表示目前仍可能是质数。取模结果为 0 时就找到了因数。代码输出两项，第一项为质数标记（1 表示是，0 表示否），第二项为取模次数。</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="root">
+        <div class="row"><h2>为什么只查到平方根？</h2>
+          <div class="row" id="examples"><button>24</button><button>36</button><button>49</button><button>100</button></div>
+        </div>
+        <div id="axis"></div>
+        <div id="pairList" class="row"></div>
+        <p id="proof"></p>
+        <p>把 n 写成 a × b（a ≤ b），就有 a² ≤ a × b = n，所以 a ≤ √n。只要有一对大于 1 的因数，较小的那个一定在界线左侧或正好压在线上。</p>
+        <p>因此循环包含等号。对正整数 i，写成 i ≤ ⌊n / i⌋ 还能避免计算 i × i 时整数溢出。</p>
+      </section>
+
+      <section class="panel" id="arena">
+        <h2>算法效率竞技场</h2>
+        <div class="row">
+          <label for="large">n</label><input id="large" value="97" inputmode="numeric" aria-describedby="warning">
+          <small>1～1,000,000</small>
+          <div class="row" id="samples"><button>97</button><button>100</button><button>9973</button><button>99991</button><button>999983</button></div>
+        </div>
+        <p id="warning" role="alert"></p>
+        <div id="bars" aria-live="polite"></div>
+        <p>每执行一次 % 就计一次，找到因数立即停止。条长与实际次数成正比，极短的条请看数字。减少比例以 A 为基准，基准为 0 时不计算。</p>
+        <p>最坏情况看输入变大时工作量怎样增长。遇到大质数，A 几乎要试遍所有数，B 只试到平方根，C 再跳过大约一半。试试对比 97 和 100。</p>
+      </section>
+
+      <section class="panel" id="questions">
+        <h2>课堂思考</h2>
+        <details><summary>为什么 1 既不是质数也不是合数？</summary>质数恰好有两个不同的正因数，合数有两个以上。1 只有一个正因数，就是它自己。</details>
+        <details><summary>为什么 2 是唯一的偶质数？</summary>2 只有 1 和 2 两个正因数。所有大于 2 的偶数都多了一个正因数 2。</details>
+        <details><summary>为什么只需要检测到平方根？</summary>如果一对因数都大于 √n，它们的乘积就会大于 n。别漏掉 49 = 7 × 7 这种恰好相等的情况。</details>
+        <details><summary>为什么判断 100 可能比判断 97 更快？</summary>试到 2 就能判定 100 是合数。97 是质数，必须把算法规定的候选数都检查完。</details>
+        <details><summary>跳过偶数后，为什么时间复杂度仍然是 O(√n)？</summary>最坏情况下约试 √n / 2 次。输入扩大到四倍，候选数仍大约翻倍。常数因子不改变增长的数量级。</details>
+        <details><summary>如何快速找出 1～10000 中的全部质数？</summary>用埃氏筛法。从 2 开始，把每个质数从平方起的倍数标为合数。处理到 100 后，所有大于 1 且未标记的数就是质数。</details>
+      </section>
+    </div>
+  </main>
+  <footer><div class="wrap"><strong>MathLab 数学实验室</strong>让数学不再抽象，让编程变得直观。</div></footer>
+</body>
+</html>
