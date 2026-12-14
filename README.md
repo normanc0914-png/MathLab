@@ -1,4 +1,4 @@
-# MathLab 数学实验室 · V0.2.2
+# MathLab 数学实验室 · V0.2.3
 
 ## 本地浏览
 解压整个项目，保持目录结构，双击 index.html。网站使用 HTML5、CSS3、原生 JavaScript 和本地 SVG，无需安装依赖或联网。
@@ -13,10 +13,20 @@
 - index.html 提供首页、导航与四张卡片。搜索为禁用占位。
 - css/home.css 定义配色、排版与响应式布局。宽度不超过 560px 时单列，561 至 1000px 时双列，更宽时四列。
 - assets/logo.svg 和 assets/torus.svg 分别是品牌标志与环面插图。
-- labs/numbers/index.html 列出九个数论实验，已开放因数探索、质数与合数，另七项开发中。
+- labs/numbers/index.html 列出九个数论实验，已开放因数探索、质数与合数、质因数分解，另六项开发中。
 - labs/numbers/factors.html 和 factors.js 负责实验界面和算法演示。
 - css/numbers.css 补充数论页面布局与交互状态。
 - labs/numbers/primes.html、primes.js 和 css/primes.css 提供质数实验界面。prime-engine.js 提供判断、动画记录和两种语言的示例代码。
+- labs/numbers/factorization.html、factorization.js 和 css/factorization.css 负责质因数分解交互。factorization-engine.js 提供算法、步骤记录和示例代码。
+
+## V0.2.3 质因数分解
+从数论实验室进入[质因数分解](labs/numbers/factorization.html)。
+
+- 分解树与短除法各自接受 2～10000。自动模式每次提取最小质因数，自主模式点击蓝色叶子选配对，支持撤销。深树可在点阵区滚动。对比两条拆分 60 的路线，观察排序后的质因数和重数。
+- 短除法可单步、回退、调速，也可以直接跳到结果。切换 C++98 和 Python 保留进度，改数或切换算法会重置。代码先逐行输出质因数，最后输出取模次数。
+- 工厂用 BigInt 计算乘积，需支持 BigInt 的现代浏览器。各指数归零时乘积为 1，正因数有 1 个。
+- 竞技场支持 2～1000000，只统计循环中实际执行的取模。A 对每个新候选检查 i ≤ n，B 检查 i ≤ ⌊n / i⌋。两者对已找到的因数都重复试除至失败，包括最后一次失败。B 对循环结束后大于 1 的剩余质数直接记录，不取模。以 12 为例，A 取模 5 次，B 取模 3 次。
+- 在项目根目录用 Node.js 18 或更新版本运行 `node tests/factorization.cjs` 和 `node tests/primes.cjs`。浏览网站本身无需 Node.js。
 
 ## V0.2.2 质数与合数
 进入[质数与合数](labs/numbers/primes.html)，先突出质数，点击数字看正因数。1 单独分类，统计占比时计入分母。分布区使用试除，筛法留待后续实验。

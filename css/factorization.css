@@ -1,0 +1,64 @@
+.panel [hidden] { display: none }
+.panel input:not([type=range]) { width: 100px }
+.panel [role=alert] { color: #b72319 }
+.panel .workspace { margin-top: 20px; grid-template-columns: repeat(2,minmax(0,1fr)) }
+#grow { background: var(--blue); color: white }
+.actions .keys { margin-left: auto }
+.canvas {
+  overflow: auto;
+  max-height: 510px;
+  margin: 18px 0;
+  padding: 18px 0;
+  border-radius: 16px;
+  background: radial-gradient(#d8e5fd 1px,transparent 1px) 0 0 / 18px 18px, #f7faff;
+}
+.branch { position: relative; width: max-content; min-width: 72px; text-align: center }
+.canvas > .branch { margin: auto }
+.branch .node {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  height: 42px;
+  min-width: 54px;
+  margin: 0 5px;
+  border-radius: 13px;
+  font: bold 16px Arial,sans-serif;
+  padding: 0 9px;
+  border: 1px solid #1645bc18;
+  box-shadow: 0 3px 6px #153e8610;
+}
+.branch .node.tested { color: #1648ba; background: #d5e6ff }
+.branch .node.checking { background: #ffdb64; color: #5d4000 }
+.branch button.node { border: 2px solid #5080e8 }
+.fork { display: flex; position: relative; padding-top: 16px }
+.fork > .branch { padding-top: 16px }
+.fork::before, .fork > .branch::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  height: 16px;
+  left: 50%;
+  border-left: 2px solid #80a7ef;
+}
+.fork > .branch::before { width: 50%; border-top: 2px solid #80a7ef; box-sizing: border-box }
+.fork > .branch:last-child::before { left: 0; border-left: 0; border-right: 2px solid #80a7ef }
+#prompt, #same, #routes strong { color: #174dbb; font-weight: bold }
+#choices:not(:empty) { margin-top: 12px }
+#sliders label { display: flex; align-items: center; gap: 12px; margin: 6px 0 }
+#sliders b, #sliders output { width: 32px; text-align: center; font-weight: bold }
+#sliders input { flex: 1; min-width: 0; padding: 0; accent-color: var(--blue) }
+.readout { background: #eff5ff; border-radius: 16px; padding: 20px; align-self: center; overflow-wrap: anywhere }
+#product { color: var(--blue); font-size: clamp(19px,2vw,28px) }
+#ladder { width: max-content; margin: auto; font: bold 19px/1.6 Consolas,monospace; text-align: right }
+#ladder div { display: flex }
+#ladder b { width: 82px; padding-right: 12px; color: #007454 }
+#ladder span, #ladder strong { width: 92px; padding-right: 12px }
+#ladder span { border-left: 2px solid var(--ink); border-bottom: 2px solid var(--ink) }
+#ladder strong { color: var(--blue) }
+#division pre { margin-bottom: 6px }
+@media (max-width: 900px) {
+  .panel .workspace { grid-template-columns: minmax(0,1fr) }
+  .actions .keys { margin-left: 0 }
+  .branch { min-width: 54px }
+  .branch .node { min-width: 44px; font-size: 14px }
+}
