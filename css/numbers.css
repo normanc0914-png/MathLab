@@ -1,0 +1,88 @@
+.banner, .row { display: flex; align-items: center; flex-wrap: wrap; gap: 10px }
+.banner { position: relative; justify-content: space-between; padding: 26px 0 32px; color: #cee1ff }
+.banner a:hover { text-decoration: underline }
+.banner h1 { font-size: 36px; color: white; margin: 6px 0 }
+.array {
+  width: 252px;
+  height: 112px;
+  background: linear-gradient(120deg,#57eaff,#7799ff);
+  mask: radial-gradient(circle,#000 6px,transparent 7px) 0 0 / 28px 28px;
+}
+.content { padding: 28px 0 52px }
+.topics, .workspace, .pairing { display: grid; gap: 20px }
+.topics { grid-template-columns: repeat(3,1fr) }
+.topic, .panel {
+  background: white;
+  border: 1px solid #dfe7f6;
+  border-radius: 18px;
+  padding: 24px;
+  box-shadow: 0 6px 22px #23457e08;
+  min-width: 0;
+}
+.topic b { display: inline-block; padding: 7px 14px; color: #414fb0; background: #eff2ff; border-radius: 10px }
+.topic span { float: right; font-size: 14px; color: var(--muted); margin-top: 7px }
+.topic p, .panel p, small, #progress { color: var(--muted) }
+a.topic { background: linear-gradient(130deg,#e1efff,white); border-color: #88baff }
+a.topic span, #found { color: var(--blue); font-weight: bold }
+a.topic:hover { border-color: var(--blue) }
+a.topic b, .panel button[aria-pressed=true], #play { background: var(--blue); color: white; border-color: var(--blue) }
+
+.workspace { grid-template-columns: 1.2fr 1fr }
+.content > * + :is(.workspace,.panel) { margin-top: 20px }
+.panel h2 { margin: 0 auto 0 0; font-size: 21px }
+.panel h2::before { height: 20px; margin-right: 9px }
+.panel button, input, select {
+  font: inherit;
+  color: var(--ink);
+  border: 1px solid #cedaf0;
+  background: #f6f9ff;
+  border-radius: 10px;
+  padding: 6px 13px;
+  min-height: 42px;
+}
+.panel button, select, summary { cursor: pointer }
+.panel button:hover:enabled { border-color: var(--blue); filter: brightness(.96) }
+.panel button:disabled { cursor: default; opacity: .55 }
+input { width: 82px; text-align: center; background: white }
+input[aria-invalid=true] { border-color: #c13121 }
+#error { color: #b72319 }
+.actions { margin-top: 16px }
+.actions label { margin-left: auto }
+.legend { font-size: 14px; margin: 16px 0; color: var(--muted) }
+.legend span::before { content: ""; display: inline-block; width: 12px; height: 12px; margin-right: 6px; border-radius: 3px }
+#matrix { display: grid; grid-template-columns: repeat(8,1fr); gap: 7px }
+#matrix span { display: grid; place-items: center; min-height: 42px; border-radius: 9px; font-weight: bold }
+#matrix span, .legend span::before { background: #ebf0f7 }
+#matrix .current, .legend span:nth-child(2)::before { background: #ffd956; color: #603d00 }
+#matrix .factor, .legend span:last-child::before { background: #adf1d2; color: #005b42 }
+#process, #variables { margin: 16px 0 8px; font-weight: bold; font-variant-numeric: tabular-nums }
+#process { background: #edf5ff; padding: 12px; border-radius: 10px }
+pre { background: #0b1e42; color: #d8ebff; padding: 14px 0; border-radius: 12px; overflow: auto; font: 14px/1.7 Consolas, monospace }
+code span { display: block; padding: 0 12px; border-left: 3px solid transparent }
+code .active { background: #304778; border-color: #ffd956; color: #ffea96 }
+.pairing { grid-template-columns: 1fr 1fr; align-items: center }
+.pairing p, #result, #pairs { margin-top: 14px }
+figure { min-width: 0; margin: 0; text-align: center; color: var(--blue); font-weight: bold }
+#dots { display: grid; max-width: 100%; margin: 10px auto; grid-template-columns: repeat(var(--cols),1fr); width: calc(var(--cols) * 24px) }
+#dots i { aspect-ratio: 1; background: radial-gradient(circle,#306fff 51%,transparent 54%) }
+figcaption { margin-top: 12px }
+details { border-top: 1px solid #e3eaf8; margin-top: 14px; padding-top: 12px; color: var(--muted) }
+summary { color: var(--ink); font-weight: bold }
+@media (max-width: 960px) {
+  .topics { grid-template-columns: repeat(2,1fr) }
+  .workspace { grid-template-columns: 1fr }
+}
+@media (max-width: 700px) {
+  .array { display: none }
+  .topics, .pairing { grid-template-columns: 1fr }
+  .panel { padding: 16px }
+  .panel button, select { font-size: 14px; padding: 6px 9px }
+  .actions label { margin-left: 0 }
+  .row { gap: 7px }
+  .legend { font-size: 12px }
+  #matrix { grid-template-columns: repeat(6,1fr); gap: 5px }
+  #matrix span { min-height: 34px }
+  pre { font-size: clamp(10px,3vw,14px) }
+  code span { padding: 0 4px }
+  .panel h2 { font-size: 18px }
+}
