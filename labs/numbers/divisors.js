@@ -1,7 +1,6 @@
 'use strict';
 (() => {
 const seq = end => Array.from({length:end+1},(_,i) => i);
-const power = (p,e) => p + String(e).replace(/\d/g,d => '⁰¹²³⁴⁵⁶⁷⁸⁹'[d]);
 const expression = list => list.map(([p,e]) => power(p,e)).join(' × ') || '1';
 const vector = (ps,es) => expression(ps.map((p,i) => [p,es[i]]));
 const options = list => list.map(x => '<option>'+x+'</option>').join('');
@@ -151,11 +150,6 @@ rangeInput('formula',1,1000000,[1,6,28,36,360,1000000],n=>{
   $('perfect').textContent = n+(sum-n===n?' 是':' 不是')+'完美数。';
 },36,'整数 n');
 
-function bars(labels,values,log=false) {
-  const scale = x => log ? Math.log1p(x) : x;
-  const top = scale(Math.max(...values)) || 1;
-  return labels.map((s,k)=>'<div class="band"><span>'+s+'</span><i style="width:'+100*scale(values[k])/top+'%"></i><b>'+values[k]+'</b></div>').join('');
-}
 rangeInput('heatmap',1,500,[50,100,200,500],n=>{
   clear('leaders','tiles','distribution','tileInfo','amount');
   $('amount').onchange = $('spot').onchange = null;

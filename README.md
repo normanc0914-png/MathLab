@@ -1,4 +1,4 @@
-# MathLab 数学实验室 · V0.2.8
+# MathLab 数学实验室 · V0.2.9
 
 ## 本地浏览
 解压整个项目，保持目录结构，双击 index.html。网站使用 HTML5、CSS3、原生 JavaScript 和本地 SVG，无需安装依赖或联网。
@@ -13,7 +13,7 @@
 - index.html 提供首页、导航与四张卡片。搜索为禁用占位。
 - css/home.css 定义配色、排版与响应式布局。宽度不超过 560px 时单列，561 至 1000px 时双列，更宽时四列。
 - assets/logo.svg 和 assets/torus.svg 分别是品牌标志与环面插图。
-- labs/numbers/index.html 列出九个数论实验，已开放因数探索、质数与合数、质因数分解、最大公约数、最小公倍数、埃氏筛法、线性筛法、约数统计，快速幂开发中。
+- labs/numbers/index.html 列出九个数论实验，已开放因数探索、质数与合数、质因数分解、最大公约数、最小公倍数、埃氏筛法、线性筛法、约数统计、快速幂。
 - labs/numbers/factors.html 和 factors.js 负责实验界面和算法演示。
 - css/numbers.css 补充数论页面布局与交互状态。
 - labs/numbers/primes.html、primes.js 和 css/primes.css 提供质数实验界面。prime-engine.js 提供判断、动画记录和两种语言的示例代码。
@@ -27,6 +27,19 @@
 - labs/numbers/linear.html、linear.js、linear-engine.js、linear-code.js 和 css/linear.css 提供线性筛实验。两种筛法通过 sieve-view.js 共用输入、矩阵渲染、来源查询和分批执行逻辑，通过 number-controls.js 共用播放控制。
 
 - labs/numbers/divisors.html、divisors.js 与 css/divisors.css 提供约数统计页面。combination-grid.js 接收行列标签、单元格取值与选择回调。divisor-engine.js 与 divisor-code.js 分别提供计算步骤和示例源码。
+
+- labs/numbers/power.html、power.js、css/power.css 提供快速幂页面。power-engine.js 记录步骤并统计操作，power-code.js 生成示例，power-tools.js 提供增长图与二进制积木。number-display.js 与约数统计共用幂次排版和操作次数柱状图。
+
+## V0.2.9 快速幂
+
+进入[快速幂](labs/numbers/power.html)。先在纯数学模式拼出 13 = 8 + 4 + 1，沿平方倍增图找到对应的三个节点。取消纯数学模式后，可以逐语句或按整轮观察 2¹³，在每个轮次边界核对循环不变量。
+
+- 增长图支持底数 1～10、指数 0～12。二进制积木与平方倍增共用 0～255 的目标指数，切换积木会复用同一底数已生成的幂。倍增图至少画到 16 次方，含备用节点。
+- 模拟器支持底数 0～100、指数 0～255。循环版从 1 累乘，跳过最后的无用平方。递归版在指数为 0 或 1 时直接返回。程序采用空乘积约定，0⁰ 返回 1。
+- 竞技场支持指数 0～1,000,000,000。到 1,000 为止使用底数 2 实测，之后用二进制位数和 1 的个数推算。对数坐标使用 log(1 + 次数)。
+- 模幂实验三个输入各支持最多 60 位十进制整数，模数须为正。余数图最多观察 32 项，未检测到重复时不推断周期。普通连乘按页展示，每页独立定位。
+- 程序演示沿用模拟器输入范围。C++98 示例采用 long 的保守安全界限，普通乘方结果最多 2,147,483,647，模幂示例的模数最多 46,340。更大普通幂可切换到 Python。
+- 根目录运行 `node tests/power.cjs` 验证乘方结果、模幂、指数拆分、递归调用、轮次边界不变量和计数公式。
 
 ## V0.2.8 约数统计
 
