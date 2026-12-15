@@ -1,4 +1,4 @@
-# MathLab 数学实验室 · V0.2.3
+# MathLab 数学实验室 · V0.2.4
 
 ## 本地浏览
 解压整个项目，保持目录结构，双击 index.html。网站使用 HTML5、CSS3、原生 JavaScript 和本地 SVG，无需安装依赖或联网。
@@ -13,11 +13,22 @@
 - index.html 提供首页、导航与四张卡片。搜索为禁用占位。
 - css/home.css 定义配色、排版与响应式布局。宽度不超过 560px 时单列，561 至 1000px 时双列，更宽时四列。
 - assets/logo.svg 和 assets/torus.svg 分别是品牌标志与环面插图。
-- labs/numbers/index.html 列出九个数论实验，已开放因数探索、质数与合数、质因数分解，另六项开发中。
+- labs/numbers/index.html 列出九个数论实验，已开放因数探索、质数与合数、质因数分解、最大公约数，另五项开发中。
 - labs/numbers/factors.html 和 factors.js 负责实验界面和算法演示。
 - css/numbers.css 补充数论页面布局与交互状态。
 - labs/numbers/primes.html、primes.js 和 css/primes.css 提供质数实验界面。prime-engine.js 提供判断、动画记录和两种语言的示例代码。
 - labs/numbers/factorization.html、factorization.js 和 css/factorization.css 负责质因数分解交互。factorization-engine.js 提供算法、步骤记录和示例代码。
+
+- labs/numbers/gcd.html、gcd.js、css/gcd.css 提供最大公约数实验。gcd-engine.js 负责算法和几何步骤，gcd-code.js 提供两种语言的代码，复用 factorization-engine.js。
+
+## V0.2.4 最大公约数
+打开[最大公约数](labs/numbers/gcd.html)，输入均为正整数。算法内部允许余数变为 0。
+
+- 先按块切割 48 × 18，再改为整轮重试。每轮以短边为正方形边长，余数为零时可切换统一地砖。验证边长 6、地砖 24 块。切换模式或数字将重置实验。细小方块可放大滚动查看。
+- 比较 1～200 内两数的因数集合，或对 1～10000 的数演示质因数指数取小。用 8 和 9 检查互质，用 72 和 120 检查共同质因数。
+- 更相减损、竞技场和三个应用支持 1～1000000。长减法自动分批，手动步进仍每次只减一次。竞技场分别统计取模、两数相减、质因数配对比较、核心循环体执行次数。B 包含双方分解的内外循环与双指针匹配，A 包含短路判断。运算次数不能直接换算成耗时。
+- 代码实验支持 1～10000，默认逐行执行辗转相除。切换语言保留步骤，切换算法或输入会重置。历史显示最近 100 步，可回退。递归版本展示调用和逐层返回。
+- 用 Node.js 18 或更新版本运行 `node tests/gcd.cjs`，检查交换输入、真实计数、递归栈及全部 10000 个矩形的面积和地砖数。
 
 ## V0.2.3 质因数分解
 从数论实验室进入[质因数分解](labs/numbers/factorization.html)。

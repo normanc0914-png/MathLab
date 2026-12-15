@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>最大公约数 | MathLab 数学实验室</title>
+  <link rel="icon" href="../../assets/logo.svg">
+  <link rel="stylesheet" href="../../css/home.css">
+  <link rel="stylesheet" href="../../css/numbers.css">
+  <link rel="stylesheet" href="../../css/primes.css">
+  <link rel="stylesheet" href="../../css/gcd.css">
+  <script defer src="gcd-engine.js"></script>
+  <script defer src="gcd-code.js"></script>
+  <script defer src="factorization-engine.js"></script>
+  <script defer src="gcd.js"></script>
+</head>
+<body id="home">
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="../../index.html#home"><img src="../../assets/logo.svg" alt="">MathLab <span>数学实验室</span></a>
+      <nav aria-label="主导航">
+        <a href="../../index.html#home">首页</a>
+        <a href="index.html" aria-current="true">数论实验室</a>
+        <a href="../../index.html#patterns">数学规律</a>
+        <a href="../../index.html#algorithms">算法实验室</a>
+      </nav>
+      <button disabled aria-label="搜索，暂未开放">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>搜索
+      </button>
+    </div>
+  </header>
+  <main>
+    <div class="hero">
+      <div class="wrap banner">
+        <div>
+          <a href="index.html">数论实验室</a>　/　最大公约数
+          <h1>最大公约数</h1>
+          <p>一块矩形地面，能用多大的正方形地砖恰好铺满？</p>
+        </div>
+        <div class="array" aria-hidden="true"></div>
+      </div>
+    </div>
+    <div class="wrap content">
+      <div class="row jumps">
+        <a href="#cut">矩形切割</a><a href="#proof">辗转相除</a><a href="#sets">公因数</a>
+        <a href="#powers">质因数分解</a><a href="#subtract">更相减损</a><a href="#arena">效率竞技场</a>
+        <a href="#program">代码实验</a><a href="#uses">实际应用</a><a href="#questions">课堂思考</a>
+      </div>
+      <section class="panel" id="cut">
+        <div class="row"><h2>欧几里得矩形切割</h2>
+          <select id="unit" aria-label="切割方式"><option value="one">逐块切割</option><option value="round">整轮切割</option></select>
+        </div>
+        <div class="inputs"></div>
+        <div class="controls"></div>
+        <div class="workspace geometry">
+          <div class="board">
+            <div id="dimensions"></div>
+            <div id="viewport" tabindex="0" aria-label="放大后可滚动查看">
+              <svg id="drawing" role="img" aria-label="矩形切割图"></svg>
+            </div>
+            <div id="caption"></div>
+            <label>图形缩放 <select id="zoom" aria-label="图形缩放"><option value="1">适应窗口</option><option value="2">2×</option><option value="5">5×</option><option value="10">10×</option><option value="20">20×</option></select></label>
+          </div>
+          <div>
+            <div class="row"><b>切割记录</b><button id="tile" disabled>统一地砖</button></div>
+            <div id="rounds"></div>
+            <div id="summary" role="status"></div>
+          </div>
+        </div>
+        <p>沿长边连续切下以短边为边长的正方形。商是本轮能切的块数，余数是切完这轮后剩下的长度。完成后切换到统一地砖，看看最后的边长怎样铺满原图。小方块可放大后滚动查看。</p>
+      </section>
+      <section class="panel" id="proof">
+        <h2>为什么辗转相除有效？</h2>
+        <div class="note" id="example"></div>
+        <p><b>几何直观</b>　每切下一块正方形，长边就少一个短边。把整轮切割合在一起，就是带余除法。</p>
+        <p><b>数学证明</b>　设 a = bq + r，0 ≤ r &lt; b。如果 d 同时整除 a 和 b，就整除 r = a − bq。反过来，若 d 同时整除 b 和 r，也就整除 a = bq + r。因此两对数的公因数集合完全相同。</p>
+        <strong>gcd(a, b) = gcd(b, a % b)</strong>
+        <p>每轮的新除数 r 都比原除数 b 小，非负整数不能无限下降，所以最终余数为 0。此时 b 整除 a，最后一个非零除数 b 就是最大公约数。这里 gcd(b, 0) = b 是算法内部的终止情形，b &gt; 0。</p>
+      </section>
+      <section class="panel" id="sets">
+        <h2>公因数探索</h2>
+        <div class="inputs"></div>
+        <div id="lists"></div><div id="venn"></div><div id="common" class="note"></div>
+        <p>同时整除两个整数的正整数叫作公因数。其中最大的一个是最大公约数。若唯一的公因数是 1，就称这两个数互质。</p>
+      </section>
+      <section class="panel" id="powers">
+        <h2>取共同质因数的较小指数</h2>
+        <div class="inputs"></div><div id="decomposition"></div>
+        <div id="blocks"></div><div class="controls"></div><div id="formula" class="note"></div>
+        <p>每个方块代表一个质因数，绿色表示两边都能拿出的部分。缺少的质因数按指数 0 处理，1 的质因数列表为空。</p>
+        <p>把两边的质因数对齐，若 A = ∏ pᵢ<sup>αᵢ</sup>，B = ∏ pᵢ<sup>βᵢ</sup>，则 gcd(A,B) = ∏ pᵢ<sup>min(αᵢ, βᵢ)</sup>。指数再大就不能同时整除两边。</p>
+      </section>
+      <section class="panel" id="subtract">
+        <h2>更相减损术</h2>
+        <div class="inputs"></div><div id="segments"></div><div class="controls"></div>
+        <div id="difference" class="note"></div>
+        <p>若 a &gt; b，公因数能整除 a − b 和 b。反过来，能整除差与 b 的数也整除它们的和 a。因此每次相减都保留最大公约数。两数相等时，这个数就是答案。</p>
+        <p>例如 48 − 18 − 18 = 12，一次 48 % 18 就能得到相同的余数。若能整除，减法在两数相等时停下，取模则直接得到 0。长序列自动播放会合并连续减法，单步仍只减一次。</p>
+      </section>
+      <section id="arena" class="panel">
+        <h2>算法效率竞技场</h2>
+        <div class="inputs"></div>
+        <div class="row">
+          <select id="metric" aria-label="统计指标"><option value="mods">取模次数</option><option value="subs">减法次数</option><option value="matches">质因数比较次数</option><option value="loops">核心循环次数</option></select>
+          <select id="scale" aria-label="坐标"><option value="linear">普通坐标</option><option value="log">对数坐标 ln(1 + 次数)</option></select>
+        </div>
+        <div id="bars"></div><div id="agreement" class="note"></div>
+        <p>令 N 为较大输入。条长仅比较所选操作的次数，不代表实际运行时间。减法只计两数求差，循环计进入核心循环体的次数，不计下标更新和界面绘制。对数坐标用 ln(1 + 次数)，零次仍为零。</p>
+        <details><summary>怎样统计短路和分解操作？</summary>A 从较小数倒数，只有第一个数能整除时才计算第二次取模。B 两个数都做平方根试除，计入退出内层循环的失败取模，随后用双指针逐对比较质因数。每对算一次比较；循环包括两次分解的外层、内层和匹配循环。</details>
+      </section>
+      <section class="panel" id="program">
+        <div class="row"><h2>代码与变量同步</h2>
+          <select id="method" aria-label="代码算法"><option value="D">辗转相除 · 循环</option><option value="R">辗转相除 · 递归</option><option value="A">逆向枚举</option><option value="B">质因数分解</option><option value="C">更相减损术</option></select>
+        </div>
+        <div class="inputs"></div><div class="controls"></div>
+        <div class="workspace">
+          <div><div class="row" id="languages"><button aria-pressed="true">C++98</button><button aria-pressed="false">Python</button><button id="copy">复制代码</button></div>
+            <small id="notice" role="status"></small><pre><code id="code"></code></pre>
+          </div>
+          <div><div class="note" id="watch"></div><div id="stack"></div><h3>执行历史</h3><div id="history"></div></div>
+        </div>
+      </section>
+      <section class="panel" id="uses">
+        <h2>生活中的最大公约数</h2>
+        <div id="tiles"><h3>地砖铺设</h3><div class="inputs"></div><div class="note"></div></div>
+        <div id="groups"><h3>物品分组</h3><div class="inputs"></div><div class="note"></div></div>
+        <div id="fraction"><h3>分数约分</h3><div class="inputs"></div><div class="note"></div></div>
+      </section>
+      <section class="panel" id="questions">
+        <h2>课堂思考</h2>
+        <details><summary>两个合数是否可能互质？</summary>可以。8 和 9 都是合数，却只有 1 这个公因数。</details>
+        <details><summary>两个整数相等时，最大公约数是多少？</summary>对相等的正整数，答案就是这个数本身，它能整除两边且没有更大的正因数。</details>
+        <details><summary>一个数是另一个数的倍数时呢？</summary>较小数整除较大数，因此它就是最大公约数。</details>
+        <details><summary>为什么取较小的指数？</summary>公因数中每个质因数的个数不能比任意一边更多。每项都取允许的最大值，乘积才最大。</details>
+        <details><summary>为什么更相减损术不会改变最大公约数？</summary>同时整除两个数就能整除它们的差，同时整除差和较小数又能整除它们的和。公因数集合不变。</details>
+        <details><summary>为什么一次取模可以代替多次减法？</summary>a = bq + r，所以从 a 连减 q 次 b 就得到 r。整除时，减到相等即可提前停止。</details>
+        <details><summary>为什么辗转相除法一定能够结束？</summary>每次非零余数都严格小于上一次的除数。正整数不可能无限递减。</details>
+        <details><summary>为什么相邻斐波那契数需要较多轮？</summary>除最后一步外，较大数除以较小数的商通常是 1，余数是前一个斐波那契数。每轮只向前退一项，试试 55 和 34。</details>
+        <details><summary>最大公约数与最小公倍数有什么关系？</summary>正整数满足 gcd(a,b) × lcm(a,b) = a × b。对每个质因数，较小指数与较大指数的和等于原来两个指数的和。</details>
+      </section>
+    </div>
+  </main>
+  <footer><div class="wrap"><strong>MathLab 数学实验室</strong>让数学不再抽象，让编程变得直观。</div></footer>
+</body>
+</html>
