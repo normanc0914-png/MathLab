@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>线性筛法 | MathLab 数学实验室</title>
+  <link rel="icon" href="../../assets/logo.svg">
+  <link rel="stylesheet" href="../../css/home.css">
+  <link rel="stylesheet" href="../../css/numbers.css">
+  <link rel="stylesheet" href="../../css/primes.css">
+  <link rel="stylesheet" href="../../css/gcd.css">
+  <link rel="stylesheet" href="../../css/sieve.css">
+  <link rel="stylesheet" href="../../css/linear.css">
+  <script defer src="number-controls.js"></script>
+  <script defer src="sieve-engine.js"></script>
+  <script defer src="number-matrix.js"></script>
+  <script defer src="factorization-engine.js"></script>
+  <script defer src="sieve-code.js"></script>
+  <script defer src="sieve-view.js"></script>
+  <script defer src="linear-engine.js"></script>
+  <script defer src="linear-code.js"></script>
+  <script defer src="linear.js"></script>
+</head>
+<body id="home">
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="../../index.html#home"><img src="../../assets/logo.svg" alt="">MathLab <span>数学实验室</span></a>
+      <nav aria-label="主导航">
+        <a href="../../index.html#home">首页</a>
+        <a href="index.html" aria-current="true">数论实验室</a>
+        <a href="../../index.html#patterns">数学规律</a>
+        <a href="../../index.html#algorithms">算法实验室</a>
+      </nav>
+      <button disabled aria-label="搜索，暂未开放">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>搜索
+      </button>
+    </div>
+  </header>
+  <main>
+    <div class="hero">
+      <div class="wrap banner">
+        <div>
+          <a href="index.html">数论实验室</a>　/　线性筛法
+          <h1>线性筛法</h1>
+          <p>每个合数只划一次。沿着乘法关系，找到它唯一的最小质因数。</p>
+        </div>
+        <div class="array" aria-hidden="true"></div>
+      </div>
+    </div>
+    <div class="wrap content">
+      <div class="row jumps">
+        <a href="#owner">唯一负责人</a><a href="#factory">线性筛选</a><a href="#stop">停止原理</a>
+        <a href="#dual">双筛对比</a><a href="#arena" class="coding">效率竞技场</a>
+        <a href="#program" class="coding">程序执行</a><a href="#database">最小质因数</a>
+        <a href="#questions">思考题</a><label><input type="checkbox" id="mathOnly"> 纯数学模式</label>
+      </div>
+      <section class="panel" id="owner">
+        <h2>合数的唯一负责人</h2>
+        <div class="range"></div>
+        <div id="ownerInfo"></div>
+        <div class="workspace" id="paths"></div>
+        <p>优化埃氏筛从 p² 起步，因此只有满足 p² ≤ m 且能整除 m 的质数 p 会标记 m。线性筛（欧拉筛）把这项任务只交给最小的那一个。</p>
+        <p>1 既不是质数也不是合数，没有最小质因数。质数的最小质因数是它自己，不会被划去。</p>
+      </section>
+      <section class="panel" id="factory">
+        <div class="row"><h2>线性筛选工厂</h2>
+          <select id="pace" aria-label="步进方式"><option value="singles">逐次标记</option><option value="rounds">整轮执行</option><option value="frames">逐语句</option></select>
+        </div>
+        <div class="range"></div><div class="controls"></div>
+        <div class="row legendKeys"><span>· 待确认</span><span class="yes">质 已发现</span><span class="no">× 合数</span><span class="examine">查 外层数字</span><span class="target">标 当前生成</span><span class="special">非 数字 1</span></div>
+        <div class="factoryLayout">
+          <div class="matrix" id="factoryGrid"></div>
+          <aside>
+            <div class="note" id="event"></div><div id="stats"></div>
+            <div class="coding" id="values"></div>
+            <h3>已发现的质数</h3><div id="primes"></div>
+          </aside>
+        </div>
+        <div class="note" id="inspect"></div>
+        <p>每轮取一个外层数字，按顺序乘以质数表中的数。乘积超出上限就不生成；遇到第一个能整除外层数字的质数，生成乘积后立即停止。点击格子查看唯一来源。若索引到达表长，遍历也会结束。这里先加入新质数，所以正常运行时会先遇到越界或整除。</p>
+        <p id="lastStop"></p>
+      </section>
+      <section class="panel" id="stop">
+        <div class="row"><h2>为什么在这里停下？</h2><label><input type="checkbox" id="hypothesis"> 查看假想的后续操作</label></div>
+        <div class="row" id="examples"></div><div id="stopInfo" class="note"></div>
+        <div class="row" id="experiments"></div><div id="counter"></div>
+        <p><b>越界停止</b>　若 p &gt; ⌊n / i⌋，乘积已经超过 n，更大的质数也不用试。这一步在生成之前。例如 n = 20，i = 12 时，连 12 × 2 都不能写入。</p>
+        <p><b>整除停止</b>　当 p 是第一个整除 i 的质数时，先生成 i × p 再停止。换成更大的质数后，乘积的最小质因数仍是 p，继续生成会造成重复。</p>
+        <details open><summary>数学证明 · 不重复，也不遗漏</summary>
+          <p>唯一性：对外层数 i，令 q 为它的最小质因数。每个真正生成的 i × p 都满足 p ≤ q，所以 p 必是乘积的最小质因数。给定合数 m，p 唯一确定，i = m ÷ p 也唯一。</p>
+          <p>完整性：取任意合数 m ≤ n，设 p 是其最小质因数，i = m ÷ p。i 的质因数也整除 m，因此都不小于 p，且 i ≥ p。轮到 i 时 p 已在质数表中，所有更小的质数都不能让这一轮因整除而停止，乘积也不会提前越界，故必能生成 m。按 i 从小到大，任何合数在轮到自己前就已被较小的 i 标记，未被标记的数确实是质数。</p>
+        </details>
+      </section>
+      <section class="panel" id="dual">
+        <div class="row"><h2>双筛同步对比</h2><label><input type="checkbox" id="heatMode" checked> 标记次数热力图</label></div>
+        <div class="range"></div><div class="controls"></div>
+        <p>每一侧沿自己的标记记录前进。热力图中 +数字表示累计标记次数，· 表示尚未标记，质表示已确认的质数。点击同一个数字比较两侧来源。</p>
+        <div class="workspace">
+          <div><div class="row"><h3>优化埃氏筛</h3><button id="stepE">左侧单步</button></div><strong id="countE"></strong><div class="matrix" id="gridE"></div></div>
+          <div><div class="row"><h3>线性筛</h3><button id="stepL">右侧单步</button></div><strong id="countL"></strong><div class="matrix" id="gridL"></div></div>
+        </div>
+        <div id="dualSources" class="note"></div><p id="equal" role="status"></p>
+      </section>
+      <section class="panel coding" id="arena">
+        <h2>算法效率竞技场</h2><div class="range"></div>
+        <div class="row"><select id="metric" aria-label="统计指标">
+          <option value="marks">标记尝试</option><option value="first">首次标记</option><option value="repeats">重复标记</option>
+          <option value="mods">取模次数</option><option value="inner">内层迭代</option><option value="bytes">辅助数组字节数</option>
+        </select><select id="scale" aria-label="坐标"><option value="linear">普通坐标</option><option value="log">对数坐标 ln(1 + 次数)</option></select></div>
+        <div id="bars"></div><div class="note" id="agreement" role="status"></div>
+        <p>内层迭代统计进入循环体的次数，包含越界后立即停止的那一次。辅助空间只计实际分配的工作数组，不计公共输出和界面。线性筛使用每项 1 字节的标记数组和每项 4 字节的质数表，竞技场不启用最小质因数表。</p>
+        <p>线性筛每个合数只生成一次，每轮外层循环最多额外发生一次越界停止检查，所以时间复杂度是 O(n)。取模、写入与比较的成本不同，次数不能直接换算成运行时间。实际运行中，线性筛不一定快于优化埃氏筛。</p>
+      </section>
+      <section class="panel coding" id="program">
+        <div class="row"><h2>程序执行可视化</h2><select id="algorithm" aria-label="演示算法"><option value="linear">线性筛法</option><option value="square">优化埃氏筛法</option></select></div>
+        <div class="range"></div><div class="controls"></div>
+        <div class="workspace">
+          <div><div class="row" id="languages"><button aria-pressed="true">C++98</button><button aria-pressed="false">Python</button><button id="copy">复制代码</button></div>
+            <small id="notice" role="status"></small><pre><code id="code"></code></pre>
+          </div>
+          <div><div class="note" id="watch"></div><div id="variables"></div><div id="codeTable"></div>
+            <div class="matrix" id="codeGrid"></div><h3>执行历史</h3><div id="history"></div>
+          </div>
+        </div>
+        <p>C++98 全局数组与 cnt 初始为零。先用 prime[j] &gt; n / i 判断越界，避免先乘后判断造成溢出。j 从 0 开始，只有 j &lt; cnt 才读取 prime[j]。演示把最后的输出循环合并为一步。</p>
+      </section>
+      <section class="panel" id="database">
+        <h2>最小质因数数据库</h2><div class="range"></div>
+        <p>格子下标表示最小质因数。相同质因数用相同颜色分组，点击任一数字查看逐步分解。1 用横线表示没有最小质因数。</p>
+        <div class="matrix" id="spfGrid"></div><div class="note" id="query"></div><div class="coding" id="cost"></div>
+      </section>
+      <section class="panel" id="questions">
+        <h2>课堂思考</h2>
+        <details><summary>每个合数是否都有唯一的最小质因数？</summary>有。质因数集合非空且有限，按大小排序后最小值唯一，即使它在分解式中出现多次。</details>
+        <details><summary>为什么 30 在优化埃氏筛中会被标记三次？</summary>2、3、5 都整除 30，各自的平方也不超过 30，所以三轮都会标记它。</details>
+        <details><summary>为什么线性筛法不会重复标记 30？</summary>只有 15 × 2 合法。10 × 3 和 6 × 5 都会在试完质数 2 后提前停止。</details>
+        <details><summary>删掉整除停止条件会发生什么？</summary>例如 12 × 3 与 18 × 2 都会写入 36。重复标记重新出现，线性时间的保证也就失去了。</details>
+        <details><summary>把整除停止移到标记之前呢？</summary>2 × 2 会在标记之前就停止，4 可能被误认成质数。</details>
+        <details><summary>为什么不会遗漏合数？</summary>将合数除以它的最小质因数得到外层数字。轮到这个数时，更小的质数都不能整除它，因此一定能走到所需的质因数。</details>
+        <details><summary>知道最小质因数后，怎样分解整数？</summary>记下这个质因数，用原数除以它。继续查商的最小质因数，直到商为 1。</details>
+        <details><summary>为什么线性筛法只需要线性数量的步骤？</summary>每个合数只生成一次。每轮最多再做一次因越界而停止的检查。合数数量与外层轮数都不超过 n。</details>
+      </section>
+    </div>
+  </main>
+  <footer><div class="wrap"><strong>MathLab 数学实验室</strong>让数学不再抽象，让编程变得直观。</div></footer>
+</body>
+</html>

@@ -1,4 +1,4 @@
-# MathLab 数学实验室 · V0.2.6
+# MathLab 数学实验室 · V0.2.7
 
 ## 本地浏览
 解压整个项目，保持目录结构，双击 index.html。网站使用 HTML5、CSS3、原生 JavaScript 和本地 SVG，无需安装依赖或联网。
@@ -13,7 +13,7 @@
 - index.html 提供首页、导航与四张卡片。搜索为禁用占位。
 - css/home.css 定义配色、排版与响应式布局。宽度不超过 560px 时单列，561 至 1000px 时双列，更宽时四列。
 - assets/logo.svg 和 assets/torus.svg 分别是品牌标志与环面插图。
-- labs/numbers/index.html 列出九个数论实验，已开放因数探索、质数与合数、质因数分解、最大公约数、最小公倍数、埃氏筛法，另三项开发中。
+- labs/numbers/index.html 列出九个数论实验，已开放因数探索、质数与合数、质因数分解、最大公约数、最小公倍数、埃氏筛法、线性筛法，另两项开发中。
 - labs/numbers/factors.html 和 factors.js 负责实验界面和算法演示。
 - css/numbers.css 补充数论页面布局与交互状态。
 - labs/numbers/primes.html、primes.js 和 css/primes.css 提供质数实验界面。prime-engine.js 提供判断、动画记录和两种语言的示例代码。
@@ -24,8 +24,19 @@
 - number-controls.js 是最大公约数与最小公倍数共享的输入、播放和复制组件。period-timeline.js 接受两个周期、首次重合时间、单位和名称，返回按指定时刻绘制的函数。
 - labs/numbers/sieve.html、sieve.js、sieve-engine.js、sieve-code.js 和 css/sieve.css 提供埃氏筛实验与代码演示。number-matrix.js 和 factor-axis.js 与质数实验共用。
 
+- labs/numbers/linear.html、linear.js、linear-engine.js、linear-code.js 和 css/linear.css 提供线性筛实验。两种筛法通过 sieve-view.js 共用输入、矩阵渲染、来源查询和分批执行逻辑，通过 number-controls.js 共用播放控制。
+
+## V0.2.7 线性筛法
+
+进入[线性筛法](labs/numbers/linear.html)，用 30 比较两种筛法的标记来源，再用 12 观察整除后继续生成会怎样。纯数学模式可隐藏程序与竞技场。
+
+- 筛选工厂支持 1～500，可按语句、标记或整轮回放。双筛对比允许分别单步，完成时逐项核对质数表。
+- 竞技场支持 1～1,000,000，分批执行四种算法。辅助数组按实际类型数组字节数统计，不含通用结果列表与浏览器开销。操作次数不能直接换算成耗时。
+- linear-engine.js 中的 buildSpf 和 splitWithSpf 可复用于后续约数统计。1 没有最小质因数，查询时在 1 停止。
+- 在仓库根目录运行 `node tests/linear.cjs`，验证质数集合、唯一标记、停止条件和最小质因数分解。
+
 ## V0.2.6 埃氏筛法
-进入[埃氏筛法](labs/numbers/sieve.html)。勾选纯数学模式可隐藏竞技场和代码区。线性筛法仍在开发中。
+进入[埃氏筛法](labs/numbers/sieve.html)。勾选纯数学模式可隐藏竞技场和代码区。可进入线性筛法对比重复标记。
 
 - 数字工厂支持 2～500。两种筛法都只处理到 √n，基础版从 2p 开始，优化版从 p² 开始。逐个标记和整轮筛选均可回退，最后一步确认剩余质数。已确认的质数和数字 1 不计入剩余候选。
 - 点击格子查看来源。分析器默认显示完整结果，可切换到当前动画阶段。用 100 检查优化筛的 104 次标记，其中 74 次首次排除、30 次重复。30 的标记来源为 2、3、5。
