@@ -1,0 +1,57 @@
+.math .coding { display: none }
+.jumps label { margin-left: auto; display: flex; align-items: center; cursor: pointer }
+.jumps input { width: 19px; height: 19px; min-height: auto; accent-color: var(--blue) }
+.range { margin: 16px 0 }
+.range input { width: 108px }
+.factoryLayout { display: grid; grid-template-columns: minmax(0,2.2fr) minmax(245px,1fr); gap: 20px }
+.legendKeys { margin: 18px 0 }
+.legendKeys span, #products span { padding: 5px 10px; border-radius: 8px; font-size: 14px; background: var(--fill,#eef2fa); color: var(--tone,#334667) }
+.matrix { display: grid; grid-template-columns: repeat(10,minmax(0,1fr)); gap: 5px; padding: 4px; max-height: 504px; overflow-y: auto; align-content: start }
+.panel .matrix button {
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+  min-height: 43px;
+  padding: 3px 0;
+  font: bold 16px/1.1 Arial,sans-serif;
+  color: var(--tone,#304367);
+  background: var(--fill,#eef2fa);
+  opacity: 1;
+  border: 1px solid transparent;
+  border-radius: 8px;
+}
+.matrix button::after { content: attr(data-badge); font-size: 11px; font-weight: 500 }
+.matrix button[aria-pressed=true] { outline: 2px solid var(--blue); outline-offset: 1px }
+.no, .before { --fill: #e1e5ec; --tone: #565f72; text-decoration: line-through }
+.yes, .after { --fill: #b4f3d6; --tone: #005942 }
+.pivot, .square { --fill: #215ff9; --tone: white }
+.target, .examine { --fill: #ffdb63; --tone: #603b00 }
+.special { --fill: #eaddff; --tone: #61339e }
+.heat0 { --fill: #ffebc6; --tone: #744300 }
+.heat1 { --fill: #ffbd75; --tone: #692e00 }
+.heat2 { --fill: #c34c15; --tone: white }
+.heat3 { --fill: #972641; --tone: white }
+#event, #watch { margin: 4px 0 14px }
+#stats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 0 }
+#stats div { border: 1px solid #e3eafb; border-radius: 12px; padding: 9px 12px; font-size: 14px }
+#stats b { display: block; font-size: 22px }
+#peek { color: var(--blue); font-weight: bold }
+#balance, #primes:not(:empty) { margin: 14px 0; font-weight: bold; color: #0a7153 }
+#heat { grid-template-columns: repeat(15,minmax(0,1fr)); max-height: 350px }
+#products { margin-top: 14px }
+#codeGrid { max-height: 320px; grid-template-columns: repeat(8,minmax(0,1fr)) }
+#program pre { max-height: none }
+#codeGrid button { cursor: default }
+@media (max-width: 960px) {
+  .factoryLayout { grid-template-columns: minmax(0,1fr) }
+  #stats { grid-template-columns: repeat(3,1fr) }
+  #heat { grid-template-columns: repeat(10,minmax(0,1fr)) }
+  .matrix { max-height: 370px }
+}
+@media (max-width: 680px) {
+  .matrix, #heat, #codeGrid { grid-template-columns: repeat(7,minmax(0,1fr)); gap: 4px }
+  .panel .matrix button { flex-direction: column; font-size: 14px; gap: 1px }
+  #stats div { padding: 6px; font-size: 12px }
+  .legendKeys span { font-size: 12px; padding: 4px 6px }
+  .jumps label { margin-left: 0 }
+}
