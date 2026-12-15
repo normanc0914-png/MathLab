@@ -1,0 +1,66 @@
+.timeline { background: #0c2149; color: white; padding: 20px 30px; border-radius: 18px; margin-top: 18px }
+.clock { font-size: 20px; font-weight: bold; text-align: center; font-variant-numeric: tabular-nums }
+.lane {
+  --light: #5edbff;
+  display: grid;
+  grid-template-columns: 54px 168px 1fr;
+  align-items: center;
+  gap: 18px;
+  padding: 20px 0;
+}
+.lane + .lane { --light: #ffbd58; border-top: 1px solid #ffffff26 }
+.lamp {
+  box-sizing: border-box;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 4px solid #233c66;
+  background: radial-gradient(circle at 35% 28%, #436184, #172b4d 70%);
+  outline: 1px solid #587098;
+}
+.on .lamp {
+  background: radial-gradient(circle at 36% 30%, white, var(--light) 60%);
+  box-shadow: 0 0 22px color-mix(in srgb,var(--light) 60%,transparent);
+}
+.reading { display: grid; gap: 3px }
+.reading span { font-size: 14px; color: #d6e2ff }
+.reading progress { height: 9px; width: 100%; accent-color: var(--light) }
+.axis { position: relative; height: 3px; background: #6c80a6; margin: 0 12px 12px }
+.axis i, .axis::after { position: absolute; top: 50%; transform: translate(-50%,-50%); border-radius: 50% }
+.axis i { background: var(--light); width: 8px; height: 8px }
+.axis .joint { background: #58f1b8; width: 13px; height: 13px }
+.axis small { white-space: nowrap; width: max-content; position: absolute; left: 50%; top: 16px; transform: translateX(-50%); color: #e5eeff; font: 13px Arial,sans-serif }
+.axis::after { content: ""; left: var(--position); width: 17px; height: 17px; border: 2px solid white; box-shadow: 0 0 0 1px #19264a }
+.meeting { background: #1c3865; color: #d7ecff; text-align: center; padding: 9px; border-radius: 10px; font-weight: bold }
+.meeting.coincide { background: #b2f7d6; color: #005a41 }
+.numbers { display: flex; flex-wrap: wrap; gap: 6px; max-height: 210px; overflow: auto; margin-bottom: 14px }
+.numbers span { padding: 5px 10px; border-radius: 8px; background: #ebf1fd; font-weight: bold }
+.numbers .joint { color: #045e45; background: #adf1d2 }
+.numbers .minimum { background: #007651; color: white }
+#pieces table { width: 100%; table-layout: fixed; border-collapse: collapse; text-align: center }
+#pieces td, #pieces th { padding: 8px 2px; border-bottom: 1px solid #dfe7f5 }
+#pieces thead { background: #eef4ff }
+#pieces i { display: inline-block; background: hsl(var(--hue) 67% 49%); width: 16px; height: 16px; margin: 2px; border-radius: 4px; box-shadow: inset 0 -3px #0002 }
+#pieces td div { line-height: 1 }
+#build, #state { line-height: 2 }
+#program #watch { margin-top: 0 }
+#state { margin: 12px 0; font-weight: bold }
+#fraction input { width: 74px }
+@media (max-width: 780px) {
+  .timeline { padding: 14px }
+  .lane { grid-template-columns: 48px 1fr; padding: 14px 0; gap: 12px }
+  .axis { grid-column: 1/-1; margin: 7px 16px 29px }
+  .axis i { width: 4px; height: 4px }
+  .axis .joint { width: 9px; height: 9px }
+  .axis small { font-size: 11px }
+  .reading { grid-template-columns: 1fr auto; font-size: 14px }
+  .reading progress { grid-column: 1/-1 }
+  .meeting, #pieces table { font-size: 14px }
+  #pieces i { width: 10px; height: 10px; margin: 1px }
+}
+
+.axis .dense { width: 2px; height: 6px; border-radius: 1px }
+.fast .on .lamp { background: #264261; border-color: var(--light); box-shadow: none }
+@media (prefers-reduced-motion: reduce) {
+  .on .lamp { background: #264261; border-color: var(--light); box-shadow: none }
+}
