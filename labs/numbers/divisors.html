@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>约数统计 | MathLab 数学实验室</title>
+  <link rel="icon" href="../../assets/logo.svg">
+  <link rel="stylesheet" href="../../css/home.css">
+  <link rel="stylesheet" href="../../css/numbers.css">
+  <link rel="stylesheet" href="../../css/primes.css">
+  <link rel="stylesheet" href="../../css/gcd.css">
+  <link rel="stylesheet" href="../../css/sieve.css">
+  <link rel="stylesheet" href="../../css/divisors.css">
+  <script defer src="number-controls.js"></script>
+  <script defer src="number-matrix.js"></script>
+  <script defer src="factorization-engine.js"></script>
+  <script defer src="sieve-view.js"></script>
+  <script defer src="linear-engine.js"></script>
+  <script defer src="factor-axis.js"></script>
+  <script defer src="combination-grid.js"></script>
+  <script defer src="divisor-engine.js"></script>
+  <script defer src="divisor-code.js"></script>
+  <script defer src="divisors.js"></script>
+</head>
+<body id="home">
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="../../index.html#home"><img src="../../assets/logo.svg" alt="">MathLab <span>数学实验室</span></a>
+      <nav aria-label="主导航">
+        <a href="../../index.html#home">首页</a>
+        <a href="index.html" aria-current="true">数论实验室</a>
+        <a href="../../index.html#patterns">数学规律</a>
+        <a href="../../index.html#algorithms">算法实验室</a>
+      </nav>
+      <button disabled aria-label="搜索，暂未开放">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>搜索
+      </button>
+    </div>
+  </header>
+  <main>
+    <div class="hero">
+      <div class="wrap banner">
+        <div>
+          <a href="index.html">数论实验室</a>　/　约数统计
+          <h1>约数统计</h1>
+          <p>把约数配成对，再用质因数搭出每一种可能。</p>
+        </div>
+        <div class="array" aria-hidden="true"></div>
+      </div>
+    </div>
+    <div class="wrap content">
+      <div class="row jumps">
+        <a href="#pairs">约数配对</a><a href="#make">制造工厂</a><a href="#combo">组合矩阵</a>
+        <a href="#formula">个数与和</a><a href="#heatmap">热力图</a>
+        <a class="coding" href="#arena">效率竞技场</a><a class="coding" href="#program">程序执行</a>
+        <a href="#questions">思考题</a><label><input id="mathOnly" type="checkbox"> 纯数学模式</label>
+      </div>
+      <section class="panel" id="pairs">
+        <div class="row"><h2>约数配对工厂</h2><select id="method" aria-label="枚举方式"><option>平方根枚举</option><option>逐个枚举</option></select></div>
+        <div class="range"></div>
+        <div class="controls"></div>
+        <div id="pairState" class="result"></div>
+        <div id="axis"></div><div id="pairList" class="row"></div><p id="proof"></p>
+        <p>每条弧线的两端相乘都得到原数。只有完全平方数会在平方根处遇到自己，这一对只算一个约数，所以总数为奇数，其余正整数的正约数个数为偶数。</p>
+        <details><summary>查看全部正约数与配对</summary><div id="allPairs"></div></details>
+      </section>
+      <section class="panel" id="make">
+        <h2>约数制造工厂</h2>
+        <p>先调节原数中每种质因数的数量，再点选要取走的数量。选 0 表示一个也不拿，乘上的是 1。</p>
+        <div id="machine"></div><div class="result" id="built" aria-live="polite"></div>
+        <div class="row"><button id="generate">生成全部约数</button><button id="sortAll">从小到大排序</button><button id="empty">清空</button><button id="random">随机案例</button></div>
+        <p id="inventory"></p>
+        <p>算术基本定理告诉我们，每个大于 1 的整数都有唯一的质因数分解。约数只能从原数里拿质因数，不能多拿，也不能加入新种类。每组指数都能这样取出，任何一位不同就会得到不同的约数。</p>
+      </section>
+      <section class="panel" id="combo">
+        <h2>约数组合矩阵</h2>
+        <p>横向选第一种，纵向选第二种。第三种决定层，第四种先选定再看这一部分。点击格子查看乘法算式。</p>
+        <label>质因数种类 <select id="dimensions"><option>2</option><option>3</option><option>4</option></select></label>
+        <div id="axes" class="row"></div><div id="slice"></div><p id="shape"></p>
+        <div id="grids"></div><div id="cellInfo" class="result"></div>
+      </section>
+      <section id="formula" class="panel">
+        <h2>约数个数与约数和</h2><div class="range"></div><div id="steps"></div>
+        <details><summary>拓展 · 完美数</summary>真约数和等于自身的正整数叫完美数。试试上面的 6 和 28。<p id="perfect"></p></details>
+      </section>
+      <section id="heatmap" class="panel">
+        <h2>约数数量热力图</h2><div class="range"></div>
+        <div class="row"><label>突出显示 <select id="spot"><option>全部</option><option>质数</option><option>完全平方数</option><option>指定个数</option><option>最多约数</option></select></label>
+          <select id="amount" aria-label="指定个数"></select><small>深色表示约数更多，右侧小字为个数。点击数字查看详情。</small></div>
+        <p id="leaders"></p><div class="matrix" id="tiles"></div><div class="result" id="tileInfo"></div>
+        <details open><summary>分布 · 每种约数个数对应多少个整数？</summary><div id="distribution"></div></details>
+      </section>
+      <section class="panel coding" id="arena">
+        <h2>算法效率竞技场</h2><div class="range"></div>
+        <div class="row"><label>查询 <select id="times"><option value="1">单次 n</option><option value="5">连续 5 项（从 n 向下，最小为 1）</option></select></label>
+          <select id="metric" aria-label="统计指标"><option>取模次数</option><option>循环次数</option><option>质因数提取</option><option>公式更新</option></select>
+          <label><input id="log" type="checkbox"> 对数坐标</label></div>
+        <p id="cost"></p><div id="arenaRows"></div>
+        <p>每次进入循环体计一次，包括内层提取。试除失败的取模也计入。条形图只比较所选操作，次数不能直接代表耗时。SPF 表建一次即可重复查，比较总成本时还要加上建表开销。</p>
+      </section>
+      <details class="panel coding" id="batch">
+        <summary>进阶 · 批量约数筛法</summary><div class="range"></div><div class="controls"></div>
+        <div id="sieveState" class="result"></div><div class="matrix" id="counts"></div>
+        <p>每轮给 i 的每个倍数加 1。数字 j 正好在 i 整除 j 时收到贡献，每个正约数贡献一次。总次数是 ⌊n/1⌋ + … + ⌊n/n⌋，不超过 n(1 + 1/2 + … + 1/n)。分母按 1、2～3、4～7 等段分组，每段和至多 1，共 O(log n) 段，因此总时间为 O(n log n)。</p>
+      </details>
+      <section class="panel coding" id="program">
+        <h2>程序执行</h2><div class="range"></div>
+        <div class="row"><select id="algo" aria-label="算法"><option>暴力枚举</option><option>平方根枚举</option><option>试除分解公式</option><option>SPF 查询</option><option>批量约数筛法</option></select>
+          <select id="lang" aria-label="语言"><option>C++98</option><option>Python</option></select>
+          <button id="copy">复制代码</button><span id="notice"></span></div>
+        <p id="hint"></p><div class="controls"></div><div class="result" id="vars"></div><pre><code id="code"></code></pre>
+      </section>
+      <section class="panel" id="questions"><h2>课堂思考</h2>
+        <details><summary>为什么完全平方数拥有奇数个正约数？</summary>平方根自成一组，其余约数两两配对。</details>
+        <details><summary>为什么质因数指数需要加 1？</summary>指数从 0 到 e，包括两个端点，共 e + 1 种。</details>
+        <details><summary>为什么两组不同的指数不会生成相同约数？</summary>否则同一个数就有两种不同的标准质因数分解。</details>
+        <details><summary>为什么 1 只有一个正约数？</summary>正约数不能超过原数，而 1 可以整除自己。</details>
+        <details><summary>恰有三个正约数的数有什么特点？</summary>3 是质数，只能有一个指数加一后等于 3，所以是质数的平方。</details>
+        <details><summary>恰有五个正约数呢？</summary>同理，它一定是质数的四次方，例如 16 和 81。</details>
+        <details><summary>为什么数字越大，约数不一定越多？</summary>97 只有两个正约数，36 却有九个。个数由指数决定。</details>
+        <details><summary>挑战 · 怎样构造有 24 个正约数的整数？</summary>试把 24 拆成 4 × 3 × 2，再用 2³ × 3² × 5。换一种拆法还能得到什么？</details>
+        <details><summary>挑战 · 如何找出指定约数个数的最小正整数？</summary>枚举目标个数的乘法拆分。每项减一得到指数，把大指数配给小质数，再比较各方案。目标为 1 时直接取 1。</details>
+      </section>
+    </div>
+  </main>
+  <footer><div class="wrap"><strong>MathLab 数学实验室</strong>让数学不再抽象，让编程变得直观。</div></footer>
+</body>
+</html>
