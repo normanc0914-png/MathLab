@@ -1,4 +1,4 @@
-# MathLab 数学实验室 · V0.2.7
+# MathLab 数学实验室 · V0.2.8
 
 ## 本地浏览
 解压整个项目，保持目录结构，双击 index.html。网站使用 HTML5、CSS3、原生 JavaScript 和本地 SVG，无需安装依赖或联网。
@@ -13,7 +13,7 @@
 - index.html 提供首页、导航与四张卡片。搜索为禁用占位。
 - css/home.css 定义配色、排版与响应式布局。宽度不超过 560px 时单列，561 至 1000px 时双列，更宽时四列。
 - assets/logo.svg 和 assets/torus.svg 分别是品牌标志与环面插图。
-- labs/numbers/index.html 列出九个数论实验，已开放因数探索、质数与合数、质因数分解、最大公约数、最小公倍数、埃氏筛法、线性筛法，另两项开发中。
+- labs/numbers/index.html 列出九个数论实验，已开放因数探索、质数与合数、质因数分解、最大公约数、最小公倍数、埃氏筛法、线性筛法、约数统计，快速幂开发中。
 - labs/numbers/factors.html 和 factors.js 负责实验界面和算法演示。
 - css/numbers.css 补充数论页面布局与交互状态。
 - labs/numbers/primes.html、primes.js 和 css/primes.css 提供质数实验界面。prime-engine.js 提供判断、动画记录和两种语言的示例代码。
@@ -25,6 +25,17 @@
 - labs/numbers/sieve.html、sieve.js、sieve-engine.js、sieve-code.js 和 css/sieve.css 提供埃氏筛实验与代码演示。number-matrix.js 和 factor-axis.js 与质数实验共用。
 
 - labs/numbers/linear.html、linear.js、linear-engine.js、linear-code.js 和 css/linear.css 提供线性筛实验。两种筛法通过 sieve-view.js 共用输入、矩阵渲染、来源查询和分批执行逻辑，通过 number-controls.js 共用播放控制。
+
+- labs/numbers/divisors.html、divisors.js 与 css/divisors.css 提供约数统计页面。combination-grid.js 接收行列标签、单元格取值与选择回调。divisor-engine.js 与 divisor-code.js 分别提供计算步骤和示例源码。
+
+## V0.2.8 约数统计
+
+进入[约数统计](labs/numbers/divisors.html)。先观察 36 的平方根自配对，在制造工厂改变指数，再点击组合矩阵中的格子，比较选择数和约数个数。勾选纯数学模式可隐藏竞技场、批量筛和程序执行区。
+
+- 配对支持 1～10,000。制造工厂使用 BigInt，三个指数均为 0～5，最多展示 216 个约数。矩阵支持 2～4 种质因数，第三种分层，第四种先选定指数。
+- 个数与和、竞技场支持 1～1,000,000。单次查 n，多次查从 n 开始递减的最多五个正整数。每组共用一次线性筛 SPF 建表结果，建表和查询分开统计。循环按进入循环体的次数累计，剩余质因数计为一次提取，零指数不更新公式。
+- 热力图、批量筛和程序动画限制在 1～500。SPF 示例直接嵌入线性筛生成的表，便于复制运行。批量筛示例输出第 n 项。
+- 在根目录运行 `node tests/divisors.cjs` 验证四种算法、批量筛、公式、组合精度和代码行映射。
 
 ## V0.2.7 线性筛法
 

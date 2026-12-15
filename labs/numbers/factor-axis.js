@@ -7,15 +7,14 @@ function factors(n) {
 }
 
 // Linear axis. Stagger labels near 1 where several divisors can be close.
-function drawAxis(n) {
-  for (const item of document.getElementById('examples').children) {
+function drawAxis(n, list = factors(n)) {
+  for (const item of document.querySelectorAll('#examples > button')) {
     item.setAttribute('aria-pressed', +item.textContent === n);
   }
   const root = Math.sqrt(n);
-  const list = factors(n);
   const left = list.filter(a => a <= root);
   const width = Math.max(520, document.getElementById('axis').clientWidth);
-  const x = value => 22 + (width - 44) * (value - 1) / (n - 1);
+  const x = value => n === 1 ? width / 2 : 22 + (width - 52) * (value - 1) / (n - 1);
   const green = '#007754';
   const blue = '#215ff9';
   const purple = '#7641cb';
@@ -30,7 +29,7 @@ function drawAxis(n) {
   const lanes = [];
   const ticks = list.map(a => {
     let row = 0;
-    while (x(a) - lanes[row] < 30) row++;
+    while (x(a) - lanes[row] < 44) row++;
     lanes[row] = x(a);
     const color = a < root ? green : a === root ? purple : blue;
     const y = 174 + row * 19;

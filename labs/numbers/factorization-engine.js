@@ -98,6 +98,6 @@ function factorCode(value, optimized, python) {
 }
 
 const bases = [2, 3, 5, 7, 11];
-function buildInteger(powers) {
-  return powers.reduce((value, power, idx) => value * BigInt(bases[idx]) ** BigInt(power), 1n);
+function buildInteger(powers, primes = bases) {
+  return powers.reduce((value, power, idx) => value * BigInt(primes[idx]) ** BigInt(power), 1n);
 }
