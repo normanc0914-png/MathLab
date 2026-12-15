@@ -1,4 +1,4 @@
-# MathLab 数学实验室 · V0.2.4
+# MathLab 数学实验室 · V0.2.5
 
 ## 本地浏览
 解压整个项目，保持目录结构，双击 index.html。网站使用 HTML5、CSS3、原生 JavaScript 和本地 SVG，无需安装依赖或联网。
@@ -13,13 +13,23 @@
 - index.html 提供首页、导航与四张卡片。搜索为禁用占位。
 - css/home.css 定义配色、排版与响应式布局。宽度不超过 560px 时单列，561 至 1000px 时双列，更宽时四列。
 - assets/logo.svg 和 assets/torus.svg 分别是品牌标志与环面插图。
-- labs/numbers/index.html 列出九个数论实验，已开放因数探索、质数与合数、质因数分解、最大公约数，另五项开发中。
+- labs/numbers/index.html 列出九个数论实验，已开放因数探索、质数与合数、质因数分解、最大公约数、最小公倍数，另四项开发中。
 - labs/numbers/factors.html 和 factors.js 负责实验界面和算法演示。
 - css/numbers.css 补充数论页面布局与交互状态。
 - labs/numbers/primes.html、primes.js 和 css/primes.css 提供质数实验界面。prime-engine.js 提供判断、动画记录和两种语言的示例代码。
 - labs/numbers/factorization.html、factorization.js 和 css/factorization.css 负责质因数分解交互。factorization-engine.js 提供算法、步骤记录和示例代码。
 
 - labs/numbers/gcd.html、gcd.js、css/gcd.css 提供最大公约数实验。gcd-engine.js 负责算法和几何步骤，gcd-code.js 提供两种语言的代码，复用 factorization-engine.js。
+- labs/numbers/lcm.html、lcm.js 与 css/lcm.css 提供第五个实验。lcm-engine.js 提供枚举、运算计数、质因数指数和代码示例。
+- number-controls.js 是最大公约数与最小公倍数共享的输入、播放和复制组件。period-timeline.js 接受两个周期、首次重合时间、单位和名称，返回按指定时刻绘制的函数。
+
+## V0.2.5 最小公倍数
+打开[最小公倍数](labs/numbers/lcm.html)。前三个实验可以独立使用，公交和信号灯案例共用周期时间轴。
+
+- 周期 1～30，从 0 启动，展示至第二次正时间重合。用 4 和 6 验证 12 秒首次重合，24 秒再次重合。超过 2 倍速时降低灯光明暗变化。
+- 倍数探索支持 1～100，首批覆盖最小公倍数，滚动或追加查看更多。积木支持 1～10000，用 12 和 18 检查 6 × 36 = 12 × 18。数字 1 的空乘积为 1。
+- 竞技场支持 1～1000000，A 逐个枚举至多 100000 轮，超限仅展示已执行计数。B 枚举较大数的倍数，A 和 B 每 20000 轮让出执行权。C 复用欧几里得算法，先除后乘。取模包含短路逻辑实际执行的部分，循环按进入循环体计数，统计不含界面渲染。
+- 代码动画支持 1～100，严格 C++98 int 足够。切换算法、语言或输入都会重置。浏览页面无需安装依赖，可用 Node.js 18+ 运行 `node tests/lcm.cjs` 验证算法、计数、周期和指数关系。
 
 ## V0.2.4 最大公约数
 打开[最大公约数](labs/numbers/gcd.html)，输入均为正整数。算法内部允许余数变为 0。

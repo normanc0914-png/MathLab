@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>最小公倍数 | MathLab 数学实验室</title>
+  <link rel="icon" href="../../assets/logo.svg">
+  <link rel="stylesheet" href="../../css/home.css">
+  <link rel="stylesheet" href="../../css/numbers.css">
+  <link rel="stylesheet" href="../../css/primes.css">
+  <link rel="stylesheet" href="../../css/gcd.css">
+  <link rel="stylesheet" href="../../css/lcm.css">
+  <script defer src="gcd-engine.js"></script>
+  <script defer src="factorization-engine.js"></script>
+  <script defer src="number-controls.js"></script>
+  <script defer src="lcm-engine.js"></script>
+  <script defer src="period-timeline.js"></script>
+  <script defer src="lcm.js"></script>
+</head>
+<body id="home">
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="../../index.html#home"><img src="../../assets/logo.svg" alt="">MathLab <span>数学实验室</span></a>
+      <nav aria-label="主导航">
+        <a href="../../index.html#home">首页</a>
+        <a href="index.html" aria-current="true">数论实验室</a>
+        <a href="../../index.html#patterns">数学规律</a>
+        <a href="../../index.html#algorithms">算法实验室</a>
+      </nav>
+      <button disabled aria-label="搜索，暂未开放">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>搜索
+      </button>
+    </div>
+  </header>
+  <main>
+    <div class="hero">
+      <div class="wrap banner">
+        <div>
+          <a href="index.html">数论实验室</a>　/　最小公倍数
+          <h1>最小公倍数</h1>
+          <p>两盏灯各自按节奏闪烁，下一次同时亮起是在什么时候？</p>
+        </div>
+        <div class="array" aria-hidden="true"></div>
+      </div>
+    </div>
+    <div class="wrap content">
+      <div class="row jumps">
+        <a href="#lights">周期重合</a><a href="#multiples">倍数探索</a><a href="#blocksLab">质因数积木</a>
+        <a href="#arena">效率竞技场</a><a href="#program">程序执行</a><a href="#uses">数学应用</a><a href="#questions">思考题</a>
+      </div>
+      <section class="panel" id="lights">
+        <h2>周期重合实验</h2>
+        <div class="inputs"></div>
+        <div class="timeline"></div>
+        <div class="controls"></div>
+        <p>每一步代表 1 秒。0 秒是两盏灯一起启动的时刻，不算第一次正时间重合。沿着时间轴看看，哪两个闪烁点最先对齐？超过 2 倍速时，灯光改用低亮度提示，仍可查看亮灭文字。</p>
+      </section>
+      <section class="panel" id="multiples">
+        <h2>倍数探索</h2>
+        <div class="inputs"></div><div id="sequences"></div>
+        <div class="row"><button id="more">展示更多倍数</button><span id="page"></span></div>
+        <div class="note" id="series"></div>
+        <p>一个正整数的正因数不会超过它本身，个数有限。倍数却能一直写下去。绿色标出公倍数，深绿色的第一个就是最小公倍数。</p>
+        <p>把任意正公倍数除以最小公倍数，余数仍能被这两个数整除。余数若大于 0，就得到一个更小的正公倍数，产生矛盾。所以所有正公倍数都是最小公倍数的正整数倍。</p>
+      </section>
+      <section class="panel" id="blocksLab">
+        <h2>质因数积木</h2>
+        <div class="inputs"></div>
+        <div id="factorLists"></div><div id="pieces"></div>
+        <div class="controls"></div><div id="build" class="note"></div>
+        <p>每块代表一个质因数。缺少的质因数指数是 0，数字 1 没有质因数，空乘积为 1。</p>
+        <p>最大公约数取两边都有的积木，最小公倍数要装得下任意一边。每种积木取少的一份和多的一份，合起来正好是原来的总数。</p>
+        <p>对每个质数，min(x, y) + max(x, y) = x + y。因此两边相乘时，每个质数的指数相同，得到 <b>gcd(a, b) × lcm(a, b) = a × b</b>。</p>
+      </section>
+      <section class="panel" id="arena">
+        <h2>算法效率竞技场</h2>
+        <div class="inputs"></div>
+        <div class="row">
+          <select id="metric" aria-label="操作类型"><option value="mods">取模次数</option><option value="loops">循环次数</option></select>
+          <select id="scale" aria-label="坐标"><option value="linear">普通坐标</option><option value="log">对数坐标 ln(1 + 次数)</option></select>
+        </div>
+        <div id="bars"></div><div id="agreement" role="status" class="note"></div>
+        <p>A 逐个检查，最多执行 100000 轮，未完成时只显示已执行的次数。B 只检查较大数的倍数，每轮取模一次。C 用辗转相除法，先除后乘。每次进入循环体计一轮，A 的第一次取模不通过时会跳过第二次。次数不等同于运行时间。</p>
+      </section>
+      <section class="panel" id="program">
+        <div class="row"><h2>程序执行</h2>
+          <select id="method" aria-label="算法"><option value="A">A · 逐个枚举</option><option value="B">B · 倍数枚举</option><option value="C" selected>C · 欧几里得优化</option></select>
+        </div>
+        <div class="inputs"></div><div class="controls"></div>
+        <div class="workspace">
+          <div>
+            <div class="row" id="languages"><button aria-pressed="true">C++98</button><button aria-pressed="false">Python</button><button id="copy">复制代码</button></div>
+            <small id="notice" role="status"></small><pre><code id="code"></code></pre>
+          </div>
+          <div><div id="watch" class="note"></div><div id="state"></div><p id="tip"></p></div>
+        </div>
+        <p>代码区输入限 1～100，结果不超过 10000，严格 C++98 的 int 足够。竞技场支持更大的输入，复制示例时请保留代码区的范围。</p>
+      </section>
+      <section class="panel" id="uses">
+        <h2>数学应用</h2>
+        <div id="bus">
+          <h3>公交车周期发车</h3><p>两路车从同一站同时出发，发车间隔以分钟计。下次一起发车还要等多久？</p>
+          <div class="inputs"></div><div class="timeline"></div><div class="controls"></div>
+        </div>
+        <div id="signal">
+          <h3>信号灯周期重合</h3><p>两个信号灯同时亮起后，分别每隔几秒闪一次。试着让一个周期成为另一个周期的倍数。</p>
+          <div class="inputs"></div><div class="timeline"></div><div class="controls"></div>
+        </div>
+        <div id="fraction">
+          <h3>分数通分</h3>
+          <p>输入两个正分数，用两个原分母的最小公倍数作共同分母。分子和分母必须同时乘以相同的数。</p>
+          <div class="row">
+            <label>第一个分数 <input value="2" inputmode="numeric" aria-label="第一个分子"> / <input value="3" inputmode="numeric" aria-label="第一个分母"></label>
+            <label>第二个分数 <input value="3" inputmode="numeric" aria-label="第二个分子"> / <input value="4" inputmode="numeric" aria-label="第二个分母"></label>
+            <small>1～100</small>
+          </div>
+          <div class="error" role="alert"></div><div class="note"></div>
+        </div>
+      </section>
+      <section class="panel" id="questions">
+        <h2>数学思考题</h2>
+        <details><summary>为什么 0 不作为最小公倍数？</summary>0 是每个正整数的倍数。若允许它参与比较，所有数字对的答案都会是 0。我们关心下一次相遇，所以找最小的正公倍数。</details>
+        <details><summary>两个互质数的最小公倍数有什么特点？</summary>它们的最大公约数为 1，没有重复的质因数需要扣除，最小公倍数等于两数的乘积。</details>
+        <details><summary>一个数是另一个数的倍数时，最小公倍数是多少？</summary>较大数本身就是公倍数，也没有比它更小的正数是它的倍数。</details>
+        <details><summary>为什么质因数分解要取最大指数？</summary>一个公倍数必须包含两边分别需要的全部积木。取每种积木较多的那份就刚好够用，再少一块就不能被其中一个数整除。</details>
+        <details><summary>为什么先求最大公约数可以快速计算最小公倍数？</summary>把两数直接相乘会把共同的积木多算一份。先用余数不断缩小数字求出最大公约数，再用第一个数除以它，最后乘另一个数，就能去掉多算的一份，不必逐个寻找公倍数。</details>
+      </section>
+    </div>
+  </main>
+  <footer><div class="wrap"><strong>MathLab 数学实验室</strong>让数学不再抽象，让编程变得直观。</div></footer>
+</body>
+</html>
