@@ -1,4 +1,4 @@
-# MathLab 数学实验室 · V0.2.5
+# MathLab 数学实验室 · V0.2.6
 
 ## 本地浏览
 解压整个项目，保持目录结构，双击 index.html。网站使用 HTML5、CSS3、原生 JavaScript 和本地 SVG，无需安装依赖或联网。
@@ -13,7 +13,7 @@
 - index.html 提供首页、导航与四张卡片。搜索为禁用占位。
 - css/home.css 定义配色、排版与响应式布局。宽度不超过 560px 时单列，561 至 1000px 时双列，更宽时四列。
 - assets/logo.svg 和 assets/torus.svg 分别是品牌标志与环面插图。
-- labs/numbers/index.html 列出九个数论实验，已开放因数探索、质数与合数、质因数分解、最大公约数、最小公倍数，另四项开发中。
+- labs/numbers/index.html 列出九个数论实验，已开放因数探索、质数与合数、质因数分解、最大公约数、最小公倍数、埃氏筛法，另三项开发中。
 - labs/numbers/factors.html 和 factors.js 负责实验界面和算法演示。
 - css/numbers.css 补充数论页面布局与交互状态。
 - labs/numbers/primes.html、primes.js 和 css/primes.css 提供质数实验界面。prime-engine.js 提供判断、动画记录和两种语言的示例代码。
@@ -22,6 +22,17 @@
 - labs/numbers/gcd.html、gcd.js、css/gcd.css 提供最大公约数实验。gcd-engine.js 负责算法和几何步骤，gcd-code.js 提供两种语言的代码，复用 factorization-engine.js。
 - labs/numbers/lcm.html、lcm.js 与 css/lcm.css 提供第五个实验。lcm-engine.js 提供枚举、运算计数、质因数指数和代码示例。
 - number-controls.js 是最大公约数与最小公倍数共享的输入、播放和复制组件。period-timeline.js 接受两个周期、首次重合时间、单位和名称，返回按指定时刻绘制的函数。
+- labs/numbers/sieve.html、sieve.js、sieve-engine.js、sieve-code.js 和 css/sieve.css 提供埃氏筛实验与代码演示。number-matrix.js 和 factor-axis.js 与质数实验共用。
+
+## V0.2.6 埃氏筛法
+进入[埃氏筛法](labs/numbers/sieve.html)。勾选纯数学模式可隐藏竞技场和代码区。线性筛法仍在开发中。
+
+- 数字工厂支持 2～500。两种筛法都只处理到 √n，基础版从 2p 开始，优化版从 p² 开始。逐个标记和整轮筛选均可回退，最后一步确认剩余质数。已确认的质数和数字 1 不计入剩余候选。
+- 点击格子查看来源。分析器默认显示完整结果，可切换到当前动画阶段。用 100 检查优化筛的 104 次标记，其中 74 次首次排除、30 次重复。30 的标记来源为 2、3、5。
+- 平方起点探索器展示 2p 到 p² 后五个倍数。配对数轴提供 50、100、200、500 四个案例。
+- 竞技场支持 1～1000000，分批比较逐个试除与两种筛法，逐项验证质数集合。取模和标记是不同操作，次数不等价于运行时间。
+- 代码区使用独立的 2～500 范围，切换算法或语言会重置。编译 C++98 示例无需第三方库。
+- 在仓库根目录运行 `node tests/sieve.cjs` 可验证质数集合、边界、标记来源与计数。页面运行本身不需要 Node.js。
 
 ## V0.2.5 最小公倍数
 打开[最小公倍数](labs/numbers/lcm.html)。前三个实验可以独立使用，公交和信号灯案例共用周期时间轴。

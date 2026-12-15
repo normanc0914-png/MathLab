@@ -30,23 +30,15 @@ function readNumber(id, max, error) {
 }
 
 // Distribution and factor inspection
-function factors(n) {
-  const list = [];
-  for (let i = 1; i <= n; i++) if (n % i === 0) list.push(i);
-  return list;
-}
-
 function distribution() {
   const grid = byId('grid');
   const limit = +byId('limit').value;
   const selected = +(grid.querySelector('[aria-pressed=true]')?.textContent || 2);
   let primes = 0;
-  grid.replaceChildren();
-  for (let n = 1; n <= limit; n++) {
+  numberMatrix(grid, limit, (cell, n) => {
     const list = factors(n);
     const prime = list.length === 2;
     if (prime) primes++;
-    const cell = document.createElement('button');
     cell.className = n === 1 ? 'one' : prime ? 'prime' : 'composite';
     cell.textContent = n;
     cell.setAttribute('aria-label', n + '，' + kind(n, prime));
@@ -55,8 +47,7 @@ function distribution() {
       byId('inspect').innerHTML = '<strong>' + n + ' · ' + kind(n, prime) +
         '</strong><br>正因数（' + list.length + ' 个）<br>' + list.join('、');
     };
-    grid.append(cell);
-  }
+  });
   grid.children[selected <= limit ? selected - 1 : 1].click();
   byId('stats').innerHTML = '质数 <b>' + primes + '</b>　合数 <b>' + (limit - primes - 1) +
     '</b><br>质数占比 <b>' + (100 * primes / limit) + '%</b>';
@@ -227,49 +218,6 @@ byId('copy').onclick = async () => {
   }
 };
 reset();
-
-// Linear axis. Stagger labels near 1 where several divisors can be close.
-function drawAxis(n) {
-  choose('examples', n);
-  const root = Math.sqrt(n);
-  const list = factors(n);
-  const left = list.filter(a => a <= root);
-  const width = Math.max(520, byId('axis').clientWidth);
-  const x = value => 22 + (width - 44) * (value - 1) / (n - 1);
-  const green = '#007754';
-  const blue = '#215ff9';
-  const purple = '#7641cb';
-  const labels = [];
-  const paths = left.map((a, index) => {
-    const b = n / a;
-    labels.push('<span><b>' + a + '</b> × ' + b + '</span>');
-    const h = 12 + 20 * index;
-    if (a === b) return '<circle cx="' + x(a) + '" cy="137" r="13" stroke="' + purple + '"/>';
-    return '<path d="M' + x(a) + ' 150 C' + x(a) + ' ' + h + ' ' + x(b) + ' ' + h + ' ' + x(b) + ' 150"/>';
-  });
-  const lanes = [];
-  const ticks = list.map(a => {
-    let row = 0;
-    while (x(a) - lanes[row] < 26) row++;
-    lanes[row] = x(a);
-    const color = a < root ? green : a === root ? purple : blue;
-    const y = 174 + row * 19;
-    return '<g fill="' + color + '"><circle cx="' + x(a) + '" cy="150" r="4"/>' +
-      '<path stroke="' + color + '" opacity=".4" d="M' + x(a) + ' 155 V' + (y - 13) + '"/>' +
-      '<text x="' + x(a) + '" y="' + y + '" text-anchor="middle">' + a + '</text></g>';
-  });
-  const label = '√' + n + (Number.isInteger(root) ? ' = ' + root : ' ≈ ' + root.toFixed(2));
-  byId('axis').innerHTML = '<svg width="' + width + '" height="' + (174 + lanes.length * 19) +
-    '" role="img" aria-label="因数配对数轴，' + label + '">' +
-    '<path stroke="#91a4c2" d="M8 150 H' + (width - 8) + '"/>' +
-    '<g stroke="#76a6f9" stroke-width="2" fill="none">' + paths.join('') + '</g>' +
-    '<path stroke="' + purple + '" stroke-dasharray="5 4" d="M' + x(root) + ' 26 V155"/>' +
-    '<text fill="' + purple + '" x="' + (x(root) - 14) + '" y="19">' + label + '</text>' + ticks.join('') + '</svg>';
-  byId('pairList').innerHTML = labels.join('');
-  byId('proof').textContent = '绿色表示平方根左侧的因数。' + (Number.isInteger(root) ?
-    root + ' 正好在界线上，紫色小环表示它与自己配对，只记一次。' :
-    '界线落在 ' + Math.floor(root) + ' 和 ' + Math.ceil(root) + ' 之间，只要试到 ' + Math.floor(root) + '。');
-}
 
 let example = 36;
 for (const button of byId('examples').children) {

@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>埃氏筛法 | MathLab 数学实验室</title>
+  <link rel="icon" href="../../assets/logo.svg">
+  <link rel="stylesheet" href="../../css/home.css">
+  <link rel="stylesheet" href="../../css/numbers.css">
+  <link rel="stylesheet" href="../../css/primes.css">
+  <link rel="stylesheet" href="../../css/gcd.css">
+  <link rel="stylesheet" href="../../css/sieve.css">
+  <script defer src="number-controls.js"></script>
+  <script defer src="sieve-engine.js"></script>
+  <script defer src="number-matrix.js"></script>
+  <script defer src="factor-axis.js"></script>
+  <script defer src="sieve-code.js"></script>
+  <script defer src="sieve.js"></script>
+</head>
+<body id="home">
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="../../index.html#home"><img src="../../assets/logo.svg" alt="">MathLab <span>数学实验室</span></a>
+      <nav aria-label="主导航">
+        <a href="../../index.html#home">首页</a>
+        <a href="index.html" aria-current="true">数论实验室</a>
+        <a href="../../index.html#patterns">数学规律</a>
+        <a href="../../index.html#algorithms">算法实验室</a>
+      </nav>
+      <button disabled aria-label="搜索，暂未开放">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>搜索
+      </button>
+    </div>
+  </header>
+  <main>
+    <div class="hero">
+      <div class="wrap banner">
+        <div>
+          <a href="index.html">数论实验室</a>　/　埃氏筛法
+          <h1>埃氏筛法</h1>
+          <p>从一张数字表开始，划去合数，找出所有质数。</p>
+        </div>
+        <div class="array" aria-hidden="true"></div>
+      </div>
+    </div>
+    <div class="wrap content">
+      <div class="row jumps">
+        <a href="#factory">数字筛选</a><a href="#analysis">重复标记</a><a href="#square">平方起点</a>
+        <a href="#root">平方根原理</a><a href="#arena" class="coding">效率竞技场</a>
+        <a href="#program" class="coding">程序执行</a><a href="#questions">思考题</a>
+        <label><input type="checkbox" id="mathOnly"> 纯数学模式</label>
+      </div>
+      <section class="panel" id="factory">
+        <div class="row"><h2>数字筛选工厂</h2>
+          <select id="method" aria-label="筛法"><option value="basic">基础 · 从 2p 开始</option><option value="square" selected>优化 · 从 p² 开始</option></select>
+          <select id="pace" aria-label="步进方式"><option value="singles">逐个标记</option><option value="rounds">整轮筛选</option></select>
+        </div>
+        <div class="range"></div><div class="controls"></div>
+        <div class="row legendKeys"><span>· 待确认</span><span class="yes">质 已确认</span><span class="pivot">筛 当前质数</span><span class="target">标 当前倍数</span><span class="no">× 已排除</span><span class="special">1 既非质数也非合数</span></div>
+        <div class="factoryLayout">
+          <div class="matrix" id="factoryGrid"></div>
+          <aside><div id="event" class="note"></div><div id="stats"></div>
+            <p>点击任意数字查看标记记录。剩余候选只算还未确认的数字，不包括 1 和已确认的质数。</p>
+            <a href="#analysis" id="peek"></a>
+          </aside>
+        </div>
+        <div id="primes" role="status"></div>
+      </section>
+
+      <section class="panel" id="analysis">
+        <div class="row"><h2>重复标记分析器</h2>
+          <select id="scope" aria-label="分析范围"><option value="now">当前动画阶段</option><option value="full" selected>完整筛选结果</option></select>
+        </div>
+        <p>每次划去一个倍数就记一次。格子内的 +数字表示重复次数，+0 表示只标记了一次，· 表示尚无标记。点击格子查看来源。</p>
+        <div class="row" id="cases"></div>
+        <div class="note" id="origin"></div><div id="balance"></div>
+        <div class="matrix" id="heat"></div>
+        <p>在 1～100 中，即使从平方开始，30 也会被 2、3、5 依次标记。能否让每个合数只由它的最小质因数负责？这就是下一节线性筛法要解决的问题。</p>
+      </section>
+
+      <section class="panel" id="square">
+        <div class="row"><h2>平方起点探索器</h2><label>质数 p　<select id="prime"></select></label></div>
+        <p>从 2p 排到 p² 后再看五个倍数。灰色项可省略，蓝色是平方起点，浅绿项仍要检查。</p>
+        <div class="row" id="products"></div><div id="saving" class="note"></div>
+        <ol id="reason"></ol>
+        <p>从平方开始仍有重复。例如 5 × 6 = 30 大于 25，筛 5 时仍会碰到它，但筛 2 和 3 时已经标过它。</p>
+      </section>
+
+      <section class="panel" id="root">
+        <div class="row"><h2>为什么只筛到平方根？</h2>
+          <div class="row" id="examples"><button>50</button><button>100</button><button>200</button><button>500</button></div>
+        </div>
+        <div id="axis"></div><div class="row" id="pairList"></div><p id="proof"></p>
+        <p>任取一个不超过 n 的合数 m，写成 m = a × b，其中 1 &lt; a ≤ b。于是 a² ≤ m，所以 a ≤ √m ≤ √n。a 本身是质数或至少有一个质因数 p，因此 p ≤ a，也就有 p ≤ √n。</p>
+        <p>处理完这些小质数，所有合数都已被划去。当下一个质数满足 p² &gt; n 时就能停止。若 p² = n，仍要划去这个平方数。</p>
+        <div class="note" id="bound"></div>
+      </section>
+
+      <section class="panel coding" id="arena">
+        <h2>算法效率竞技场</h2><div class="range"></div>
+        <div class="row"><select id="scale" aria-label="坐标"><option value="linear">普通坐标</option><option value="log">对数坐标 ln(1 + 次数)</option></select></div>
+        <div id="bars"></div><div class="note" id="agreement" role="status"></div>
+        <p>第一条统计试除的取模次数，后两条统计筛法的标记尝试次数。操作类型不同，条长不能直接代表运行时间。每次筛选都只处理到 √n，筛法的辅助空间为 O(n)。</p>
+      </section>
+
+      <section class="panel coding" id="program">
+        <div class="row"><h2>程序执行可视化</h2>
+          <select id="algorithm" aria-label="演示算法"><option value="trial">逐个平方根试除</option><option value="basic">基础埃氏筛</option><option selected value="square">优化埃氏筛</option></select>
+        </div>
+        <div class="range"></div><div class="controls"></div>
+        <div class="workspace">
+          <div><div class="row" id="languages"><button aria-pressed="true">C++98</button><button aria-pressed="false">Python</button><button id="copy">复制代码</button></div>
+            <small id="notice" role="status"></small><pre><code id="code"></code></pre>
+          </div>
+          <div><div class="note" id="watch"></div><div id="variables"></div><div class="matrix" id="codeGrid"></div></div>
+        </div>
+        <p>筛法用 vis[j] 表示 j 已被标为合数。全局 bool 数组具有静态存储期，程序启动时各项自动初始化为 false。数组下标为 0～500，只输出 2 到 n。用 i ≤ n / i 判断平方边界可以避免先算 i × i 造成溢出。</p>
+      </section>
+
+      <section class="panel" id="questions">
+        <h2>数学思考题</h2>
+        <details><summary>为什么 1 不属于质数？</summary>质数恰好有两个不同的正因数，而 1 只有一个正因数。</details>
+        <details><summary>为什么筛选 2 的倍数时不能排除 2 本身？</summary>2 = 2 × 1，只有一个大于 1 的因数。要排除的是能写成两个都大于 1 的整数乘积的数。</details>
+        <details><summary>为什么筛选 5 的倍数可以从 25 开始？</summary>10、15、20 分别是 5 乘以 2、3、4，已经被 2 或 3 筛掉。</details>
+        <details><summary>为什么 100 以内只需要处理 2、3、5、7？</summary>每个合数都有一个不超过 10 的质因数。10 以内的质数恰好是这四个，下一位 11 的平方已经是 121。</details>
+        <details><summary>为什么 30 会被重复标记？</summary>30 = 2 × 15 = 3 × 10 = 5 × 6，三个质数的平方都不超过 30，所以从平方开始也会标记三次，其中两次是重复的。</details>
+        <details><summary>能否让每个合数只被标记一次？</summary>可以。让每个合数只由最小质因数产生一次，这个思路会在线性筛法中展开。</details>
+        <details><summary>范围扩大时，逐个判断与筛法有什么区别？</summary>逐个判断要为每个数字重新找因数。筛法发现一个小质数后，就能沿着它的倍数一次划掉一串合数，代价是要记住整张表的状态。</details>
+      </section>
+    </div>
+  </main>
+  <footer><div class="wrap"><strong>MathLab 数学实验室</strong>让数学不再抽象，让编程变得直观。</div></footer>
+</body>
+</html>
