@@ -1,0 +1,60 @@
+.fields, #costs, #chain, #bitTiles, #curve, #modStats, #stack:not(:empty) { margin: 18px 0 }
+.fields label { display: flex; align-items: center; gap: 7px; flex-wrap: wrap }
+.fields label[hidden], .math .coding { display: none }
+.fields input { width: 76px }
+#modulo input { width: 112px }
+#arena .range input { width: 135px }
+#safe { color: #9c4817 }
+.columns, .residues { display: flex; gap: 8px; align-items: flex-end; overflow: auto; padding: 8px 0 }
+.panel .columns button {
+  display: flex; flex: 1 0 30px; max-width: 220px; height: 164px; align-items: center; justify-content: end;
+  flex-direction: column; background: #f3f7ff; border: none; color: #224991; padding: 5px;
+}
+.columns i, .residues i {
+  display: block; width: 75%; min-height: 3px; border-radius: 7px 7px 2px 2px;
+  background: linear-gradient(#508cff,#2056dc); margin: 6px auto;
+}
+.columns button > div { display: flex; align-items: end; width: 100%; height: 120px }
+.columns button i { margin: 0 auto }
+.columns button[aria-pressed=true] i, .residues .cycle i { background: linear-gradient(#30cdac,#00866d) }
+.panel .columns button[aria-pressed=true] { background: #e0faf4; color: #00695b; font-weight: bold }
+.columns .future i { opacity: .28 }
+#bitTiles { display: grid; grid-template-columns: repeat(8,1fr); gap: 9px }
+#bitTiles button { display: block; min-width: 0; padding: 10px 0; text-align: center }
+#bitTiles b { font-size: 28px; display: block; padding: 4px }
+#bitTiles span { font-size: 14px; display: block; border-top: 1px solid #9bb6ea; padding-top: 5px }
+#division { display: flex; flex-direction: column; margin-top: 12px; gap: 5px }
+#division b { padding: 2px 8px; border-radius: 6px; background: #def7f0; color: #006852 }
+#chain { display: flex; align-items: stretch; gap: 30px; overflow-x: auto; padding-bottom: 8px }
+.node { position: relative; flex: 1 0 144px; min-width: 0; padding: 13px; border: 1px solid #cbdcfc; background: #f3f7ff; border-radius: 14px }
+.node + .node::before { content: "→"; position: absolute; left: -26px; top: 37%; color: #3369dd; font-size: 21px }
+.node > div { margin: 13px 0; font-weight: bold }
+.node span { display: block; font-size: 13px }
+.node strong { font-size: 21px }
+.node.selected { border-color: #61c7a8; background: #edfcf6; color: #00644d }
+.node.pending > div, .node.pending small { display: none }
+.node.pending::after { content: "待平方"; color: #647797; display: block; margin: 14px 0 }
+.residues > div { min-width: 52px; padding: 8px; text-align: center; background: #f3f7ff; border-radius: 8px }
+.residues > div span { white-space: nowrap; display: block; width: max-content; margin: auto }
+.registers { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 10px; margin: 12px 0 }
+.registers > div { padding: 10px; background: white; font-weight: bold; border-radius: 10px }
+mark { background: #ffe16d; padding: 0 4px; border-radius: 3px }
+.powerHistory { max-height: 300px; overflow: auto }
+.powerHistory td { white-space: normal; min-width: 64px; max-width: 250px }
+.powerHistory tr:last-child td { background: #dcf8ef }
+#fastLog div, #slowLog div { padding: 8px; border-bottom: 1px solid #dde7fb; line-height: 1.65 }
+#costs .band { grid-template-columns: 6em 1fr 6em }
+#code .active { background: #334c75 }
+#copy { margin-left: auto }
+@media(max-width: 620px) {
+  #bitTiles { gap: 3px }
+  #bitTiles b { font-size: 20px }
+  #bitTiles span { font-size: 12px }
+  .registers { grid-template-columns: 1fr }
+  #chain { flex-direction: column; gap: 22px }
+  .node { flex-basis: auto }
+  .node + .node::before { content: "↓"; top: -26px; left: 48% }
+  .node span { float: right }
+  #costs .band { font-size: 12px }
+  #copy { margin-left: 0 }
+}

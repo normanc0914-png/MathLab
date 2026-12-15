@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>快速幂 | MathLab 数学实验室</title>
+  <link rel="icon" href="../../assets/logo.svg">
+  <link rel="stylesheet" href="../../css/home.css">
+  <link rel="stylesheet" href="../../css/numbers.css">
+  <link rel="stylesheet" href="../../css/primes.css">
+  <link rel="stylesheet" href="../../css/gcd.css">
+  <link rel="stylesheet" href="../../css/sieve.css">
+  <link rel="stylesheet" href="../../css/divisors.css">
+  <link rel="stylesheet" href="../../css/power.css">
+  <script defer src="number-controls.js"></script>
+  <script defer src="number-display.js"></script>
+  <script defer src="sieve-view.js"></script>
+  <script defer src="power-engine.js"></script>
+  <script defer src="power-tools.js"></script>
+  <script defer src="power-code.js"></script>
+  <script defer src="power.js"></script>
+</head>
+<body id="home">
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="../../index.html#home"><img src="../../assets/logo.svg" alt="">MathLab <span>数学实验室</span></a>
+      <nav aria-label="主导航">
+        <a href="../../index.html#home">首页</a>
+        <a href="index.html" aria-current="true">数论实验室</a>
+        <a href="../../index.html#patterns">数学规律</a>
+        <a href="../../index.html#algorithms">算法实验室</a>
+      </nav>
+      <button disabled aria-label="搜索，暂未开放">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>搜索
+      </button>
+    </div>
+  </header>
+  <main>
+    <div class="hero">
+      <div class="wrap banner">
+        <div>
+          <a href="index.html">数论实验室</a>　/　快速幂
+          <h1>快速幂</h1>
+          <p>从 13 个 2 连乘，到只用 6 次乘法。看看哪些结果可以重复使用。</p>
+        </div>
+        <div class="array" aria-hidden="true"></div>
+      </div>
+    </div>
+    <div class="wrap content">
+      <div class="row jumps">
+        <a href="#growth">指数增长</a><a href="#bits">二进制积木</a><a href="#tower">平方倍增</a>
+        <a class="coding" href="#sim">执行模拟</a><a class="coding" href="#arena">效率竞技场</a>
+        <a href="#modulo">乘方余数</a><a class="coding" href="#program">程序执行</a><a href="#questions">课堂思考</a>
+        <label><input type="checkbox" id="mathOnly"> 纯数学模式</label>
+      </div>
+      <section class="panel" id="growth">
+        <h2>指数增长工厂</h2>
+        <div class="fields"></div><div id="growthView"></div><div class="controls"></div>
+        <p>指数每增加 1，就把上一次的结果再乘一次底数。往回走一步则除以底数。只要 a ≠ 0，从 a¹ 往回走一步，就得到 a⁰ = a ÷ a = 1。</p>
+      </section>
+      <section class="panel" id="bits">
+        <h2>指数拆分工厂</h2><div class="range"></div>
+        <p>点击积木，试着只用 8、4 和 1 拼出 13。每块最多用一次，1 表示选中，0 表示不选。</p>
+        <div id="bitTiles"></div><div class="result" id="decomp"></div>
+        <details open><summary>把十进制变成二进制</summary><p>每次除以 2，记下余数，再用商继续除。把余数从下往上读。</p><div id="division"></div></details>
+      </section>
+      <section class="panel" id="tower">
+        <h2>平方倍增工厂</h2><div class="fields"></div>
+        <p>复制已有结果，再相乘。aᵏ × aᵏ = a²ᵏ，指数就翻了一倍。绿色的「选用」节点来自上面的积木。这里至少展示到 16 次方，目标以外的备用节点也会计入平方次数。</p>
+        <div class="controls"></div><div id="chain"></div><div class="result" id="assembled"></div>
+      </section>
+      <section class="panel coding" id="sim">
+        <div class="row"><h2>快速幂执行模拟器</h2><select id="unit" aria-label="执行单位"><option>逐语句</option><option>整轮</option></select></div>
+        <div class="fields"></div><div class="controls"></div><div id="simState"></div>
+        <details open><summary>完整变量历史</summary><div class="powerHistory" id="past"></div></details>
+        <details open><summary>为什么每轮都能保留答案？</summary>
+          <p>每轮开始和结束时，ans × aᵇ = 原底数的原指数次方。这个始终成立的等式叫循环不变量。</p>
+          <p>若 b = 2k，aᵇ = (a²)ᵏ。若 b = 2k + 1，先把多出的 a 乘进 ans，再用 (a²)ᵏ 表示剩余部分。中间的单条赋值不一定保持等式。</p>
+          <p>当指数归零，底数不再影响结果，所以省略最后一次平方。程序采用空乘积约定，0⁰ 返回 1。</p>
+        </details>
+      </section>
+      <section class="panel coding" id="arena">
+        <h2>算法效率竞技场</h2><div class="range"></div>
+        <div class="row"><select id="measure" aria-label="统计指标"><option>总乘法</option><option>平方</option><option>累乘</option><option>循环轮数</option><option>递归调用</option><option>最大深度</option></select>
+          <label><input type="checkbox" id="log"> 对数坐标</label></div>
+        <div id="costs"></div>
+        <p>普通连乘从 1 开始，共 b 次。循环版最后不再平方，累乘次数等于二进制中 1 的个数。递归版遇到 0 或 1 直接返回，第一层也算一次调用，深度从 1 开始。正指数占 L 位、含 S 个 1 时，两种快速幂都平方 L − 1 次；递归版直接返回最高位对应的底数，只需再累乘 S − 1 次。指数 0 时三种算法都不执行乘法。</p>
+        <p>正指数每除以 2 就去掉一位，因此在固定成本算术模型下，普通连乘为 O(b)，两种快速幂为 O(log b)。实际大整数乘法随位数增长而变贵，次数不等于耗时。</p>
+      </section>
+      <section class="panel" id="modulo">
+        <h2>乘方余数实验</h2><div class="fields"></div>
+        <div id="modResult" class="result"></div>
+        <p>先把两个因数分别写成模数的倍数加余数。展开后，除了余数的乘积，其余各项都含有模数这个因子。因此 (xy) mod m = ((x mod m)(y mod m)) mod m。</p>
+        <h3>连续乘方的余数</h3><div id="curve"></div>
+        <p>相同余数乘同一个底数，下一项也相同。试试 2 的幂除以 8，观察进入循环前的部分。这里把第 0 项按空乘积处理，数学上 0⁰ 需要另作约定。</p>
+        <div class="coding" id="modCompare">
+          <h3>逐次取模对比</h3><p>普通连乘从 1 mod m 开始。翻页时用快速幂定位起始余数，只执行本页的连乘，定位操作不计入对比。</p><div id="modStats"></div>
+          <details open><summary>快速幂 · 每次乘法</summary><div class="powerHistory" id="fastLog"></div></details>
+          <details open><summary>普通连乘 · 每页 12 步</summary>
+            <div class="row"><button id="prev">上一页</button><button id="next">下一页</button><button id="last">末页</button></div>
+            <div id="slowLog"></div></details>
+        </div>
+      </section>
+      <section class="panel coding" id="program">
+        <h2>程序执行</h2>
+        <div class="row"><select id="algo" aria-label="算法"><option value="loop">循环快速幂</option><option value="plain">普通连乘</option><option value="rec">递归快速幂</option><option value="mod">模运算快速幂</option><option value="bit">位运算快速幂</option></select>
+          <select id="lang" aria-label="语言"><option>C++98</option><option>Python</option></select><button id="copy">复制代码</button><span id="notice"></span></div>
+        <div class="fields"></div><div id="safe"></div><div class="controls"></div>
+        <div class="result" id="vars"></div><div id="stack"></div><pre><code id="code"></code></pre>
+        <p>C++98 使用有符号 long，以 2,147,483,647 为可移植上界。普通幂限制结果不超出此值。模幂限制 m ≤ 46,340，确保两个余数相乘也安全。仅仅先取模不能保证乘积不溢出。Python 支持任意精度整数。</p>
+      </section>
+      <section class="panel" id="questions"><h2>课堂思考</h2>
+        <details><summary>为什么推导 a⁰ = 1 要求 a 不为 0？</summary>从 a ÷ a 出发时不能除以 0。0⁰ 需要根据具体情境约定。</details>
+        <details><summary>为什么 13 可以拆成 8 + 4 + 1？</summary>依次拿走不超过剩余量的最大二次幂，13 − 8 = 5，5 − 4 = 1，1 − 1 = 0。</details>
+        <details><summary>如何只用 5 次乘法计算 2³²？</summary>从 2 开始连续平方五次，指数依次变为 2、4、8、16、32。最后直接取结果，无需再乘 1。</details>
+        <details><summary>为什么平方倍增能减少重复计算？</summary>已有的半程结果可以直接乘自己，两半只需求一次。</details>
+        <details><summary>为什么奇数指数要额外乘一次底数？</summary>配成 k 对后还剩一个因数，a²ᵏ⁺¹ = (aᵏ)² × a。</details>
+        <details class="coding"><summary>为什么指数不断除以 2 会产生对数级循环次数？</summary>2ᵏ ≤ b &lt; 2ᵏ⁺¹ 时，整除 k 次还剩 1，再除一次归零，共 k + 1 轮。</details>
+        <details><summary>为什么乘法过程中可以提前取模？</summary>减去模数的整数倍再乘整数，乘积也只相差模数的整数倍。</details>
+        <details><summary>平方倍增还能计算哪些重复乘积？</summary>只要满足结合律，就能把连续相同的操作分组复用。例如连续做 16 次相同的旋转，可以逐次合成 2、4、8、16 次的旋转。</details>
+      </section>
+    </div>
+  </main>
+  <footer><div class="wrap"><strong>MathLab 数学实验室</strong>让数学不再抽象，让编程变得直观。</div></footer>
+</body>
+</html>
