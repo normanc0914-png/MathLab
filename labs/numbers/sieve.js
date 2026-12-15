@@ -1,72 +1,5 @@
 'use strict';
 
-function rangeInput(id, min, max, values, update) {
-  const box = $(id).querySelector('.range');
-  box.innerHTML = '<div class="row"><label>上限 n　<input inputmode="numeric" value="100" aria-describedby="' +
-    id + 'Error"></label><small>' + min + '～' + max + '</small></div><div class="error" id="' +
-    id + 'Error" role="alert"></div>';
-  const input = box.querySelector('input');
-  function read() {
-    const text = input.value.trim();
-    const valid = /^\d+$/.test(text) && +text >= min && +text <= max;
-    input.setAttribute('aria-invalid',!valid);
-    $(id+'Error').textContent = valid ? '' : '请输入 ' + min + '～' + max + ' 的整数。';
-    for (const item of box.querySelectorAll('button')) item.setAttribute('aria-pressed', valid && +item.textContent === +text);
-    update(valid ? +text : 0);
-  }
-  for (const value of values) {
-    const button = document.createElement('button');
-    button.textContent = value;
-    button.onclick = () => { input.value = value; read(); };
-    box.firstChild.append(button);
-  }
-  input.oninput = read;
-  read();
-  return read;
-}
-
-const labels = {
-  special:'非', waiting:'·', yes:'质', pivot:'筛', target:'标', no:'×', examine:'查'
-};
-const names = {
-  special:'既非质数也非合数', waiting:'待确认', yes:'已确认质数', pivot:'当前筛选质数',
-  target:'当前标记', no:'已排除合数', examine:'检查中'
-};
-
-function matrixView(host, model, select) {
-  const cells = numberMatrix(host,model.n,(cell,v) => {
-    if (select) cell.onclick = () => select(v);
-    else cell.disabled = true;
-  });
-  host.scrollTop = 0;
-  return k => {
-    const f = model.frames[k];
-    const trial = model.method === 'trial';
-    const checking = ['start','increment','inner','mark','check','innerEnd'].includes(f.key);
-    const focus = f.key === 'mark' || (!trial && f.key === 'inner') ? f.j : f.i;
-    for (let v = 1; v <= model.n; v++) {
-      const cell = cells[v];
-      let status = v === 1 ? 'special' : model.rejected[v] <= k ? 'no' :
-        model.confirmed[v] <= k ? 'yes' : 'waiting';
-      if (v === f.i && !trial && checking && !f.skip) status = 'pivot';
-      if (v === f.i && (f.key === 'outer' || trial && !['report','break'].includes(f.key))) status = 'examine';
-      if (!trial && v === f.j && f.key === 'inner') status = 'examine';
-      if (v === f.j && f.key === 'mark') status = 'target';
-      if (cell.className !== status) {
-        cell.className = status;
-        cell.dataset.badge = labels[status];
-        cell.title = v + ' · ' + names[status];
-        cell.setAttribute('aria-label',cell.title);
-      }
-    }
-    if (cells[focus]) {
-      const cell = cells[focus];
-      const offset = cell.getBoundingClientRect().top - host.getBoundingClientRect().top;
-      if (offset < 0 || offset + cell.offsetHeight > host.clientHeight) host.scrollTop += offset - 12;
-    }
-  };
-}
-
 const ranges = [50,100,200,500];
 const factoryPlayer = player('factory',undefined,360);
 let model, position = 0, selected = 30, heatCells;
@@ -197,13 +130,9 @@ const arenaReset = rangeInput('arena',1,1000000,[100,1000,10000,100000,1000000],
   for (const method of methods) {
     $('agreement').textContent = '计算中 · 第 ' + (batch.length+1) + ' / 3 种算法';
     const task = primeRange(n,method);
-    let step = task.next();
-    while (!step.done) {
-      await new Promise(resolve => setTimeout(resolve,0));
-      if (token !== version) return;
-      step = task.next();
-    }
-    batch.push(step.value);
+    const result = await runBatch(task, () => token !== version);
+    if (token !== version) return;
+    batch.push(result);
   }
   results = batch;
   chart();
@@ -225,13 +154,7 @@ const codeReset = rangeInput('program',2,500,ranges,n => {
   const run = sieveTrace(n,method);
   const view = matrixView($('codeGrid'),run);
   const lines = sieveCode(n,method,python);
-  source = lines.map(line => line[1]).join('\n');
-  $('code').replaceChildren(...lines.map(([key,text]) => {
-    const row = document.createElement('span');
-    row.dataset.key = key;
-    row.textContent = text;
-    return row;
-  }));
+  source = displaySource(lines);
   codePlayer(run.frames.length-1,k => {
     const f = run.frames[k];
     const { key, i, j } = f;

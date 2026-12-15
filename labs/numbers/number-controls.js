@@ -76,7 +76,7 @@ function player(id, batch = () => 1, interval = 750, immediate = true) {
   next.onclick = () => seek(cursor + 1);
   reset.onclick = () => seek(0);
   finish.onclick = () => seek(end);
-  const load = (length = 0, paint = null) => { end = length; draw = paint; seek(0); };
+  const load = (length = 0, paint = null, start = 0) => { end = length; draw = paint; seek(start); };
   load.seek = index => seek(index);
   return load;
 }

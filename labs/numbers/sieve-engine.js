@@ -3,12 +3,12 @@
 // A single execution model for playback and comparison. Only small runs record events.
 // 'trial' tests each integer. Both sieves stop at sqrt(n) to isolate the start point.
 function* primeRange(n, method, trace) {
-  const vis = new Uint8Array(n + 1);
+  const vis = new Uint8Array(method === 'trial' ? 0 : n + 1);
   const primes = [];
   let mods = 0, marks = 0, first = 0, budget = 0;
   const record = (key, i = null, j = null, extra = {}) => {
     trace.push({ key, i, j, mods, marks, first, repeats: marks-first,
-      visited: j !== null && j <= n ? Boolean(vis[j]) : null, ...extra });
+      visited: vis.length && j !== null && j <= n ? Boolean(vis[j]) : null, ...extra });
   };
   if (trace) record('init');
   if (method === 'trial') {
@@ -68,7 +68,7 @@ function* primeRange(n, method, trace) {
     }
   }
   if (trace) record('done');
-  return { primes, mods, marks, first, repeats: marks-first };
+  return { primes, mods, marks, first, repeats: marks-first, inner: mods + marks, bytes: vis.byteLength };
 }
 
 function sieveTrace(n, method) {
