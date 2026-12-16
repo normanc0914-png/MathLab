@@ -134,11 +134,11 @@
         <details><summary>每个合数是否都有唯一的最小质因数？</summary>有。质因数集合非空且有限，按大小排序后最小值唯一，即使它在分解式中出现多次。</details>
         <details><summary>为什么 30 在优化埃氏筛中会被标记三次？</summary>2、3、5 都整除 30，各自的平方也不超过 30，所以三轮都会标记它。</details>
         <details><summary>为什么线性筛法不会重复标记 30？</summary>只有 15 × 2 合法。10 × 3 和 6 × 5 都会在试完质数 2 后提前停止。</details>
-        <details><summary>删掉整除停止条件会发生什么？</summary>例如 12 × 3 与 18 × 2 都会写入 36。重复标记重新出现，线性时间的保证也就失去了。</details>
+        <details class="coding"><summary>删掉整除停止条件会发生什么？</summary>例如 12 × 3 与 18 × 2 都会写入 36。重复标记重新出现，线性时间的保证也就失去了。</details>
         <details><summary>把整除停止移到标记之前呢？</summary>2 × 2 会在标记之前就停止，4 可能被误认成质数。</details>
         <details><summary>为什么不会遗漏合数？</summary>将合数除以它的最小质因数得到外层数字。轮到这个数时，更小的质数都不能整除它，因此一定能走到所需的质因数。</details>
         <details><summary>知道最小质因数后，怎样分解整数？</summary>记下这个质因数，用原数除以它。继续查商的最小质因数，直到商为 1。</details>
-        <details><summary>为什么线性筛法只需要线性数量的步骤？</summary>每个合数只生成一次。每轮最多再做一次因越界而停止的检查。合数数量与外层轮数都不超过 n。</details>
+        <details class="coding"><summary>为什么线性筛法只需要线性数量的步骤？</summary>每个合数只生成一次。每轮最多再做一次因越界而停止的检查。合数数量与外层轮数都不超过 n。</details>
       </section>
     </div>
   </main>

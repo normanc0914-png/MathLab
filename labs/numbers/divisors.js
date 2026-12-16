@@ -225,6 +225,7 @@ async function compare(n) {
   paint();
 }
 $('times').onchange=rangeInput('arena',1,1000000,[1,36,360,9973,1000000],compare,360,'整数 n');
+arenaLifecycle(() => { version++; }, $('times').onchange);
 
 const batchPlay=player('batch');
 rangeInput('batch',1,500,[12,36,100,500],n=>{

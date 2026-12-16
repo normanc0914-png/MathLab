@@ -63,6 +63,7 @@ function runGcd(a, b, method = 'D', trace) {
       }
     }
   } else if (method === 'C') {
+    if (trace) record('condition', '比较两个数，若相等则结束');
     while (a !== b) {
       stats.loops++;
       stats.subs++;

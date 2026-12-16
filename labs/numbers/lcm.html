@@ -16,6 +16,7 @@
   <script defer src="lcm-engine.js"></script>
   <script defer src="period-timeline.js"></script>
   <script defer src="lcm.js"></script>
+  <script defer src="classroom.js"></script>
 </head>
 <body id="home">
   <header>
@@ -45,8 +46,9 @@
     </div>
     <div class="wrap content">
       <div class="row jumps">
+        <label><input id="mathOnly" type="checkbox"> 纯数学模式</label>
         <a href="#lights">周期重合</a><a href="#multiples">倍数探索</a><a href="#blocksLab">质因数积木</a>
-        <a href="#arena">效率竞技场</a><a href="#program">程序执行</a><a href="#uses">数学应用</a><a href="#questions">思考题</a>
+        <a class="coding" href="#arena">效率竞技场</a><a class="coding" href="#program">程序执行</a><a href="#uses">数学应用</a><a href="#questions">思考题</a>
       </div>
       <section class="panel" id="lights">
         <h2>周期重合实验</h2>
@@ -60,7 +62,7 @@
         <div class="inputs"></div><div id="sequences"></div>
         <div class="row"><button id="more">展示更多倍数</button><span id="page"></span></div>
         <div class="note" id="series"></div>
-        <p>一个正整数的正因数不会超过它本身，个数有限。倍数却能一直写下去。绿色标出公倍数，深绿色的第一个就是最小公倍数。</p>
+        <p>一个正整数的正因数不会超过它本身，个数有限。倍数却能一直写下去。「公」标出其他公倍数，带星号的第一个就是最小公倍数。</p>
         <p>把任意正公倍数除以最小公倍数，余数仍能被这两个数整除。余数若大于 0，就得到一个更小的正公倍数，产生矛盾。所以所有正公倍数都是最小公倍数的正整数倍。</p>
       </section>
       <section class="panel" id="blocksLab">
@@ -72,7 +74,7 @@
         <p>最大公约数取两边都有的积木，最小公倍数要装得下任意一边。每种积木取少的一份和多的一份，合起来正好是原来的总数。</p>
         <p>对每个质数，min(x, y) + max(x, y) = x + y。因此两边相乘时，每个质数的指数相同，得到 <b>gcd(a, b) × lcm(a, b) = a × b</b>。</p>
       </section>
-      <section class="panel" id="arena">
+      <section class="panel coding" id="arena">
         <h2>算法效率竞技场</h2>
         <div class="inputs"></div>
         <div class="row">
@@ -82,7 +84,7 @@
         <div id="bars"></div><div id="agreement" role="status" class="note"></div>
         <p>A 逐个检查，最多执行 100000 轮，未完成时只显示已执行的次数。B 只检查较大数的倍数，每轮取模一次。C 用辗转相除法，先除后乘。每次进入循环体计一轮，A 的第一次取模不通过时会跳过第二次。次数不等同于运行时间。</p>
       </section>
-      <section class="panel" id="program">
+      <section class="panel coding" id="program">
         <div class="row"><h2>程序执行</h2>
           <select id="method" aria-label="算法"><option value="A">A · 逐个枚举</option><option value="B">B · 倍数枚举</option><option value="C" selected>C · 欧几里得优化</option></select>
         </div>

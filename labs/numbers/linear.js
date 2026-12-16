@@ -325,3 +325,4 @@ rangeInput('database',1,500,ranges,n => {
   });
   cells[Math.min(n,60)].click();
 });
+arenaLifecycle(() => { version++; }, arenaReset);

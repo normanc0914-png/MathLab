@@ -197,3 +197,4 @@ $('mathOnly').onchange = () => {
   codeReset();
 };
 $('mathOnly').onchange();
+arenaLifecycle(() => { version++; }, arenaReset);

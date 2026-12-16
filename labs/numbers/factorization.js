@@ -75,7 +75,8 @@ function drawTree() {
   const prompt = byId('prompt');
   choices.replaceChildren();
   byId('undo').disabled = !historyNodes.length;
-  grow.hidden = manual;
+  for (const el of [grow,byId('growStep'),byId('growEnd'),byId('growRate')]) el.hidden = manual;
+  byId('growStep').disabled = byId('growEnd').disabled = !root;
   grow.disabled = !root;
   grow.textContent = growth === null ? (historyNodes.length ? '继续分解' : '开始分解') : '暂停分解';
   if (!root) {
@@ -91,7 +92,7 @@ function drawTree() {
   } : null, historyNodes.at(-1));
   if (!pending) {
     stopTree();
-    grow.disabled = true;
+    byId('growStep').disabled = byId('growEnd').disabled = grow.disabled = true;
     grow.textContent = '已完成';
     const list = sortedLeaves(root);
     const product = list.reduce((a, b) => a * b, 1);
@@ -102,7 +103,7 @@ function drawTree() {
     prompt.textContent = '下一步　' + pending.value + ' = ' + pairsOf(pending.value)[0].join(' × ') +
       '，左边是它的最小质因数。';
   } else if (!selected) {
-    prompt.textContent = '点击任意尚未拆开的蓝色节点，选择一种拆法。';
+    prompt.textContent = '点击任意尚未拆开的合数节点，选择一种拆法。';
   } else {
     prompt.textContent = '把 ' + selected.value + ' 拆成哪两个因数？';
     for (const pair of pairsOf(selected.value)) {
@@ -125,14 +126,26 @@ function restartTree(value) {
   historyNodes = [];
   drawTree();
 }
+function growOne() {
+  divide(pairsOf(selected.value)[0][0]);
+}
+function runTree() {
+  stopTree();
+  growth = setInterval(growOne, 950 / +byId('growSpeed').value);
+}
+byId('growSpeed').onchange = () => { if (growth !== null) runTree(); };
+byId('growStep').onclick = () => { stopTree(); growOne(); };
+byId('growEnd').onclick = () => {
+  stopTree();
+  while (selected) growOne();
+};
 grow.onclick = () => {
   if (growth !== null) {
     stopTree();
     drawTree();
   } else {
-    const tick = () => divide(pairsOf(selected.value)[0][0]);
-    growth = setInterval(tick, 950);
-    tick();
+    runTree();
+    growOne();
   }
 };
 byId('undo').onclick = () => {
@@ -286,6 +299,7 @@ for (const button of byId('languages').querySelectorAll('button:not(#copy)')) {
     for (const item of button.parentElement.querySelectorAll('button:not(#copy)')) {
       item.setAttribute('aria-pressed', item === button);
     }
+    pause();
     showCode();
   };
 }
@@ -345,3 +359,10 @@ function compare(value) {
   });
 }
 bindInput('large', 'samples', 'warning', compare, 1000000);
+
+window.addEventListener('pagehide', () => {
+  stopTree();
+  pause();
+  drawTree();
+  render();
+});

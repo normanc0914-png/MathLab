@@ -1,4 +1,12 @@
-# MathLab 数学实验室 · V0.2.9
+# MathLab 数学实验室 · V0.2.10 验收分支
+
+本次仅整理九个数论实验的验收与质量修复。详见[验收报告](docs/acceptance-v0.2.md)，包含各页功能、已知问题、自动化用例与发布前检查。正式发布和标签仍待人工决定。
+
+## 复测
+
+- 九个实验均可切换纯数学模式。旧版因数、质数、质因数分解和最大公约数页切换语言时暂停并保留当前步骤。其他代码播放器切换语言时重置。
+- 数学和静态资源测试使用 Node.js 内置模块。在仓库根目录运行 `node tests/acceptance.cjs`。Windows PowerShell 下可运行 `Get-ChildItem tests/*.cjs | ForEach-Object { node $_.FullName; if ($LASTEXITCODE) { throw $_.Name } }` 复测全部脚本。
+- 可选浏览器验收执行 `python tests/browser_acceptance.py`。仅测试时需要 Python、Playwright、Chromium 与 g++。脚本会在本机临时端口下加载项目并编译、运行页面示例，请仅在可信代码上运行。
 
 ## 本地浏览
 解压整个项目，保持目录结构，双击 index.html。网站使用 HTML5、CSS3、原生 JavaScript 和本地 SVG，无需安装依赖或联网。
@@ -21,7 +29,7 @@
 
 - labs/numbers/gcd.html、gcd.js、css/gcd.css 提供最大公约数实验。gcd-engine.js 负责算法和几何步骤，gcd-code.js 提供两种语言的代码，复用 factorization-engine.js。
 - labs/numbers/lcm.html、lcm.js 与 css/lcm.css 提供第五个实验。lcm-engine.js 提供枚举、运算计数、质因数指数和代码示例。
-- number-controls.js 是最大公约数与最小公倍数共享的输入、播放和复制组件。period-timeline.js 接受两个周期、首次重合时间、单位和名称，返回按指定时刻绘制的函数。
+- number-controls.js 为最大公约数至快速幂六页提供播放和复制组件，也支持双整数输入。period-timeline.js 接受两个周期、首次重合时间、单位和名称，返回按指定时刻绘制的函数。
 - labs/numbers/sieve.html、sieve.js、sieve-engine.js、sieve-code.js 和 css/sieve.css 提供埃氏筛实验与代码演示。number-matrix.js 和 factor-axis.js 与质数实验共用。
 
 - labs/numbers/linear.html、linear.js、linear-engine.js、linear-code.js 和 css/linear.css 提供线性筛实验。两种筛法通过 sieve-view.js 共用输入、矩阵渲染、来源查询和分批执行逻辑，通过 number-controls.js 共用播放控制。

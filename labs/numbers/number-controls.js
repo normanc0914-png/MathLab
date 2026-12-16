@@ -61,6 +61,9 @@ function player(id, batch = () => 1, interval = 750, immediate = true) {
     next.disabled = finish.disabled = cursor === end;
     if (draw) draw(cursor);
   }
+  window.addEventListener('pagehide', () => {
+    if (timer !== null) seek(cursor);
+  });
   function run() {
     pause();
     timer = setInterval(() => seek(cursor + batch(end), true), interval / +speed.value);
@@ -97,4 +100,12 @@ function bindCopy(getSource) {
       area.select();
     }
   };
+}
+
+// Discard deferred batches on navigation, including pages kept in the back-forward cache.
+function arenaLifecycle(cancel, refresh) {
+  window.addEventListener('pagehide', cancel);
+  window.addEventListener('pageshow', event => {
+    if (event.persisted) refresh();
+  });
 }

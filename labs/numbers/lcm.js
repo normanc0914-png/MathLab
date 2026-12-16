@@ -43,6 +43,7 @@ inputs('multiples',100,[[12,18],[8,9],[99,100],[1,1]], (a,b) => {
         const chip = document.createElement('span');
         chip.textContent = n;
         if (n === first) chip.textContent += ' ★ 最小';
+        else if (n % first === 0) chip.textContent += ' 公';
         chip.className = n === first ? 'minimum' : n % first === 0 ? 'joint' : '';
         row.append(chip);
       }
@@ -110,7 +111,7 @@ function chart() {
   }).join('');
 }
 $('metric').onchange = $('scale').onchange = chart;
-inputs('arena',1000000,[[12,18],[100,100],[24,120],[97,101],[999983,999979],[1000000,500000]], async (a,b) => {
+const refreshArena = inputs('arena',1000000,[[12,18],[100,100],[24,120],[97,101],[999983,999979],[1000000,500000]], async (a,b) => {
   const token = ++generation;
   results = [];
   clear('bars','agreement');
@@ -198,3 +199,4 @@ function fractions() {
 }
 fractionInputs.forEach(input => input.oninput = fractions);
 fractions();
+arenaLifecycle(() => { generation++; }, refreshArena);

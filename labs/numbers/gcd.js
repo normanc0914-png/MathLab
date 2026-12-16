@@ -204,6 +204,7 @@ const languages = $('languages').querySelectorAll('button:not(#copy)');
 for (const button of languages) button.onclick = () => {
   python = button.textContent === 'Python';
   for (const other of languages) other.setAttribute('aria-pressed', button === other);
+  programPlayer.seek(frameIndex);
   showCode();
 };
 bindCopy(() => source);

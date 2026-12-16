@@ -14,6 +14,7 @@
   <script defer src="factorization-engine.js"></script>
   <script defer src="number-controls.js"></script>
   <script defer src="gcd.js"></script>
+  <script defer src="classroom.js"></script>
 </head>
 <body id="home">
   <header>
@@ -43,9 +44,10 @@
     </div>
     <div class="wrap content">
       <div class="row jumps">
+        <label><input id="mathOnly" type="checkbox"> 纯数学模式</label>
         <a href="#cut">矩形切割</a><a href="#proof">辗转相除</a><a href="#sets">公因数</a>
-        <a href="#powers">质因数分解</a><a href="#subtract">更相减损</a><a href="#arena">效率竞技场</a>
-        <a href="#program">代码实验</a><a href="#uses">实际应用</a><a href="#questions">课堂思考</a>
+        <a href="#powers">质因数分解</a><a href="#subtract">更相减损</a><a class="coding" href="#arena">效率竞技场</a>
+        <a class="coding" href="#program">代码实验</a><a href="#uses">实际应用</a><a href="#questions">课堂思考</a>
       </div>
       <section class="panel" id="cut">
         <div class="row"><h2>欧几里得矩形切割</h2>
@@ -98,7 +100,7 @@
         <p>若 a &gt; b，公因数能整除 a − b 和 b。反过来，能整除差与 b 的数也整除它们的和 a。因此每次相减都保留最大公约数。两数相等时，这个数就是答案。</p>
         <p>例如 48 − 18 − 18 = 12，一次 48 % 18 就能得到相同的余数。若能整除，减法在两数相等时停下，取模则直接得到 0。长序列自动播放会合并连续减法，单步仍只减一次。</p>
       </section>
-      <section id="arena" class="panel">
+      <section id="arena" class="panel coding">
         <h2>算法效率竞技场</h2>
         <div class="inputs"></div>
         <div class="row">
@@ -109,7 +111,7 @@
         <p>令 N 为较大输入。条长仅比较所选操作的次数，不代表实际运行时间。减法只计两数求差，循环计进入核心循环体的次数，不计下标更新和界面绘制。对数坐标用 ln(1 + 次数)，零次仍为零。</p>
         <details><summary>怎样统计短路和分解操作？</summary>A 从较小数倒数，只有第一个数能整除时才计算第二次取模。B 两个数都做平方根试除，计入退出内层循环的失败取模，随后用双指针逐对比较质因数。每对算一次比较；循环包括两次分解的外层、内层和匹配循环。</details>
       </section>
-      <section class="panel" id="program">
+      <section class="panel coding" id="program">
         <div class="row"><h2>代码与变量同步</h2>
           <select id="method" aria-label="代码算法"><option value="D">辗转相除 · 循环</option><option value="R">辗转相除 · 递归</option><option value="A">逆向枚举</option><option value="B">质因数分解</option><option value="C">更相减损术</option></select>
         </div>
