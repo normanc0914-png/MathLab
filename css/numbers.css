@@ -86,3 +86,24 @@ summary { color: var(--ink); font-weight: bold }
   code span { padding: 0 4px }
   .panel h2 { font-size: 18px }
 }
+
+/* Shared classroom controls and non-colour cues for the early labs. */
+.math .coding { display: none }
+.math .workspace:has(> .coding), .math #trial .workspace { grid-template-columns: minmax(0,1fr) }
+.jumps label:has(#mathOnly) { display: flex; align-items: center; gap: 6px; order: 1; margin-left: auto; cursor: pointer; color: var(--blue); font-weight: bold }
+.jumps #mathOnly { width: 19px; min-height: auto; height: 19px; accent-color: var(--blue) }
+.actions button, .actions select { min-height: 42px }
+.panel pre { max-width: 100% }
+#matrix .factor::after { content: '✓' }
+#matrix .current::after { content: '▶' }
+#matrix :is(.factor,.current) { display: flex; align-items: center; justify-content: center; gap: 2px }
+#grid .prime::after, .branch .hit::after { content: '质' }
+#candidates .checking::before, .branch .checking::before { content: '▶' }
+#candidates :is(.hit,.tested)::after { content: '✓' }
+#candidates .hit::after { content: '因' }
+#grid .prime::after, #candidates span::after, #candidates span::before, .branch .node::after, .branch .node::before { font-size: 10px }
+@media (max-width: 560px) {
+  .actions { gap: 6px }
+  .actions button { padding: 6px 10px }
+  #candidates span { overflow-wrap: anywhere }
+}

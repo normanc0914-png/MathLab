@@ -95,7 +95,8 @@ function pause() {
 function buttons() {
   const done = cursor === frames.length - 1;
   play.disabled = byId('copy').disabled = !n;
-  step.disabled = !n || done;
+  byId('back').disabled = cursor < 0;
+  byId('finish').disabled = step.disabled = !n || done;
   play.textContent = timer !== null ? '暂停实验' : cursor < 0 || done ? '开始实验' : '继续实验';
 }
 
@@ -121,7 +122,7 @@ function reset() {
       const possible = algorithm.value === 'A' ||
         (algorithm.value === 'B' ? i * i <= n : i === 2 || (i % 2 && i * i <= n));
       const cell = document.createElement('span');
-      cell.className = possible ? 'waiting' : 'skip';
+      cell.dataset.initial = cell.className = possible ? 'waiting' : 'skip';
       cell.textContent = i;
       cells.append(cell);
     }
@@ -138,10 +139,14 @@ function monitor() {
 }
 
 function advance() {
-  const { key, i, r, count, flag } = frames[++cursor];
+  cursor++;
+  paintFrame();
+}
+function paintFrame() {
+  const { key, i, r, count, flag } = frames[cursor];
   const cell = cells.children[i - 2];
-  const formula = n + ' % ' + i;
-  const expression = formula + ' = ' + r;
+  const formula = n + ' ÷ ' + i;
+  const expression = formula + ' 余 ' + r;
   const messages = {
     init: '先判断 n 是否至少为 2。',
     loop: '正在检测 ' + formula,
@@ -149,7 +154,7 @@ function advance() {
     test: expression + '，不能整除。',
     hit: expression + '，找到因数 ' + i + '，停止试除。',
     next: '更新 i 为 ' + i + '，接下来检查循环条件。',
-    result: '检测结束，共取模 ' + count + ' 次。'
+    result: '检测结束，共试除 ' + count + ' 次。'
   };
   if (key === 'loop') {
     cell.className = 'checking';
@@ -171,6 +176,29 @@ function advance() {
   highlight();
   buttons();
 }
+
+// Rebuild cell states from the trace without replaying DOM layouts.
+function seekTrial(index) {
+  pause();
+  if (index < 0) return reset();
+  byId('answer').textContent = '';
+  for (const cell of cells.children) cell.className = cell.dataset.initial;
+  for (let k=0; k<=index; k++) {
+    const {key,i} = frames[k];
+    const cell = cells.children[i-2];
+    if (key === 'loop') cell.className = 'checking';
+    if (key === 'test') cell.className = 'tested';
+    if (key === 'hit') {
+      cell.className = 'hit';
+      for (const item of cells.querySelectorAll('.waiting')) item.className = 'skip';
+    }
+  }
+  cursor = index;
+  paintFrame();
+}
+byId('back').onclick = () => seekTrial(cursor-1);
+byId('finish').onclick = () => seekTrial(frames.length-1);
+window.addEventListener('pagehide', () => { pause(); buttons(); });
 
 function schedule() {
   pause();
@@ -201,6 +229,8 @@ for (const button of byId('languages').querySelectorAll('button:not(#copy)')) {
     for (const item of byId('languages').querySelectorAll('button:not(#copy)')) {
       item.setAttribute('aria-pressed', item === button);
     }
+    pause();
+    buttons();
     showCode();
     if (cursor >= 0) monitor();
   };

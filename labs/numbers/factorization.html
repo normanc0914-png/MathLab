@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="../../css/factorization.css">
   <script defer src="factorization-engine.js"></script>
   <script defer src="factorization.js"></script>
+  <script defer src="classroom.js"></script>
 </head>
 <body id="home">
   <header>
@@ -40,14 +41,15 @@
     </div>
     <div class="wrap content">
       <div class="row jumps">
-        <a href="#tree">分解树</a><a href="#routes">路径对比</a><a href="#division">短除法与代码</a>
-        <a href="#factory">整数构建工厂</a><a href="#arena">效率竞技场</a><a href="#questions">课堂思考</a>
+        <label><input id="mathOnly" type="checkbox"> 纯数学模式</label>
+        <a href="#tree">分解树</a><a href="#routes">路径对比</a><a href="#division">短除法</a>
+        <a href="#factory">整数构建工厂</a><a class="coding" href="#arena">效率竞技场</a><a href="#questions">课堂思考</a>
       </div>
       <section class="panel" id="tree">
         <div class="row"><h2>质因数分解树</h2>
           <div class="row" id="modes"><button aria-pressed="true">自动分解</button><button aria-pressed="false">自主分解</button></div>
         </div>
-        <p>能整除一个整数的质数叫作它的质因数。试着拆开蓝色的合数，直到每个末端都变成绿色的质数。</p>
+        <p>能整除一个整数的质数叫作它的质因数。试着拆开蓝色的合数，直到每个末端都变成带「质」标记的质数。</p>
         <div class="row">
           <label for="treeN">整数</label><input id="treeN" inputmode="numeric" value="360" aria-describedby="treeError">
           <small>2～10000</small>
@@ -55,11 +57,14 @@
         </div>
         <p role="alert" id="treeError"></p>
         <div class="row actions">
-          <button id="grow">开始分解</button><button id="undo">撤销上一步</button><button id="restart">重新开始</button>
+          <button id="grow">开始分解</button>
+          <button id="growStep">下一步</button><button id="growEnd">看结果</button>
+          <button id="undo">撤销上一步</button><button id="restart">重新开始</button>
+          <label id="growRate">速度 <select id="growSpeed"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="5">5×</option></select></label>
           <div class="row keys"><span class="tested">合数</span><span class="checking">当前</span><span class="hit">质数</span></div>
         </div>
         <div class="canvas" id="forest" tabindex="0" aria-label="分解树，可滚动查看"></div>
-        <small>树较大时，可在点阵区域内上下或左右滚动。</small>
+        <small>树较大时，可在树形区域内上下或左右滚动。</small>
         <div id="prompt" role="status"></div><div id="choices" class="row"></div>
       </section>
 
@@ -86,7 +91,7 @@
         </div>
         <p id="error" role="alert"></p>
         <div class="row actions">
-          <button id="play">开始实验</button><button id="step">单步执行</button><button id="back">上一步</button>
+          <button id="play">开始实验</button><button id="back">上一步</button><button id="step">下一步</button>
           <button id="reset">重置</button><button id="finish">直接看结果</button>
           <label class="row">速度<select id="speed"><option value="0.5">0.5×</option><option selected value="1">1×</option><option value="2">2×</option><option value="5">5×</option><option value="20">20×</option></select></label>
         </div>
@@ -94,11 +99,11 @@
           <div>
             <div id="ladder"></div>
             <div id="process"></div>
-            <div id="variables"></div>
+            <div class="coding" id="variables"></div>
             <p id="extracted"></p>
             <strong id="answer" role="status"></strong>
           </div>
-          <div>
+          <div class="coding">
             <div class="row" id="languages"><button aria-pressed="true">C++98</button><button aria-pressed="false">Python</button><button id="copy">复制代码</button></div>
             <small id="notice" role="status"></small>
             <pre><code id="code"></code></pre>
@@ -120,7 +125,7 @@
         <p>一个质数的指数为 e 时，正因数中它的指数可从 0 选到 e，共 e + 1 种选择。把各项的选择数相乘，就得到正因数个数。</p>
       </section>
 
-      <section class="panel" id="arena">
+      <section class="panel coding" id="arena">
         <h2>算法效率竞技场</h2>
         <div class="row">
           <label for="large">整数</label><input id="large" inputmode="numeric" value="360" aria-describedby="warning"><small>2～1000000</small>
@@ -134,7 +139,7 @@
         <h2>课堂思考</h2>
         <details><summary>为什么质数不能继续进行非平凡因数分解？</summary>质数只有 1 和它自己两个正因数。若能拆成两个都大于 1 的整数，它就有了第三个正因数。</details>
         <details><summary>为什么不同分解树最终得到的质因数相同？</summary>每次拆分都保持乘积不变。根据算术基本定理，同一整数的质因数及其重数唯一，所以改变的是树的形状和提取顺序。</details>
-        <details><summary>为什么分解程序使用 while 而不是 if？</summary>12 ÷ 2 = 6，6 还能再除以 2。只用一次 if 就换下一个候选数，会漏掉重复的质因数。</details>
+        <details class="coding"><summary>为什么分解程序使用 while 而不是 if？</summary>12 ÷ 2 = 6，6 还能再除以 2。只用一次 if 就换下一个候选数，会漏掉重复的质因数。</details>
         <details><summary>为什么 n 在分解过程中会不断变小？</summary>只有整除时才更新 n。每次用至少为 2 的质因数去除，得到的商至多是原来的一半。</details>
         <details><summary>为什么平方根优化结束后，剩余的大于 1 的数字一定是质数？</summary>若余下的是合数，它必有一个不超过其平方根的质因数。但这些候选数都已试过，能整除的也已全部提取，产生矛盾。</details>
         <details><summary>如何根据质因数分解计算两个数字的最大公约数？</summary>取共同质因数，每个取较小的指数，再相乘。例如 12 = 2² × 3，18 = 2 × 3²，最大公约数为 2 × 3 = 6。没有共同质因数时答案为 1。</details>

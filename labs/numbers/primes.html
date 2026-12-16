@@ -12,6 +12,7 @@
   <script defer src="number-matrix.js"></script>
   <script defer src="factor-axis.js"></script>
   <script defer src="primes.js"></script>
+  <script defer src="classroom.js"></script>
 </head>
 <body id="home">
   <header>
@@ -41,8 +42,9 @@
     </div>
     <div class="wrap content">
       <div class="row jumps">
-        <a href="#distribution">质数分布</a><a href="#trial">判断动画与代码</a>
-        <a href="#root">平方根原理</a><a href="#arena">效率竞技场</a><a href="#questions">课堂思考</a>
+        <label><input id="mathOnly" type="checkbox"> 纯数学模式</label>
+        <a href="#distribution">质数分布</a><a href="#trial">判断动画</a>
+        <a href="#root">平方根原理</a><a class="coding" href="#arena">效率竞技场</a><a href="#questions">课堂思考</a>
       </div>
       <section class="panel" id="distribution">
         <div class="row">
@@ -83,7 +85,7 @@
         </div>
         <p id="error" role="alert"></p>
         <div class="row actions">
-          <button id="play">开始实验</button><button id="step">单步执行</button><button id="reset">重新开始</button>
+          <button id="play">开始实验</button><button id="back">上一步</button><button id="step">下一步</button><button id="finish">看结果</button><button id="reset">重新开始</button>
           <label class="row">动画速度
             <select id="speed"><option value="0.5">0.5×</option><option selected value="1">1×</option><option value="2">2×</option><option value="4">4×</option><option value="20">20×</option></select>
           </label>
@@ -91,22 +93,22 @@
         <div class="workspace">
           <div>
             <div class="row keys">
-              <span class="waiting">待检</span><span class="tested">已检</span>
-              <span class="checking">正在检测</span><span class="skip">无需检测</span><span class="hit">找到因数</span>
+              <span class="waiting">待检</span><span class="tested">✓ 已检</span>
+              <span class="checking">▶ 正在检测</span><span class="skip">无需检测</span><span class="hit">找到因数</span>
             </div>
             <div id="candidates"></div>
             <div id="process"></div>
-            <div id="variables"></div>
+            <div class="coding" id="variables"></div>
             <strong id="answer" role="status"></strong>
           </div>
-          <div>
+          <div class="coding">
             <div class="row" id="languages">
               <button aria-pressed="true">C++98</button><button aria-pressed="false">Python</button>
               <button id="copy">复制代码</button>
             </div>
             <small role="status" id="notice"></small>
             <pre><code id="code"></code></pre>
-            <p>flag 表示目前仍可能是质数。取模结果为 0 时就找到了因数。代码输出两项，第一项为质数标记（1 表示是，0 表示否），第二项为取模次数。</p>
+            <p>% 表示求余数。flag 表示目前仍可能是质数。取模结果为 0 时就找到了因数。代码输出两项，第一项为质数标记（1 表示是，0 表示否），第二项为取模次数。</p>
           </div>
         </div>
       </section>
@@ -119,10 +121,10 @@
         <div id="pairList" class="row"></div>
         <p id="proof"></p>
         <p>把 n 写成 a × b（a ≤ b），就有 a² ≤ a × b = n，所以 a ≤ √n。只要有一对大于 1 的因数，较小的那个一定在界线左侧或正好压在线上。</p>
-        <p>因此循环包含等号。对正整数 i，写成 i ≤ ⌊n / i⌋ 还能避免计算 i × i 时整数溢出。</p>
+        <p class="coding">因此循环包含等号。对正整数 i，写成 i ≤ ⌊n / i⌋ 还能避免计算 i × i 时整数溢出。</p>
       </section>
 
-      <section class="panel" id="arena">
+      <section class="panel coding" id="arena">
         <h2>算法效率竞技场</h2>
         <div class="row">
           <label for="large">n</label><input id="large" value="97" inputmode="numeric" aria-describedby="warning">
@@ -141,7 +143,7 @@
         <details><summary>为什么 2 是唯一的偶质数？</summary>2 只有 1 和 2 两个正因数。所有大于 2 的偶数都多了一个正因数 2。</details>
         <details><summary>为什么只需要检测到平方根？</summary>如果一对因数都大于 √n，它们的乘积就会大于 n。别漏掉 49 = 7 × 7 这种恰好相等的情况。</details>
         <details><summary>为什么判断 100 可能比判断 97 更快？</summary>试到 2 就能判定 100 是合数。97 是质数，必须把算法规定的候选数都检查完。</details>
-        <details><summary>跳过偶数后，为什么时间复杂度仍然是 O(√n)？</summary>最坏情况下约试 √n / 2 次。输入扩大到四倍，候选数仍大约翻倍。常数因子不改变增长的数量级。</details>
+        <details class="coding"><summary>跳过偶数后，为什么时间复杂度仍然是 O(√n)？</summary>最坏情况下约试 √n / 2 次。输入扩大到四倍，候选数仍大约翻倍。常数因子不改变增长的数量级。</details>
         <details><summary>如何快速找出 1～10000 中的全部质数？</summary>用埃氏筛法。从 2 开始，把每个质数从平方起的倍数标为合数。处理到 100 后，所有大于 1 且未标记的数就是质数。</details>
       </section>
     </div>

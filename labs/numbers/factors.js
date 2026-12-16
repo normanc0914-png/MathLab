@@ -9,6 +9,7 @@ const matrix = byId('matrix');
 let language = 'C++';
 let n, i, remainder, found, pairs, phase;
 let timer = null;
+const snapshots = [];
 
 // Both snippets use the same four execution points.
 function showCode() {
@@ -76,7 +77,9 @@ function conclude() {
 }
 
 function controls() {
-  play.disabled = step.disabled = !n;
+  byId('back').disabled = !snapshots.length;
+  byId('finish').disabled = !n || phase === 'done';
+  play.disabled = !n;
   play.textContent = timer !== null ? '暂停实验' :
     phase === 'ready' || phase === 'done' ? '开始实验' : '继续实验';
   step.disabled = !n || phase === 'done';
@@ -91,11 +94,11 @@ function render() {
   byId('variables').textContent = 'n = ' + n + '　i = ' + (i || '—') +
     '　余数 r = ' + (remainder ?? '—');
   byId('found').textContent = found.join('、') || '暂无';
-  const formula = n + ' % ' + i + ' = ' + remainder;
+  const formula = n + ' ÷ ' + i + ' 余 ' + remainder;
   const messages = {
     ready: '点击开始实验，观察哪些数能整除 ' + n + '。',
     loop: '正在检测 ' + i + '，它能整除 ' + n + ' 吗？',
-    mod: formula + '　（% 表示求余数）',
+    mod: formula,
     test: formula + (remainder === 0 ? '　余数为 0，可以整除' : '　有余数，不能整除'),
     print: formula + '　记录因数 ' + i,
     done: formula + '　检测完成'
@@ -117,6 +120,7 @@ function reset() {
   for (const button of byId('quick').children) {
     button.setAttribute('aria-pressed', Number(button.textContent) === n);
   }
+  snapshots.length = 0;
   i = 0;
   found = [];
   remainder = null;
@@ -140,7 +144,8 @@ function reset() {
 }
 
 // Advance one highlighted statement. Only the print step records a factor.
-function advance() {
+function advance(paint = true) {
+  snapshots.push({ i, remainder, phase, size: found.length });
   if (phase === 'loop') {
     remainder = n % i;
     phase = 'mod';
@@ -160,8 +165,27 @@ function advance() {
     remainder = null;
     phase = 'loop';
   }
-  render();
+  if (paint) render();
 }
+
+byId('back').onclick = () => {
+  pause();
+  const previous = snapshots.pop();
+  ({ i, remainder, phase } = previous);
+  found.length = previous.size;
+  for (const cell of matrix.children) {
+    const value = Number(cell.textContent);
+    cell.className = found.includes(value) ? 'factor' : value === i ? 'current' : '';
+  }
+  byId('result').textContent = '完成实验后，这里会显示全部因数和数字的性质。';
+  render();
+};
+byId('finish').onclick = () => {
+  pause();
+  while (phase !== 'done') advance(false);
+  render();
+};
+window.addEventListener('pagehide', () => { pause(); if (n) render(); });
 
 function schedule() {
   pause();
@@ -199,7 +223,8 @@ for (const button of byId('quick').children) {
 for (const button of byId('languages').children) {
   button.onclick = () => {
     language = button.textContent;
-    if (n) showCode();
+    pause();
+    if (n) render();
     else for (const item of button.parentElement.children) {
       item.setAttribute('aria-pressed', item === button);
     }

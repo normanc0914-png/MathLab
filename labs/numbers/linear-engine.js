@@ -9,7 +9,7 @@ function* linearRange(n, trace = null, withSpf = false) {
   function record(key, i = null, j = null, r = null) {
     const p = j !== null && j < cnt ? prime[j] : null;
     trace.push({ key, i, j, p, product:p ? i*p : null, r, cnt, first, marks,
-      repeats:marks-first, mods, inner, composite:Boolean(vis[i]) });
+      repeats:marks-first, mods, inner, composite:i !== null && i <= n && Boolean(vis[i]) });
   }
   if (trace) record('init',2);
   for (let i = 2; i <= n; i++) {

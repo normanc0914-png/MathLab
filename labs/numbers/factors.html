@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="../../css/home.css">
   <link rel="stylesheet" href="../../css/numbers.css">
   <script defer src="factors.js"></script>
+  <script defer src="classroom.js"></script>
 </head>
 <body id="home">
   <header>
@@ -36,6 +37,8 @@
       </div>
     </div>
     <div class="wrap content">
+      <div class="row jumps">
+        <label><input id="mathOnly" type="checkbox"> 纯数学模式</label></div>
       <section class="panel controls" aria-label="实验控制">
         <div class="row">
           <label for="number">实验数字 n</label>
@@ -48,7 +51,7 @@
         <p id="error" role="alert"></p>
         <div class="row actions">
           <button id="play">开始实验</button>
-          <button id="step">单步执行</button>
+          <button id="back">上一步</button><button id="step">下一步</button><button id="finish">看结果</button>
           <button id="reset">重新开始</button>
           <label class="row">动画速度
             <select id="speed">
@@ -63,16 +66,17 @@
       <div class="workspace">
         <section class="panel">
           <div class="row"><h2>数字矩阵</h2><span id="progress"></span></div>
-          <div class="row legend"><span>普通数字</span><span>正在检测</span><span>已确认的因数</span></div>
+          <div class="row legend"><span>普通数字</span><span>▶ 正在检测</span><span>✓ 已确认的因数</span></div>
           <div id="matrix"></div>
           <div id="process"></div>
         </section>
-        <section class="panel">
+        <section class="panel coding">
           <div class="row">
             <h2>代码同步</h2>
             <div class="row" id="languages"><button>C++</button><button>Python</button></div>
           </div>
           <pre><code id="code"></code></pre>
+          <small>代码中的 % 表示求除法的余数。</small>
           <div id="variables"></div>
           <p>已发现的因数　<strong id="found"></strong></p>
         </section>

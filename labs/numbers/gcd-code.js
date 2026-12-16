@@ -53,7 +53,7 @@ function gcdLines(a, b, method, py) {
     line('y', '    else ++j;', '    else:\n        j += 1');
     if (!py) add('', '  }');
   } else if (method === 'C') {
-    line('', '  while (a != b) {', 'while a != b:');
+    line('condition', '  while (a != b) {', 'while a != b:');
     line('subA', '    if (a > b) a -= b;', '    if a > b:\n        a -= b');
     line('subB', '    else b -= a;', '    else:\n        b -= a');
     if (!py) add('', '  }');
