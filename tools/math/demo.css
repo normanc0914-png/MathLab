@@ -1,0 +1,27 @@
+.bar {justify-content:space-between}
+.bar label {display:flex;align-items:center;gap:8px;cursor:pointer}
+.bar input {accent-color:var(--blue);width:18px;height:18px}
+main.wrap {display:grid;grid-template-columns:225px minmax(0,1fr);gap:26px;padding:30px 0 60px}
+aside {padding:8px 0}
+aside h1 {font-size:26px;letter-spacing:0}
+aside p,.files small {font-size:14px;color:var(--muted);margin:7px 0 20px}
+#tools {display:grid;gap:7px}
+aside button {background:transparent;color:#2c426b;cursor:pointer;border:1px solid transparent;padding:12px 16px;gap:13px;font-weight:600;border-radius:12px}
+aside button:hover {background:#e8efff}
+#tools svg {width:24px;stroke-width:1.65;stroke-linejoin:round}
+#tools button[aria-pressed=true] {background:var(--blue);color:white;box-shadow:0 6px 12px #215ff924}
+.files {border-top:1px solid #d7e2f6;margin-top:24px;padding-top:20px}
+.files div {display:flex;gap:9px;margin:10px 0}
+.files button {border-color:#d5e2f6;padding:7px 20px;background:white;font-size:14px}
+.files small {display:block}
+@media(max-width:900px){
+  main.wrap {grid-template-columns:minmax(0,1fr);gap:14px;padding:16px 0}
+  aside {display:contents}
+  aside h1 {font-size:21px}
+  aside>p {display:none}
+  .files {order:2;margin:0}
+  #tools {grid-template-columns:repeat(5,1fr);gap:4px}
+  #tools button {flex-direction:column;justify-content:center;gap:5px;padding:9px 0;font-size:clamp(12px,2vw,15px)}
+  .bar {padding:12px 0;min-height:58px}
+}
+@media(max-width:420px){.brand span {display:none}.bar label{font-size:14px}}
