@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>CPA 数学操作台 · 开发验收 | MathLab</title>
+  <link rel="icon" href="../../assets/logo.svg">
+  <link rel="stylesheet" href="../../css/home.css">
+  <link rel="stylesheet" href="workbench.css">
+  <style>
+    .bar {justify-content:space-between}
+    .bar small {color:#53627c}
+    .band {background:linear-gradient(108deg,#0b1938,#113b93);color:white;padding:26px 0 0}
+    h1 {font-size:clamp(23px,4vw,32px);letter-spacing:0}
+    .choices {display:flex;gap:5px;margin-top:18px}
+    .choices button {touch-action:manipulation;background:transparent;color:#d4e5ff;border:0;padding:12px 22px;cursor:pointer;border-radius:12px 12px 0 0;font-weight:600}
+    .choices [aria-pressed=true] {background:#f5f8ff;color:var(--blue)}
+    .choices b {display:grid;place-items:center;background:#ffffff22;border-radius:7px;width:25px;height:25px}
+    .choices [aria-pressed=true] b {background:var(--blue);color:white}
+    main {padding:20px 0 48px}
+    main p {margin:0 0 14px;color:#354c75}
+    @media(max-width:600px){.choices button{flex:1;justify-content:center;padding:10px 0}.choices b{display:none}.bar small{font-size:11px}}
+  </style>
+  <script defer src="model.js"></script>
+  <script defer src="assets.js"></script>
+  <script defer src="workbench.js"></script>
+  <script defer src="demo.js"></script>
+</head>
+<body>
+  <header><div class="wrap bar">
+    <a class="brand" href="../../index.html"><img src="../../assets/logo.svg" alt="">MathLab <span>数学实验室</span></a>
+    <small>公共工具 · 开发验收</small>
+  </div></header>
+  <div class="band"><div class="wrap">
+    <h1>CPA 数学操作台</h1>
+    <div class="choices" role="group" aria-label="切换活动">
+      <button aria-pressed="true"><b>A</b>自由操作</button>
+      <button aria-pressed="false"><b>B</b>平均分配</button>
+      <button aria-pressed="false"><b>C</b>面积探索</button>
+    </div>
+  </div></div>
+  <main class="wrap">
+    <section><p>试一试，把同类物品摆在一起。你能用数字卡片标出每组的数量吗？</p><div></div></section>
+    <section hidden><p>把 12 个苹果平均分给 3 个小朋友。拖到各自下方，每个人能分到几个？</p><div></div></section>
+    <section hidden><p>点击单位正方形，铺满 4 列、3 行的方格。每格只能放一块，共需要多少块？</p><div></div></section>
+  </main>
+</body>
+</html>
