@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 264">
+  <defs>
+    <pattern id="paper" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M24 0H0V24" fill="none" stroke="#c6e2f7"/>
+    </pattern>
+    <pattern id="grass" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path fill="#86d997" d="M0 0h48v48H0z"/>
+      <path fill="#93e2a3" d="M0 0h24v48H0z"/>
+      <path d="M9 12l2 4 3-5m20 24 2 4 3-6" stroke="#5ab67b" fill="none" stroke-linecap="round" stroke-width="2"/>
+    </pattern>
+    <g id="tree">
+      <circle cx="4" cy="8" r="30" fill="#205372" opacity=".15"/>
+      <circle r="30" fill="#147d73"/><circle cy="-5" r="26" fill="#21ac81"/>
+      <circle cx="-6" cy="-10" r="20" fill="#4dcd90"/>
+      <path d="M-18-11q3-8 10-9" stroke="#a9f3ac" fill="none" stroke-width="5" stroke-linecap="round"/>
+    </g>
+    <g id="flower">
+      <path d="M0 3Q-22 7-15-8Q-2-8 0 3M0 3Q22 7 15-8Q2-8 0 3" fill="#2e9d75"/>
+      <path d="M0-7C13-20 21-1 9 2C18 16-3 21-4 9C-18 17-20-5-10-4C-15-16 1-20 0-7" fill="currentColor"/>
+      <circle r="5" fill="#ffc13c"/>
+    </g>
+    <pattern id="flowers" width="84" height="84" patternUnits="userSpaceOnUse">
+      <rect width="84" height="84" fill="#b8e48c"/>
+      <use href="#flower" x="21" y="21" color="#fffdf0"/><use href="#flower" x="63" y="21" color="#ff777c"/>
+      <use href="#flower" x="21" y="63" color="#ff777c"/><use href="#flower" x="63" y="63" color="#fffdf0"/>
+    </pattern>
+  </defs>
+  <rect width="780" height="264" fill="#eaf6ff"/><rect width="780" height="264" fill="url(#paper)"/>
+  <g transform="translate(92 25)">
+    <rect width="596" height="222" rx="24" fill="#b6d6dd"/>
+    <rect width="596" height="214" rx="24" fill="#ffe3ac" stroke="#fff" stroke-width="6"/>
+    <g fill="none" stroke="#b38355" stroke-width="7">
+      <rect x="24" y="23" width="320" height="168" fill="url(#grass)"/>
+    </g>
+    <rect x="0" y="0" transform="translate(386 23)" width="168" height="168" fill="url(#flowers)" stroke="#b38355" stroke-width="7"/>
+    <path d="M365 12v193" stroke="#fff9de" stroke-width="23" stroke-dasharray="21 7"/>
+    <g font-family="sans-serif" font-size="18" font-weight="bold" fill="#175446" text-anchor="middle">
+      <rect x="120" y="87" width="128" height="40" rx="20" fill="white"/><text x="184" y="114">长方形草坪</text>
+      <rect x="406" y="87" width="128" height="40" rx="20" fill="white"/><text x="470" y="114">正方形花坛</text>
+    </g>
+    <use href="#tree" x="2" y="30"/><use href="#tree" x="-26" y="78"/>
+    <use href="#tree" x="580" y="140"/><use href="#tree" x="600" y="191"/>
+    <use href="#tree" transform="translate(21 191) scale(.75)"/>
+    <use href="#tree" transform="translate(574 20) scale(.8)"/>
+  </g>
+</svg>

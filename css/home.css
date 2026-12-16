@@ -105,3 +105,14 @@ footer .wrap { justify-content: space-between; padding: 26px 0 }
 }
 .enter { margin-top: auto; background: var(--blue); color: white; font-weight: bold; padding: 7px 16px; border-radius: 10px }
 .enter:hover { background: #124dea }
+
+.home-actions { display: flex; align-items: center; gap: 20px }
+.school-link { color: #d4eeff; font-weight: bold; white-space: nowrap }
+.school-link:hover { text-decoration: underline }
+@media (max-width: 760px) {
+  .home-actions { justify-content: center; gap: 15px; flex-wrap: wrap }
+  .home-actions .explore { margin: 0 }
+}
+@media (max-width: 560px) {
+  .bar nav:has(a:nth-child(5)) { font-size: clamp(12px,3.35vw,16px); flex-wrap: wrap }
+}
