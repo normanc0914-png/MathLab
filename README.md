@@ -6,7 +6,17 @@
 
 面向上海五年制小学，按一年级至五年级组织课程，目前只开放三年级。试点课以沪教版面积知识为起点，在“我的梦想花园”情境中按具体操作、图像模型、抽象公式（CPA）推进。全课 11 个环节，校内知识 54 分钟、超前学习 27 分钟、逻辑训练 9 分钟。
 
-用上一步、下一步或课程目录手动切换环节，小屏可用下拉菜单。时间仅供安排课堂，刷新后从头开始。教师模式默认关闭，开启后可查看提示和提问，参考答案需另行展开。此开关仅控制显示，任何人均可开启。当前可配合纸笔授课，互动工具、操作记录和作品保存仅预留位置。
+用上一步、下一步或课程目录手动切换环节，小屏可用下拉菜单。时间仅供安排课堂。教师模式默认关闭，开启后可查看提示和提问，参考答案需另行展开。此开关仅控制显示，任何人均可开启。其余环节可配合纸笔授课。
+
+### 三个面积实验
+
+- [第 7 步 · 面积相同、形状不同](labs/school/grade3/rectangle-area.html#shapes) 固定 24 平方单位，在相同比例下逐个比较四种草坪的周长。
+- [第 8 步 · 不规则图形割补](labs/school/grade3/rectangle-area.html#cut) 逐格挖去或补回角上的正方形，再输入剩余面积。
+- [第 9 步 · 固定周长求最大面积](labs/school/grade3/rectangle-area.html#fence) 用 20 米围栏逐一尝试整米边长，旋转后相同的形状只记一次。
+
+三个环节独立记录观察、点击、作答和重置。重置从本轮起点再试，重新挑战保留旧轮并改变选项顺序或缺口位置。记录仅写入当前站点的 localStorage，不区分同一浏览器上的使用者。共用设备换学生时请先重新挑战。浏览器禁用存储时仅在本页保留，清除站点数据会清除记录。推荐用 HTTP 服务访问。
+
+公共组件 tools/cpa/rectangle-grid.js 提供 measure、options、cornerCells 和 draw。课程规则、提示与记录位于 labs/school/grade3/area-labs.js。运行 `node tests/area-labs.cjs` 检查几何结果，运行 `python -B tests/area_browser.py` 检查交互与恢复。
 
 各年级在 labs/school/index.html 登记，课程卡片在对应年级的 index.html 中维护。试点课的步骤和教师提示位于 grade3/rectangle-area.js。安装 Python、Playwright 和 Chromium 后，在仓库根目录运行 `python -B tests/school_browser.py` 检查导航、进度、教师模式和响应式布局。
 

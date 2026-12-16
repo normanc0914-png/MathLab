@@ -48,25 +48,25 @@ const phases = [
   ]},
   { name: '超前学习', steps: [
     {
-      title: '面积相同、形状不同', minutes: 9,
-      prompt: '用 12 个同样大的小方格画出不同的长方形。只把图转个方向算同一种。你能找到几种？',
+      lab: 'shapes', title: '面积相同、形状不同', minutes: 9,
+      prompt: '用 24 个单位方格铺草坪。换一种排法，面积和周长分别会怎样变化？',
       tip: '请学生按每行格数从小到大排列作品。',
-      ask: '怎么知道找全了？',
-      answer: '按整格摆放有 1 × 12、2 × 6、3 × 4 三种，再往后只是方向变化。'
+      ask: '把草坪转个方向算新方案吗？怎样确定找全了？哪种最省围栏？',
+      answer: '24 的因数配对有 1 × 24、2 × 12、3 × 8、4 × 6。面积都是 24 平方单位，周长依次为 50、28、22、20 单位。4 × 6 最省围栏。'
     },
     {
-      title: '不规则图形割补', minutes: 9,
-      prompt: '在方格纸上画一个长 6 格、宽 4 格的长方形，从右上角去掉一个边长 2 格的正方形。怎样求剩下的面积？',
+      lab: 'cut', title: '不规则图形割补', minutes: 9,
+      prompt: '从长 6 格、宽 4 格的草坪一角挖去一个 2 × 2 的花池。剩下的草坪有多大？',
       tip: '请两组同学分别尝试补回缺口和把剩余部分分成两个长方形。',
       ask: '怎样用两种方法互相检查？',
       answer: '补回后相减为 6 × 4 − 2 × 2 = 20，分成上下两块为 6 × 2 + 4 × 2 = 20，单位都是小方格。'
     },
     {
-      title: '固定周长求最大面积', minutes: 9,
-      prompt: '用 16 米篱笆围一个长方形花园，边长都是整米，正方形也可以。哪种围法能留出最多种花的地方？',
+      lab: 'fence', title: '固定周长求最大面积', minutes: 9,
+      prompt: '用 20 米篱笆围一个长方形花园，边长都是整米，正方形也可以。哪种围法能留出最多种花的地方？',
       tip: '只讨论题目中的整米边长。把所有不同围法列在同一张表里。',
       ask: '一条长边和一条宽边合起来有几米？',
-      answer: '长与宽之和是 8 米。1 × 7、2 × 6、3 × 5、4 × 4 的面积依次为 7、12、15、16 平方米，最后一种最大。'
+      answer: '长与宽之和是 10 米。1 × 9、2 × 8、3 × 7、4 × 6、5 × 5 的面积依次为 9、16、21、24、25 平方米。5 × 5 最大。'
     }
   ]},
   { name: '逻辑训练', steps: [
@@ -80,7 +80,7 @@ const phases = [
     {
       title: '课堂总结及作品保存', minutes: 3,
       prompt: '请给纸上的作品写上尺寸和单位，再用一句话解释你是怎样求面积的。把作品收进学习夹，下次带来分享。',
-      tip: '本阶段仅保留纸质作品。邀请一位学生从摆纸片、画方格讲到写算式。',
+      tip: '可回看三个实验的本机操作记录。邀请一位学生从摆纸片、画方格讲到写算式。',
       ask: '怎样向低年级同学解释面积和周长的区别？',
       answer: '可以用铺满草坪和围一圈篱笆来说明。面积描述面的大小，周长描述边界的总长度。'
     }
@@ -118,6 +118,12 @@ function goTo(index) {
   get('duration').textContent = '建议 '+step.minutes+' 分钟 · '+start+'–'+(start+step.minutes)+' 分钟';
   get('step').textContent = step.title;
   get('prompt').textContent = step.prompt;
+  document.querySelector('.stage figure').hidden = !!step.lab;
+  areaLabs.show(step.lab);
+  const hash = step.lab ? '#'+step.lab : '';
+  if (location.hash !== hash && location.protocol !== 'file:') {
+    history.replaceState(null,'',location.href.split('#')[0]+hash);
+  }
   get('prev').disabled = index === 0;
   get('next').disabled = index === steps.length-1;
   get('next').textContent = get('next').disabled ? '最后一步' : '下一步 →';
@@ -151,7 +157,12 @@ get('next').onclick = () => goTo(current+1);
 get('jump').onchange = event => goTo(Number(event.target.value));
 get('teacher').onchange = showNotes;
 get('teacher').checked = false;
-goTo(0);
+function openExperiment() {
+  const index = steps.findIndex(s => s.lab && '#'+s.lab === location.hash);
+  goTo(Math.max(0,index));
+}
+window.addEventListener('hashchange',openExperiment);
+openExperiment();
 
 window.addEventListener('pagehide', () => {
   get('teacher').checked = false;
