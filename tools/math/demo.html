@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>数学工具箱 · MathLab</title>
+  <link rel="icon" href="../../assets/logo.svg">
+  <link rel="stylesheet" href="../../css/home.css">
+  <link rel="stylesheet" href="tools.css">
+  <link rel="stylesheet" href="demo.css">
+  <script defer src="../cpa/rectangle-grid.js"></script>
+  <script defer src="models.js"></script>
+  <script defer src="views.js"></script>
+  <script defer src="widget.js"></script>
+  <script defer src="challenges.js"></script>
+  <script defer src="demo.js"></script>
+</head>
+<body>
+  <header><div class="wrap bar">
+    <a href="../../index.html" class="brand"><img src="../../assets/logo.svg" alt="">MathLab <span>数学实验室</span></a>
+    <label><input id="teacher" autocomplete="off" type="checkbox">教师模式</label>
+  </div></header>
+  <main class="wrap">
+    <aside>
+      <h1>数学工具箱</h1>
+      <p>选一个工具，动手试一试。</p>
+      <div id="tools" role="group" aria-label="选择工具"></div>
+      <div class="files">
+        <strong>我的作品</strong>
+        <div><button id="export">导出</button><button id="import">导入</button></div>
+        <input id="file" type="file" accept=".json,application/json" hidden>
+        <small>仅在本机保存。换设备前，请导出当前工具的作品。</small>
+        <p id="status" role="status"></p>
+      </div>
+    </aside>
+    <div id="workspace"></div>
+  </main>
+</body>
+</html>
