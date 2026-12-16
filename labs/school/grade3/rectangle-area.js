@@ -1,0 +1,159 @@
+'use strict';
+
+// The outline, mobile menu and suggested timings all use this single lesson plan.
+const phases = [
+  { name: '校内知识', steps: [
+    {
+      title: '情境导入', minutes: 5,
+      prompt: '你想为梦想花园铺草坪、围篱笆。看一看下面的图，这两件事分别要量哪里？',
+      tip: '请学生用手指沿草坪边缘走一圈，再用手掌扫过草坪内部。',
+      ask: '如果只知道篱笆有多长，能确定要买多少草皮吗？',
+      answer: '围篱笆要量边界的总长度，铺草坪要知道内部的面积。周长相同的长方形可以有不同面积。'
+    },
+    {
+      title: '面积概念', minutes: 7,
+      prompt: '用手摸一摸课桌面和练习本的封面。哪一个面更大？你能想出一种公平的比较方法吗？',
+      tip: '先让学生估计，再讨论重叠比较和用小方片测量。',
+      ask: '两位同学用大小不同的方片来量，能直接比较方片的块数吗？',
+      answer: '面积表示面的大小。直接比较块数需要用同样大的方片，而且不能有空隙或重叠。'
+    },
+    {
+      title: '具体操作', tag: 'Concrete', minutes: 12,
+      prompt: '用同样大的正方形纸片，在桌上摆出一块长方形草坪。怎样摆才能让别人一眼看出用了多少片？',
+      tip: '准备边长 1 厘米的纸片。让学生先摆满，再按自己的方法数。',
+      ask: '如果每行摆 5 片，一共摆 3 行，怎样检查有没有漏数？',
+      answer: '每行 5 片，共 3 行，5 + 5 + 5 = 15 片。每片面积是 1 平方厘米，总面积是 15 平方厘米。'
+    },
+    {
+      title: '图像模型', tag: 'Pictorial', minutes: 12,
+      prompt: '把刚才摆出的草坪画在方格纸上。圈出一行，再标出有几行。怎样把图介绍给没看到纸片的同学？',
+      tip: '先保留全部格线，再遮住中间部分，让学生描述行与列。',
+      ask: '转动方格纸后，行数和每行格数发生了什么变化？',
+      answer: '转动四分之一圈后，两者互换。小方格总数没有变，面积也不变。'
+    },
+    {
+      title: '抽象公式', tag: 'Abstract', minutes: 10,
+      prompt: '想一想，长方形的长和宽与小方格的排列有什么关系？如果花坛是正方形，又可以怎样表示面积？',
+      tip: '由每行格数与行数过渡到长和宽。提醒先统一长度单位。',
+      ask: '为什么正方形可以把同一条边的长度用两次？',
+      answer: '长方形面积 = 长 × 宽。正方形的长和宽相等，所以正方形面积 = 边长 × 边长。结果用平方单位。'
+    },
+    {
+      title: '校内独立练习', minutes: 8,
+      prompt: '一块草坪长 8 米、宽 3 米，一座正方形花坛边长 5 米。请在纸上分别求出面积，再比较哪一块更大。',
+      tip: '先独立列式，再同桌检查单位。插图只提供情境，尺寸以题目为准。',
+      ask: '两块地相差多少平方米？',
+      answer: '草坪 8 × 3 = 24 平方米，花坛 5 × 5 = 25 平方米。花坛大 1 平方米。'
+    }
+  ]},
+  { name: '超前学习', steps: [
+    {
+      title: '面积相同、形状不同', minutes: 9,
+      prompt: '用 12 个同样大的小方格画出不同的长方形。只把图转个方向算同一种。你能找到几种？',
+      tip: '请学生按每行格数从小到大排列作品。',
+      ask: '怎么知道找全了？',
+      answer: '按整格摆放有 1 × 12、2 × 6、3 × 4 三种，再往后只是方向变化。'
+    },
+    {
+      title: '不规则图形割补', minutes: 9,
+      prompt: '在方格纸上画一个长 6 格、宽 4 格的长方形，从右上角去掉一个边长 2 格的正方形。怎样求剩下的面积？',
+      tip: '请两组同学分别尝试补回缺口和把剩余部分分成两个长方形。',
+      ask: '怎样用两种方法互相检查？',
+      answer: '补回后相减为 6 × 4 − 2 × 2 = 20，分成上下两块为 6 × 2 + 4 × 2 = 20，单位都是小方格。'
+    },
+    {
+      title: '固定周长求最大面积', minutes: 9,
+      prompt: '用 16 米篱笆围一个长方形花园，边长都是整米，正方形也可以。哪种围法能留出最多种花的地方？',
+      tip: '只讨论题目中的整米边长。把所有不同围法列在同一张表里。',
+      ask: '一条长边和一条宽边合起来有几米？',
+      answer: '长与宽之和是 8 米。1 × 7、2 × 6、3 × 5、4 × 4 的面积依次为 7、12、15、16 平方米，最后一种最大。'
+    }
+  ]},
+  { name: '逻辑训练', steps: [
+    {
+      title: '花园条件约束设计', minutes: 6,
+      prompt: '请在纸上设计一块长方形花坛。边长都是整米，面积要有 24 平方米，围一圈最多用 20 米篱笆。怎样验证你的方案？',
+      tip: '先请学生逐条读出条件，再给同桌检查草图。',
+      ask: '只算出面积就够了吗？',
+      answer: '例如选 6 米和 4 米，面积是 24 平方米，周长是 20 米，两条限制都满足。'
+    },
+    {
+      title: '课堂总结及作品保存', minutes: 3,
+      prompt: '请给纸上的作品写上尺寸和单位，再用一句话解释你是怎样求面积的。把作品收进学习夹，下次带来分享。',
+      tip: '本阶段仅保留纸质作品。邀请一位学生从摆纸片、画方格讲到写算式。',
+      ask: '怎样向低年级同学解释面积和周长的区别？',
+      answer: '可以用铺满草坪和围一圈篱笆来说明。面积描述面的大小，周长描述边界的总长度。'
+    }
+  ]}
+];
+
+const get = id => document.getElementById(id);
+const steps = phases.flatMap(phase => phase.steps);
+const buttons = [];
+let current = 0;
+
+function showNotes() {
+  const enabled = get('teacher').checked;
+  get('notes').hidden = !enabled;
+  get('solution').open = false;
+  for (const key of ['tip','ask','answer']) {
+    get(key).textContent = enabled ? steps[current][key] : '';
+  }
+}
+
+function goTo(index) {
+  if (!steps[index]) return;
+  current = index;
+  const step = steps[index];
+  const phase = phases.find(group => group.steps.includes(step));
+  const start = steps.slice(0,index).reduce((sum,item) => sum + item.minutes,0);
+  get('progress').value = index + 1;
+  get('position').textContent = '课程进度　'+(index+1)+' / '+steps.length+' 步';
+  get('jump').value = index;
+  buttons.forEach((button,i) => {
+    if (i === index) button.setAttribute('aria-current','step');
+    else button.removeAttribute('aria-current');
+  });
+  get('phase').textContent = phase.name + (step.tag ? ' · '+step.tag : '');
+  get('duration').textContent = '建议 '+step.minutes+' 分钟 · '+start+'–'+(start+step.minutes)+' 分钟';
+  get('step').textContent = step.title;
+  get('prompt').textContent = step.prompt;
+  get('prev').disabled = index === 0;
+  get('next').disabled = index === steps.length-1;
+  get('next').textContent = get('next').disabled ? '最后一步' : '下一步 →';
+  showNotes();
+}
+
+for (const phase of phases) {
+  const heading = document.createElement('h3');
+  const minutes = phase.steps.reduce((sum,item) => sum + item.minutes,0);
+  heading.textContent = phase.name+' · '+minutes+' 分钟';
+  get('outline').append(heading);
+  const group = document.createElement('optgroup');
+  group.label = heading.textContent;
+  get('jump').append(group);
+  for (const step of phase.steps) {
+    const index = buttons.length;
+    const label = (index+1)+'. '+step.title;
+    const button = document.createElement('button');
+    const duration = document.createElement('span');
+    duration.textContent = step.minutes+' 分';
+    button.append(label,duration);
+    button.onclick = () => goTo(index);
+    get('outline').append(button);
+    buttons.push(button);
+    group.append(new Option(label,index));
+  }
+}
+get('progress').max = steps.length;
+get('prev').onclick = () => goTo(current-1);
+get('next').onclick = () => goTo(current+1);
+get('jump').onchange = event => goTo(Number(event.target.value));
+get('teacher').onchange = showNotes;
+get('teacher').checked = false;
+goTo(0);
+
+window.addEventListener('pagehide', () => {
+  get('teacher').checked = false;
+  showNotes();
+});

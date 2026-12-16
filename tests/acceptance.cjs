@@ -83,7 +83,7 @@ console.log('Seed 210: 265 divisor cases, 255 pairs, 38 ranges and 300 powers pa
 const path=require('node:path');
 const root=path.resolve(__dirname,'..');
 const folder=path.join(root,'labs/numbers');
-const pages=['index.html',...fs.readdirSync(folder).filter(s=>s.endsWith('.html')).map(s=>'labs/numbers/'+s)];
+const pages=['labs/school/index.html','labs/school/grade3/index.html','labs/school/grade3/rectangle-area.html','index.html',...fs.readdirSync(folder).filter(s=>s.endsWith('.html')).map(s=>'labs/numbers/'+s)];
 let refs=0;
 for (const file of pages) {
   const body=fs.readFileSync(path.join(root,file),'utf8');
