@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第 9 讲 · 长方形与正方形 | MathLab</title>
+<link rel="icon" href="../../../../assets/logo.svg">
+<link rel="stylesheet" href="../../../../tools/math/tools.css">
+<link rel="stylesheet" href="../../../../css/lesson09.css">
+</head>
+<body>
+<header>
+<a id="brand" href="../index.html"><img src="../../../../assets/logo.svg" alt=""> MathLab</a>
+<button id="menu" data-icon="M4 6h16M4 12h16M4 18h16">目录</button>
+<div class="space"></div>
+<button id="teacher" data-icon="M3 5q5-2 9 1q4-3 9-1v14q-5-2-9 1q-4-3-9-1zM12 6v14">教师提示</button>
+<button id="pen" data-icon="M4 16L16 4l4 4L8 20l-5 1zM13 7l4 4" aria-pressed="false">板书</button>
+<button id="tools" data-icon="M3 8h18v12H3zM8 8V4h8v4M3 13h18M9 12v3m6-3v3">工具箱</button>
+<button id="full" data-icon="M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5">全屏</button>
+</header>
+<main><article id="screen"></article><svg id="ink" viewBox="0 0 1200 650" preserveAspectRatio="none" aria-label="板书层"></svg></main>
+<section id="pens" hidden>
+<select id="brush" aria-label="笔型"><option>画笔</option><option>荧光笔</option><option>直线</option><option>虚线</option><option>箭头</option><option>文字</option><option>橡皮擦</option></select>
+<input type="color" id="color" value="#e9483c" aria-label="颜色"><input type="range" id="size" min="2" max="14" value="4" aria-label="粗细">
+<button id="undo">撤销</button><button id="redo">重做</button><button id="blank">草稿板</button><button id="wipe">清空</button><button id="end">收起</button>
+</section>
+<footer>
+<button id="prev">← 上一步</button>
+<div id="position"></div>
+<button id="next" class="primary"></button>
+</footer>
+<dialog id="panel"><div class="row"><strong id="title"></strong><div class="space"></div><button id="close">关闭 ×</button></div>
+<section id="details"></section>
+<section id="kit" hidden>
+<div class="row"><select id="choice" aria-label="数学工具"></select><label><input type="checkbox" id="stats">显示计算结果</label><button id="export">导出作品</button><button id="import">导入作品</button><input id="file" type="file" accept=".json" hidden></div>
+<div id="work"></div></section></dialog>
+<script src="../../../../tools/cpa/rectangle-grid.js"></script>
+<script src="../../../../tools/math/cut-model.js"></script>
+<script src="../../../../tools/math/models.js"></script>
+<script src="../../../../tools/math/views.js"></script>
+<script src="../../../../tools/math/cutter.js"></script>
+<script src="../../../../tools/math/widget.js"></script>
+<script src="content.js"></script>
+<script src="diagrams.js"></script>
+<script src="player.js"></script>
+<script src="board.js"></script>
+</body></html>
