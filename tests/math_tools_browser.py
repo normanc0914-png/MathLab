@@ -74,6 +74,65 @@ def check(page, url):
     def mode(name):
         box.locator(f'[data-mode="{name}"]').click()
 
+    def draft(action):
+        box.locator('[data-'+action+']').click()
+
+    mode('create')
+    assert not svg.locator('polygon').count()
+    for xy in [[2,1],[6,1],[6,4],[10,4],[10,7],[2,7]]:
+        gesture(xy)
+    draft('apply')
+    assert '36 平方单位' in box.inner_text()
+    assert box.locator('[data-mode=outline]').get_attribute('aria-pressed')=='true'
+    for xy in [[3,2],[5,2],[5,4],[3,4]]:
+        gesture(xy)
+    draft('apply')
+    assert '余块 1 · 32' in box.inner_text() and '图块 2 · 4' in box.inner_text()
+    command('undo')
+    mode('create')
+    box.locator('[data-append]').check()
+    for xy in [[12,2],[14,2],[14,4],[12,4]]:
+        gesture(xy,touch=True)
+    draft('apply')
+    assert svg.locator('polygon').count()==2 and '40 平方单位' in box.inner_text()
+    command('undo')
+    assert '36 平方单位' in box.inner_text()
+    command('reset')
+    for xy in [[6,3],[10,3],[10,6],[6,6]]:
+        gesture(xy)
+    assert svg.locator('[data-pin]').count()==4
+    assert svg.locator('polygon').count()==1 and '1 块' in box.inner_text()
+    assert "第 2 步" in box.inner_text()
+    draft('back')
+    assert svg.locator('[data-pin]').count()==3
+    gesture([6,6])
+    draft('apply')
+    assert svg.locator('[fill-rule=evenodd]').count()==1
+    assert '余块 1 · 28' in box.inner_text() and '图块 2 · 12' in box.inner_text()
+    command('undo')
+    assert not svg.locator('[fill-rule=evenodd]').count()
+    command('redo')
+    gesture([8,4],[14,4])
+    assert svg.locator('polygon').get_attribute('points').startswith('480,120')
+    page.reload()
+    assert svg.locator('[fill-rule=evenodd]').count()==1
+    assert svg.locator('polygon').get_attribute('points').startswith('480,120')
+    command('reset')
+    for xy in [[6,3],[10,6],[10,3],[6,6]]:
+        gesture(xy)
+    draft('apply')
+    assert svg.locator('[data-pin]').count()==4 and '交叉' in box.inner_text()
+    draft('cancel')
+    assert not svg.locator('[data-pin]').count()
+    page.set_viewport_size({'width':375,'height':900})
+    box.locator('[data-border]').check()
+    for xy in [[10,2],[10,4],[12,4]]:
+        gesture(xy,touch=True)
+    draft('apply')
+    assert '余块 1 · 36' in box.inner_text() and '图块 2 · 4' in box.inner_text()
+    command('reset')
+    page.set_viewport_size({'width':1280,'height':960})
+    mode('slice')
     gesture([8,0],[8,9])
     assert svg.locator('polygon').count()==2 and '40 平方单位' in box.inner_text()
     command('undo')
@@ -110,6 +169,7 @@ def check(page, url):
     assert mark.text_content().strip()=='1/2'
     command('reset')
     page.set_viewport_size({'width':768,'height':1000})
+    mode('slice')
     gesture([4,2],touch=True)
     gesture([12,7],touch=True)
     assert svg.locator('polygon').count()==2
@@ -166,6 +226,8 @@ def check(page, url):
         for name in ['几何画板','分数条','计数器','数轴','面积割补','图形切割']:
             tab(name)
             if name=='图形切割':
+                mode('outline')
+                assert page.evaluate('document.documentElement.scrollWidth')==width
                 mode('label')
             assert page.evaluate('document.documentElement.scrollWidth')==width,(width,name)
     assert page.evaluate("""() => {

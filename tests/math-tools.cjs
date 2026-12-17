@@ -73,3 +73,49 @@ for(const name of ['rectangle','triangle','trapezoid','parallelogram','square'])
 }
 assert.ok(count>250);
 console.log('PASS: original five tools and '+count+' cuts with conserved area');
+
+// Interior cut, a concave outline and a cut that closes along two outside edges.
+const middle=[[6,3],[10,3],[10,6],[6,6]];
+const tagged=cut.mark(cut.mark(sheet,0,[8,4],'12'),1,[5,4],'28');
+const frame=cut.cutout(tagged,middle.slice().reverse());
+assert.deepEqual(cut.measure(frame).areas,[28,12]);
+assert.deepEqual(frame.labels.map(l=>l.on),[1,0]);
+const away=cut.move(frame,1,6,0);
+assert.equal(cut.owner(away,[8,4]),-1);
+assert.deepEqual(away.labels[0].at,[14,4]);
+assert.deepEqual(cut.measure(cut.move(away,0,-3,0)).areas,[28,12]);
+assert.deepEqual(cut.measure(cut.slice(frame,[8,0],[8,9])).areas,[14,14,6,6]);
+assert.deepEqual(cut.measure(cut.cutout(frame,[[7,4],[9,4],[9,5],[7,5]])).areas,[28,10,2]);
+assert.throws(()=>cut.cutout(away,middle));
+assert.throws(()=>cut.cutout(away,[[5,3],[8,3],[8,5],[5,5]]));
+assert.throws(()=>cut.cutout(sheet,[[4,3],[9,6],[6,6],[11,3]]));
+assert.throws(()=>cut.cutout(sheet,[[3,4],[9,4],[5,6]]));
+assert.throws(()=>cut.cutout(sheet,sheet.pieces[0]));
+const notch=cut.alongEdge(sheet,[[10,2],[10,4],[12,4]]);
+assert.deepEqual(cut.measure(cut.cutout(sheet,notch)).areas,[36,4]);
+const bent=cut.cutout(sheet,[[5,3],[9,3],[9,4],[7,4],[7,6],[5,6]]);
+assert.deepEqual(cut.measure(bent).areas,[32,8]);
+assert.throws(()=>cut.alongEdge(sheet,[[8,3],[10,4],[12,4]]));
+let windows=0;
+for(let x=4;x<12;x++) for(let y=2;y<7;y++)
+  for(let w=1;w<=12-x;w++) for(let h=1;h<=7-y;h++){
+    if(w*h===40) continue;
+    const state=cut.cutout(sheet,[[x,y],[x+w,y],[x+w,y+h],[x,y+h]]);
+    assert.deepEqual(cut.measure(state).areas,[40-w*h,w*h]);
+    windows++;
+  }
+console.log('PASS:',windows,'rectangular selections, holes, notches, labels and invalid outlines');
+const L=[[2,1],[6,1],[6,4],[10,4],[10,7],[2,7]];
+const free=cut.createShape(sheet,L.slice().reverse());
+assert.deepEqual(cut.measure(free).areas,[36]);
+assert.equal(cut.owner(free,[8,2]),-1);
+assert.equal(cut.owner(free,[8,5]),0);
+assert.deepEqual(cut.measure(cut.slice(free,[1,5],[12,5])).areas,[16,20]);
+assert.deepEqual(cut.measure(cut.cutout(free,[[3,2],[5,2],[5,4],[3,4]])).areas,[32,4]);
+assert.throws(()=>cut.cutout(free,[[4,2],[9,5],[5,6]]));
+assert.throws(()=>cut.createShape(sheet,[[1,1],[6,6],[1,6],[6,1]]));
+assert.throws(()=>cut.createShape(sheet,[[1,1],[3,1],[5,1]]));
+assert.throws(()=>cut.createShape(sheet,[[1,1],[3,1]]));
+const stairs=[[1,1],[3,1],[3,3],[5,3],[5,5],[7,5],[7,7],[1,7]];
+assert.deepEqual(cut.measure(cut.createShape(sheet,stairs,true)).areas,[40,24]);
+console.log('PASS: free L, staircase, append, rejected crossings, concave containment');
