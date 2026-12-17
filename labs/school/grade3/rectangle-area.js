@@ -1,7 +1,7 @@
 'use strict';
 
 // The outline, mobile menu and suggested timings all use this single lesson plan.
-const phases = [
+const garden = [
   { name: '校内知识', steps: [
     {
       title: '情境导入', minutes: 5,
@@ -88,7 +88,7 @@ const phases = [
 ];
 
 const get = id => document.getElementById(id);
-const steps = phases.flatMap(phase => phase.steps);
+let steps, phases;
 const buttons = [];
 let current = 0;
 
@@ -104,6 +104,7 @@ function showNotes() {
 function goTo(index) {
   if (!steps[index]) return;
   current = index;
+  document.querySelector('.paper').scrollTop = 0;
   const step = steps[index];
   const phase = phases.find(group => group.steps.includes(step));
   const start = steps.slice(0,index).reduce((sum,item) => sum + item.minutes,0);
@@ -118,9 +119,18 @@ function goTo(index) {
   get('duration').textContent = '建议 '+step.minutes+' 分钟 · '+start+'–'+(start+step.minutes)+' 分钟';
   get('step').textContent = step.title;
   get('prompt').textContent = step.prompt;
-  document.querySelector('.stage figure').hidden = !!step.lab;
+  document.querySelector('.stage figure').hidden = !!step.lab || !!step.drawing;
+  get('diagram').hidden = !step.drawing;
+  get('model').innerHTML = step.drawing || '';
+  get('sendCut').hidden = !step.shape;
+  get('ink').replaceChildren(...(strokes.get(index)||[]));
+  document.querySelector('.reserved').hidden = phases === lecture09;
+  const list = get('outline');
+  const active = buttons[index];
+  if (active.offsetTop < list.scrollTop || active.offsetTop + active.offsetHeight > list.scrollTop + list.clientHeight)
+    list.scrollTop = active.offsetTop - list.clientHeight / 2;
   areaLabs.show(step.lab);
-  const hash = step.lab ? '#'+step.lab : '';
+  const hash = phases === lecture09 ? '#lecture-'+(index+1) : step.lab ? '#'+step.lab : '';
   if (location.hash !== hash && location.protocol !== 'file:') {
     history.replaceState(null,'',location.href.split('#')[0]+hash);
   }
@@ -130,34 +140,49 @@ function goTo(index) {
   showNotes();
 }
 
-for (const phase of phases) {
-  const heading = document.createElement('h3');
-  const minutes = phase.steps.reduce((sum,item) => sum + item.minutes,0);
-  heading.textContent = phase.name+' · '+minutes+' 分钟';
-  get('outline').append(heading);
-  const group = document.createElement('optgroup');
-  group.label = heading.textContent;
-  get('jump').append(group);
-  for (const step of phase.steps) {
-    const index = buttons.length;
-    const label = (index+1)+'. '+step.title;
-    const button = document.createElement('button');
-    const duration = document.createElement('span');
-    duration.textContent = step.minutes+' 分';
-    button.append(label,duration);
-    button.onclick = () => goTo(index);
-    get('outline').append(button);
-    buttons.push(button);
-    group.append(new Option(label,index));
+const strokes = new Map();
+function loadPlan(plan) {
+  phases = plan;
+  steps = phases.flatMap(phase => phase.steps);
+  buttons.length = 0;
+  get('outline').replaceChildren();
+  get('jump').replaceChildren();
+  get('teacher').checked = false;
+  get('bookPlan').setAttribute('aria-current', String(plan === lecture09));
+  get('gardenPlan').setAttribute('aria-current', String(plan === garden));
+  for (const phase of phases) {
+    const heading = document.createElement('h3');
+    const minutes = phase.steps.reduce((sum,item) => sum + item.minutes,0);
+    heading.textContent = phase.name+' · '+minutes+' 分钟';
+    get('outline').append(heading);
+    const group = document.createElement('optgroup');
+    group.label = heading.textContent;
+    get('jump').append(group);
+    for (const step of phase.steps) {
+      const index = buttons.length;
+      const label = (index+1)+'. '+step.title;
+      const button = document.createElement('button');
+      const duration = document.createElement('span');
+      duration.textContent = step.minutes+' 分';
+      button.append(label,duration);
+      button.onclick = () => goTo(index);
+      get('outline').append(button);
+      buttons.push(button);
+      group.append(new Option(label,index));
+    }
   }
+  get('progress').max = steps.length;
 }
-get('progress').max = steps.length;
 get('prev').onclick = () => goTo(current-1);
 get('next').onclick = () => goTo(current+1);
 get('jump').onchange = event => goTo(Number(event.target.value));
 get('teacher').onchange = showNotes;
 get('teacher').checked = false;
 function openExperiment() {
+  const book = /^#lecture(?:-(\d+))?$/.exec(location.hash);
+  const plan = book ? lecture09 : garden;
+  if (plan !== phases) loadPlan(plan);
+  if (book) return goTo(steps[Number(book[1])-1] ? Number(book[1])-1 : 0);
   const index = steps.findIndex(s => s.lab && '#'+s.lab === location.hash);
   goTo(Math.max(0,index));
 }

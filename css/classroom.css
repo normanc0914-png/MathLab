@@ -1,0 +1,88 @@
+#lesson [hidden] { display:none !important }
+#lesson .toolbar { flex-wrap:wrap;gap:12px }
+#lesson .toolbar > div { min-width:145px;max-width:none;margin-right:8px }
+#lesson .toolbar button, .tool-controls button {
+  min-height:42px; padding:7px 14px; color:#1947a5; font-weight:600;
+  background:white; border:1px solid #c9d9fb; cursor:pointer; white-space:nowrap
+}
+#lesson .toolbar #present { color:white; background:var(--blue);border-color:var(--blue) }
+#lesson .toolbar button svg { width:18px;height:18px;stroke-width:1.8;stroke-linejoin:round }
+#lesson .toolbar button:hover, .tool-controls button:hover { filter:brightness(.96) }
+#lesson .toolbar button:focus-visible,#lesson button:focus-visible { outline:3px solid #ec972d;outline-offset:2px }
+#toolPanel { max-width:1040px;margin:auto;min-width:0 }
+.tool-controls { display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin-bottom:12px }
+.tool-controls label { margin-right:auto;color:var(--muted);font-weight:600 }
+#toolChoice,#jump { min-width:0; padding:8px 12px; border-radius:9px; font:inherit; border:1px solid #cbdafa; background:white; color:var(--ink) }
+#workStatus { color:#174bbd;font-size:14px }
+#workStatus:empty { display:none }
+body.in-lesson { overflow:hidden }
+#lesson.presenting {
+  position:fixed; inset:0; z-index:100; width:100%; max-width:none; height:100%; height:100dvh;
+  background:#f3f7ff; padding:0; display:grid; grid-template-rows:auto minmax(0,1fr);
+  overflow:hidden
+}
+.presenting .toolbar {
+  background:#102755; color:white; margin:0;
+  padding:10px max(3vw,env(safe-area-inset-right)) 12px; font-size:clamp(14px,1.28vw,20px)
+}
+.presenting progress { height:6px;max-width:550px }
+.presenting .player { display:block;height:100%;width:100% }
+.presenting aside,.presenting .reserved {display:none}
+.presenting .stage {
+  height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto;
+  padding:0; border:none; border-radius:0; background:white
+}
+.presenting .picker { display:flex;justify-content:flex-start;gap:16px; padding:10px 4vw;color:#53627c }
+.presenting #jump { font-size:16px; max-width:75% }
+.presenting .paper {overflow:auto; padding:1vh 4vw 3vh; scroll-padding-top:16px}
+.presenting .paper > * {max-width:1400px;margin-inline:auto}
+.presenting .meta {font-size:clamp(15px,1.35vw,22px)}
+.presenting .stage h2 {font-size:clamp(27px,3vw,58px);margin:1.5vh 0}
+.presenting #prompt {font-size:clamp(21px,2vw,42px);line-height:1.6}
+.presenting figure img {max-height:40vh;object-fit:contain}
+.presenting #notes,.presenting #notes h3 {font-size:clamp(17px,1.4vw,26px)}
+.presenting .actions {padding:10px 4vw max(10px,env(safe-area-inset-bottom));border-top:1px solid #dce6f7}
+.presenting .actions button {min-height:46px;font-size:clamp(16px,1.35vw,24px)}
+.presenting #toolPanel { width:100%;height:100%;overflow:auto;padding:14px 3vw;max-width:1150px }
+@media(max-width:850px){
+  #lesson .toolbar>div {flex:1 0 100%;margin:0}
+  #lesson .toolbar {gap:8px;font-size:14px}
+  #lesson .toolbar button, .tool-controls button {font-size:14px;padding:6px 9px;gap:5px}
+  #lesson .toggle {margin-right:auto}
+}
+@media(max-width:480px){
+  #lesson .toolbar button svg {display:none}
+  #lesson .toolbar {gap:5px;font-size:13px}
+  #lesson .toolbar button {font-size:13px;padding:6px 7px}
+  .tool-controls label {width:100%}
+  .presenting .picker {font-size:13px;padding:6px 4vw;gap:6px}
+  .presenting #jump {font-size:14px}
+}
+@media(max-height:540px){
+  .presenting .toolbar,.presenting .actions,.presenting .picker {padding-block:4px}
+  #lesson.presenting .toolbar>div {flex:1;min-width:110px}
+  .presenting .actions button,#lesson.presenting .toolbar button {min-height:34px;padding-block:3px}
+}
+.plans,.pens {display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.plans {margin-top:15px}
+.plans a {padding:6px 14px;border:1px solid #ffffff50;border-radius:12px;font-size:15px}
+.plans [aria-current=true] {background:white;color:#174bbd;font-weight:bold}
+#outline {position:relative;max-height:66vh;overflow:auto}
+#diagram {margin:16px auto;background:#f4f8ff;border:1px solid #dce8fa;border-radius:15px;overflow:hidden}
+#board {display:block;width:100%;height:clamp(240px,35vh,400px);touch-action:none;cursor:crosshair;background:radial-gradient(#cddcf6 1px,transparent 1px) center / 18px 18px}
+.pens {padding:8px 12px;background:white;border-top:1px solid #dde7f7}
+.pens span {margin-right:auto;font-size:14px;color:#53627c}
+.pens button {font-size:14px;padding:5px 10px;min-height:36px}
+#sendCut {background:#e5efff;color:#154dc7}
+.presenting .picker {margin:0}
+.presenting .paper:has(#diagram:not([hidden])) {display:grid;grid-template-columns:40% 56%;gap:2% 4%;align-items:center}
+.presenting #diagram {width:100%;margin:0}
+.presenting #board {height:clamp(240px,55vh,700px)}
+.presenting #notes {grid-column:1/-1;width:100%}
+@media(max-width:950px){
+  .presenting .paper:has(#diagram:not([hidden])) {display:block}
+  .presenting #diagram {margin:14px auto}
+  .presenting #board {height:clamp(200px,34vh,420px)}
+  .pens span {width:100%}
+}
+.presenting .meta {flex-wrap:wrap;justify-content:flex-start}
