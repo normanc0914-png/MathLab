@@ -1,7 +1,7 @@
 'use strict';
 const ink=$('ink'),svgNS=ink.namespaceURI;
 let draft=false,stroke;
-const pageKey=()=>draft?'draft':state.i+'-'+state.j;
+const pageKey=()=>draft?(state.draftKey||'draft'):state.i+'-'+state.j;
 const marks=()=>state.ink[pageKey()]??=[];
 const undone={};
 const redoStack=()=>undone[pageKey()]??=[];

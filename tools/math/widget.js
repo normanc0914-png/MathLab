@@ -8,7 +8,7 @@
     redo:'M14 5L21 11L14 17M21 11H10Q3 11 3 20',
     reset:'M4 4V10H10M4 10A9 9 0 1 1 5 17'
   };
-  function create(host,kind,{storageKey='',initial=start(kind)}={}) {
+  function create(host,kind,{storageKey='',initial=start(kind),view=kit.views[kind]}={}) {
     if(!tools.includes(kind)) throw new Error('未知工具');
     compute(kind,initial);
     const key='MathLab:math:1:'+storageKey+':'+kind;
@@ -53,7 +53,7 @@
       const focused=document.activeElement;
       const focusKey=el.contains(focused)?focused.dataset.action:null;
       if(cutter) cutter.render();
-      else content.innerHTML=kit.views[kind](s,history[cursor-1]?.s);
+      else content.innerHTML=view(s,history[cursor-1]?.s);
       centerLine();
       if(focusKey) content.querySelector('[data-action="'+focusKey+'"]')?.focus({preventScroll:true});
       find('[data-cmd=undo]').disabled=cursor===0;
@@ -156,7 +156,7 @@
     el.onpointermove=e=>{
       if(drag?.id!==e.pointerId) return;
       try {
-        content.innerHTML=kit.views.geometry(dragged(e));
+        content.innerHTML=view(dragged(e));
         feedback('');
       } catch(error) { feedback(error.message); }
     };
