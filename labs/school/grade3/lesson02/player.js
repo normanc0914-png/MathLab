@@ -47,17 +47,17 @@ function render(){
   if(i===3||i===4)controls='起始图形 '+tabs('variant',MathLabPoly.catalog[i].map(t=>t.name),v);
   if(i===5)controls=tabs('variant',['2 × 4 · 至少两种','3 × 5','4 × 4','4 × 4 · 同一种'],v)+(v===3?tabs('type',types,type):'');
   const looking=i<2&&!practice;
-  screenEl.className='stage-'+i;
+  screenEl.className='stage-'+i+(practice&&i===0?' copying':'');
   const [question,cue,check]=guide[i];
   if(i===2)controls='<span class="build">'+mosaic(['BB'],'二连块')+' ＋ '+mosaic(['Y'],'一格')+' → ？</span>';
   screenEl.innerHTML=`<div class="po-topic"><div><small>三年级　/　第 02 讲　·　多连块</small><h1>${title}</h1></div>
-    <section><p>${question}</p>${!looking&&controls?'<div class="row">'+controls+'</div>':''}</section></div>
+    <section><p>${i===0&&practice?'照着图案拼一拼，再按颜色数一数用了多少格。':question}</p>${!looking&&controls?'<div class="row">'+controls+'</div>':''}</section></div>
     <div id="clue" hidden><b>试一试</b>　${cue}<br><b>看一看</b>　${check}</div>
     ${looking?'<section class="observe">'+(i?compareShapes():gallery())+'</section>':''}
     ${i<2?'<div class="row scene-switch"><button class="primary" id="practice">'+(looking?'动手拼一拼　→':'返回观察')+'</button></div>':''}
     ${i===6?'<details><summary>回顾四个问题</summary>'+questions.join('<br>')+'</details><button id="exhibit">展示作品</button>':''}
     ${i===5?'<progress id="coverage" aria-label="铺满进度"></progress>':''}
-    <div id="mount" ${looking?'hidden':''}></div>`;
+    ${i===0&&practice?'<div class="studio"><section id="sample"></section><div id="mount"></div></div>':'<div id="mount" '+(looking?'hidden':'')+'></div>'}`;
   if(!boards.has(slot)){
     const host=document.createElement('div');
     const options={locked:true,album:true,storageKey:key+':'+slot,initial:plan(i,v,type)};
@@ -72,9 +72,11 @@ function render(){
   }
   current=board;
   $('mount').append(board.host);
+  if($('sample'))showSample();
   updateView();
   if(i>=2&&i<=5)board.api.hideExamples();
   $('position').innerHTML=`<span>${i+1} / 7　${title}</span><div class="progress">${course.map((_,n)=>'<i class="'+(n<=i?'on':'')+'"></i>').join('')}</div>`;
+  $('prev').disabled=false;
   $('prev').textContent=i?'← 上一环节':'← 封面';
   $('next').textContent=i===6?'返回目录':'下一环节 →';
   paintInk();save();main.scrollTop=0;
@@ -91,7 +93,17 @@ screenEl.onclick=e=>{
   if(dataset.act==='start')return go(0);
   if(id==='resume')return go(state.i);
   if(id==='practice'){endPen();practice=!practice;return render();}
-  if(id==='rotate'||id==='mirror')return animatePair(id==='mirror');
+  if(id==='rotate'||id==='mirror')return preparePair(id);
+  if(id==='transform')return animatePair();
+  const picture=e.target.closest('[data-picture]');
+  if(picture){
+    state.picture=+picture.dataset.picture;
+    if(!practice){practice=true;endPen();render();}
+    else {showSample();save();}
+    return;
+  }
+  if(id==='addArt')return addition();
+  if(e.target.closest('[data-count]'))return revealCount(e.target.closest('[data-count]'));
   if(id==='exhibit'){
     return openPanel('作品展示','<div class="showcase">'+current.host.querySelector('.po-canvas svg').outerHTML+'</div>');
   }
@@ -124,7 +136,7 @@ $('details').onclick=e=>{
 };
 $('menu').onclick=menu;
 $('prev').onclick=()=>go(state.i-1);
-$('next').onclick=()=>state.i===6?menu():go(state.i+1);
+$('next').onclick=()=>onCover?go(0):state.i===6?menu():go(state.i+1);
 async function full(){
   if(panel.open)panel.close();
   if(document.fullscreenElement)return document.exitFullscreen();

@@ -27,6 +27,9 @@ def check(p,url):
     p.wait_for_function('!!document.fullscreenElement')
     assert p.locator('.castle svg').is_visible()
     assert not p.locator('#mount').count()
+    assert p.locator('#prev').is_visible() and p.locator('#prev').is_disabled()
+    p.click('#next')
+    p.click('#prev')
     p.click('[data-act=start]')
     assert p.locator('.models figure').count()==3
     assert not p.locator('#mount').is_visible()
@@ -36,6 +39,25 @@ def check(p,url):
     assert '直角' in p.inner_text('#details')
     p.click('#close')
     p.click('#practice')
+    assert state()['w']==state()['h']==11 and not state()['pieces']
+    tap(4,2)
+    for i,n in enumerate([36,38,34]):
+        p.click(f'#sample [data-picture="{i}"]')
+        assert p.locator('#sample [data-brick]').count()==n
+        assert len(state()['pieces'])==1
+        assert p.evaluate("[...document.querySelectorAll('[data-group]')].reduce((a,b)=>a+Number(b.dataset.count),0)")==n
+        assert p.inner_text('.sum label:last-child button')=='?'
+        p.click('.sum label:last-child button')
+        assert p.inner_text('.sum label:last-child button')==str(n)
+    p.click('#addArt')
+    assert p.inner_text('#pictureSum>button')=='?'
+    p.click('#pictureSum>button')
+    assert p.inner_text('#pictureSum>button')=='70'
+    p.select_option('[aria-label="左边图案"]','机器人')
+    assert p.inner_text('#pictureSum>button')=='?'
+    p.click('#pictureSum>button')
+    assert p.inner_text('#pictureSum>button')=='74'
+    p.click('#close')
     tap(5,2)
     act('select')
     tap(4,2)
@@ -60,9 +82,13 @@ def check(p,url):
     assert len(state()['pieces'])==1
     p.keyboard.press('ArrowRight')
     p.click('#rotate')
-    assert 'rotate' in p.locator('.pairs svg').first.get_attribute('style')
+    assert p.locator('.predict').is_visible() and p.locator('.pairs svg').count()==1
+    p.click('#transform')
+    assert 'rotate' in p.locator('.pairs svg').last.get_attribute('style')
     p.click('#mirror')
-    assert 'scaleX' in p.locator('.pairs svg').first.get_attribute('style')
+    assert p.locator('.predict').is_visible() and p.locator('.pairs svg').count()==1
+    p.click('#transform')
+    assert 'scaleX' in p.locator('.pairs svg').last.get_attribute('style')
     p.click('#reset')
     assert p.locator('.pairs figure:visible').count()==3
     p.click('#practice')
@@ -152,6 +178,9 @@ def check(p,url):
     for w,h in [(1920,1080),(1280,720),(1024,768),(768,1024),(375,812),(320,640)]:
         p.set_viewport_size(dict(width=w,height=h))
         assert p.evaluate("""()=>{home();return main.scrollWidth<=main.clientWidth+1&&course.every((_,i)=>{go(i);return main.scrollWidth<=main.clientWidth+1&&document.body.scrollWidth<=innerWidth})}"""),w
+        p.evaluate('go(0)')
+        p.click('#practice')
+        assert p.evaluate('main.scrollWidth<=main.clientWidth+1'),w
     p.goto(url+'../../../tools/math/demo.html#poly')
     p.select_option('.po select[data-mode]',index=1)
     assert p.locator('.po-shelf').is_visible()
