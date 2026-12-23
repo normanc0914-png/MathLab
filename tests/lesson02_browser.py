@@ -25,6 +25,17 @@ def check(p,url):
         p.click(f'[data-variant="{n}"]')
     p.click('#full')
     p.wait_for_function('!!document.fullscreenElement')
+    assert p.locator('.castle svg').is_visible()
+    assert not p.locator('#mount').count()
+    p.click('[data-act=start]')
+    assert p.locator('.models figure').count()==3
+    assert not p.locator('#mount').is_visible()
+    p.click('#hint')
+    assert p.locator('#clue').is_visible()
+    p.click('#answer')
+    assert '直角' in p.inner_text('#details')
+    p.click('#close')
+    p.click('#practice')
     tap(5,2)
     act('select')
     tap(4,2)
@@ -48,10 +59,21 @@ def check(p,url):
     act('redo')
     assert len(state()['pieces'])==1
     p.keyboard.press('ArrowRight')
+    p.click('#rotate')
+    assert 'rotate' in p.locator('.pairs svg').first.get_attribute('style')
+    p.click('#mirror')
+    assert 'scaleX' in p.locator('.pairs svg').first.get_attribute('style')
+    p.click('#reset')
+    assert p.locator('.pairs figure:visible').count()==3
+    p.click('#practice')
     tab(2)
     act('test')
     assert '不算' in p.inner_text('.po-msg')
     p.click('#next')
+    p.click('#hint')
+    assert p.locator('.po-board circle').count()==6
+    assert p.inner_text('.missing')=='?'
+    p.click('#hint')
     tap(6,2)
     act('collect')
     act('reset')
@@ -82,12 +104,16 @@ def check(p,url):
     act('stamp:0')
     tap(0,1)
     assert '拼好了' in p.inner_text('.po-head')
+    assert p.evaluate('document.querySelector("#coverage").position')==1
     tab(3)
     act('stamp:0')
     for row in range(4):
         tap(0,row)
     assert '拼好了' in p.inner_text('.po-head')
     p.click('[data-type="4"]')
+    p.click('#answer')
+    assert '无法' in p.inner_text('#details')
+    p.click('#close')
     act('answer')
     assert '无法铺满' in p.inner_text('.po-demo')
     assert not state()['pieces']
@@ -98,6 +124,7 @@ def check(p,url):
     act('save')
     act('wipe')
     p.reload()
+    p.click('#resume')
     act('files')
     p.select_option('[aria-label="本机作品"]','0')
     act('load')
@@ -106,16 +133,25 @@ def check(p,url):
     with p.expect_download() as download:
         act('png')
     assert download.value.path().read_bytes().startswith(b'\x89PNG')
+    p.click('#exhibit')
+    assert p.locator('.showcase svg').is_visible()
+    p.click('#close')
+    p.click('#menu')
+    p.click('#teacher')
+    p.click('#details summary')
+    assert '易错点' in p.inner_text('#details')
+    p.click('#close')
     p.click('#menu')
     p.click('[data-page="3"]')
     assert len(state()['found'])==1
+    assert not p.locator('.po-gallery').count()
     p.click('#tools')
     p.select_option('#choice','poly')
     assert p.locator('#work .po-board').is_visible()
     p.click('#close')
     for w,h in [(1920,1080),(1280,720),(1024,768),(768,1024),(375,812),(320,640)]:
         p.set_viewport_size(dict(width=w,height=h))
-        assert p.evaluate("""()=>course.every((_,i)=>{go(i);return main.scrollWidth<=main.clientWidth+1&&document.body.scrollWidth<=innerWidth})"""),w
+        assert p.evaluate("""()=>{home();return main.scrollWidth<=main.clientWidth+1&&course.every((_,i)=>{go(i);return main.scrollWidth<=main.clientWidth+1&&document.body.scrollWidth<=innerWidth})}"""),w
     p.goto(url+'../../../tools/math/demo.html#poly')
     p.select_option('.po select[data-mode]',index=1)
     assert p.locator('.po-shelf').is_visible()

@@ -7,43 +7,95 @@ function save(){try{localStorage.setItem(key,JSON.stringify(state));}catch{$('po
 const main=document.querySelector('main'),screenEl=$('screen'),panel=$('panel');
 document.querySelectorAll('[data-icon]').forEach(b=>b.insertAdjacentHTML('afterbegin',`<svg viewBox="0 0 24 24"><path d="${b.dataset.icon}"/></svg>`));
 const boards=new Map();
+let current,onCover=true,practice=false;
+state.started=state.started||state.i>0;
+function updateView(){
+  const s=current.api.getState();
+  if(s.mode==='fill'){
+    const r=current.api.getResult();
+    $('coverage').value=r.covered;
+    $('coverage').max=s.w*s.h;
+  }
+}
+function reveal(){
+  $('clue').hidden=!$('clue').hidden;
+  const visible=!$('clue').hidden;
+  $('hint').setAttribute('aria-pressed',visible);
+  if(current.api.getState().mode==='collect')current.api.setHint(visible);
+  main.scrollTop=0;
+}
+function resetActivity(){
+  if(!$('mount').hidden)current.api.reset();
+  render();
+}
+$('hint').onclick=reveal;
+$('answer').onclick=()=>openPanel(state.i===6?'作品交流':'观察与小结','<div class="reference">'+reference(state.i)+'</div>');
+$('reset').onclick=resetActivity;
+
 const tabs=(attr,labels,k)=>labels.map((label,n)=>`<button data-${attr}="${n}" aria-pressed="${k===n}">${label}</button>`).join('');
 function render(){
-  const {i,type}=state,v=state.variant[i], [title,prompt]=course[i];
+  if(onCover)return home();
+  document.body.classList.remove('opening');
+  $('hint').setAttribute('aria-pressed','false');
+  const {i,type}=state,v=state.variant[i], [title]=course[i];
   const tag=i===5&&v===3?types[type]:'';
-  state.j=v+tag;
+  state.j=i<2&&!practice?'observe':v+tag;
   state.draftKey='draft-'+i+'-'+state.j;
-  const slot=i+'-'+(i===3||i===4?'collection':state.j);
+  const slot=i+'-'+(i===3||i===4?'collection':v+tag);
   let controls='';
   if(i===1)controls=tabs('variant',['横向','纵向','只碰角'],v);
   if(i===3||i===4)controls='起始图形 '+tabs('variant',MathLabPoly.catalog[i].map(t=>t.name),v);
   if(i===5)controls=tabs('variant',['2 × 4 · 至少两种','3 × 5','4 × 4','4 × 4 · 同一种'],v)+(v===3?tabs('type',types,type):'');
+  const looking=i<2&&!practice;
+  screenEl.className='stage-'+i;
+  const [question,cue,check]=guide[i];
+  if(i===2)controls='<span class="build">'+mosaic(['BB'],'二连块')+' ＋ '+mosaic(['Y'],'一格')+' → ？</span>';
   screenEl.innerHTML=`<div class="po-topic"><div><small>三年级　/　第 02 讲　·　多连块</small><h1>${title}</h1></div>
-    <section><p>${prompt}</p>${controls?'<div class="row">'+controls+'</div>':''}</section></div>
-    ${i===6?'<details><summary>回顾四个问题</summary>'+questions.join('<br>')+'</details>':''}<div id="mount"></div>`;
+    <section><p>${question}</p>${!looking&&controls?'<div class="row">'+controls+'</div>':''}</section></div>
+    <div id="clue" hidden><b>试一试</b>　${cue}<br><b>看一看</b>　${check}</div>
+    ${looking?'<section class="observe">'+(i?compareShapes():gallery())+'</section>':''}
+    ${i<2?'<div class="row scene-switch"><button class="primary" id="practice">'+(looking?'动手拼一拼　→':'返回观察')+'</button></div>':''}
+    ${i===6?'<details><summary>回顾四个问题</summary>'+questions.join('<br>')+'</details><button id="exhibit">展示作品</button>':''}
+    ${i===5?'<progress id="coverage" aria-label="铺满进度"></progress>':''}
+    <div id="mount" ${looking?'hidden':''}></div>`;
   if(!boards.has(slot)){
     const host=document.createElement('div');
-    const options={locked:true,storageKey:key+':'+slot,initial:plan(i,v,type)};
+    const options={locked:true,album:true,storageKey:key+':'+slot,initial:plan(i,v,type)};
     const api=MathLabTools.create(host,'poly',options);
     boards.set(slot,{host,api,v});
+    api.onChange(()=>{if(host.isConnected)updateView();});
   }
   const board=boards.get(slot);
   if(board.v!==v){
     board.api.setStarter(plan(i,v,type).pieces);
     board.v=v;
   }
+  current=board;
   $('mount').append(board.host);
+  updateView();
+  if(i>=2&&i<=5)board.api.hideExamples();
   $('position').innerHTML=`<span>${i+1} / 7　${title}</span><div class="progress">${course.map((_,n)=>'<i class="'+(n<=i?'on':'')+'"></i>').join('')}</div>`;
-  $('prev').disabled=i===0;
+  $('prev').textContent=i?'← 上一环节':'← 封面';
   $('next').textContent=i===6?'返回目录':'下一环节 →';
   paintInk();save();main.scrollTop=0;
 }
 function go(i){
+  if(i===-1)return home();
   if(!course[i])return;
+  if(state.i!==i||onCover)practice=false;
+  state.started=true;onCover=false;
   endPen();state.i=i;render();
 }
 screenEl.onclick=e=>{
-  const {variant,type}=e.target.dataset;
+  const {id,dataset}=e.target;
+  if(dataset.act==='start')return go(0);
+  if(id==='resume')return go(state.i);
+  if(id==='practice'){endPen();practice=!practice;return render();}
+  if(id==='rotate'||id==='mirror')return animatePair(id==='mirror');
+  if(id==='exhibit'){
+    return openPanel('作品展示','<div class="showcase">'+current.host.querySelector('.po-canvas svg').outerHTML+'</div>');
+  }
+  const {variant,type}=dataset;
   if(variant!=null)state.variant[state.i]=Number(variant);
   else if(type!=null)state.type=Number(type);
   else return;
@@ -56,9 +108,15 @@ function openPanel(title,html){
 }
 $('close').onclick=()=>panel.close();
 function menu(){
-  openPanel('正方形组成的图形——多连块',course.map(([title],i)=>`<button class="entry" data-page="${i}" aria-current="${i===state.i}">${i+1}　${title}</button>`).join('')+
+  openPanel('正方形组成的图形——多连块','<button class="entry" data-page="-1">课程封面</button>'+course.map(([title],i)=>`<button class="entry" data-page="${i}" aria-current="${i===state.i}">${i+1}　${title}</button>`).join('')+
     '<button id="teacher">授课备注</button>');
-  $('teacher').onclick=()=>openPanel('授课备注 · 同屏可见','<details><summary>展开讲解</summary>'+course[state.i][2]+'</details>');
+  $('teacher').hidden=onCover;
+  $('teacher').onclick=()=>{
+    const [q,cue,check,reply,mistake]=guide[state.i];
+    openPanel('教师讲稿 · 同屏可见','<details><summary>展开讲稿</summary>'+
+      [['提问',q],['学生可能说',reply],['操作建议',cue],['追问',check],['易错点',mistake],['总结',course[state.i][2]]]
+        .map(([name,text])=>'<p><b>'+name+'</b>　'+text+'</p>').join('')+'</details>');
+  };
 }
 $('details').onclick=e=>{
   const el=e.target.closest('[data-page]');
@@ -81,8 +139,8 @@ document.onfullscreenchange=()=>{if(!document.fullscreenElement)leave();};
 
 document.addEventListener('keydown',e=>{
   if(panel.open||e.defaultPrevented||e.altKey||e.ctrlKey||e.metaKey||e.isComposing||e.target.matches('input,select,textarea'))return;
-  if(['ArrowRight','PageDown'].includes(e.key))go(state.i+1);
-  else if(['ArrowLeft','PageUp'].includes(e.key))go(state.i-1);
+  if(['ArrowRight','PageDown'].includes(e.key))go(onCover?0:state.i+1);
+  else if(['ArrowLeft','PageUp'].includes(e.key))go(onCover?-1:state.i-1);
   else if(e.key.toLowerCase()==='f')full();
   else if(e.key==='Escape'){leave();endPen();}
   else return;

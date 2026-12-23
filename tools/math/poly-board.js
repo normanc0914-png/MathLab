@@ -42,7 +42,7 @@
     if(s.type&&result.issue)throw Error(result.issue);
     return result;
   }
-  function create(host,{storageKey='',initial={},locked=false}={}){
+  function create(host,{storageKey='',initial={},locked=false,album=false}={}){
     const seed=copy({w:12,h:8,mode:'free',type:'',different:false,n:4,pieces:[],found:[],...initial});
     validate(seed);
     const base='MathLab:poly:1:'+storageKey;
@@ -121,8 +121,9 @@
       const tips=hint?P.border(occupied).filter(([x,y])=>x>=0&&x<s.w&&y>=0&&y<s.h).map(([x,y])=>`<circle cx="${x+.5}" cy="${y+.5}" r=".14" fill="#eb8b09"/>`).join(''):'';
       const choices=(s.type?P.catalog[4].filter(t=>t.name===s.type):[...P.catalog[2],...P.catalog[3],...P.catalog[4]]);
       const stamps=fill?'<div class="po-tools po-stamps">'+choices.map(({cells},i)=>button('stamp:'+i,mini(cells,i%6),stamp?.id===i)).join('')+'</div>':'';
-      const shelf=collect?'<div class="po-tools po-shelf"><b>收集区</b>'+s.found.map((c,i)=>button('reuse:'+i,mini(c,i%6))).join('')+
-        button('one','揭示一种')+button('all',shown===P.catalog[s.n].length?'收起示例':'展示全部图形')+'</div>':'';
+      const placeholder=album&&collect?'<span class="missing">'+(s.found.length<P.catalog[s.n].length?'?':'已集齐')+'</span>':'';
+      const shelf=collect?'<div class="po-tools po-shelf"><b>'+(album?'我的图鉴':'收集区')+'</b>'+s.found.map((c,i)=>button('reuse:'+i,mini(c,i%6))).join('')+
+        placeholder+button('one','揭示一种')+button('all',shown===P.catalog[s.n].length?'收起示例':'展示全部图形')+'</div>':'';
       const answers=shown?'<div class="po-tools po-gallery">'+P.catalog[s.n].slice(0,shown).map(t=>mini(t.cells)+t.name).join('')+(shown===P.catalog[s.n].length?'　共 '+shown+' 种':'')+'</div>':'';
       el.innerHTML=`<div class="po-tools po-head">${options}<strong>${status}</strong>
         <span class="po-space"></span>${button('undo','↶ 撤销')+button('redo','↷ 重做')+button('reset','复原')+button('wipe','清空')+button('files','作品')+toggle}</div>
@@ -351,6 +352,8 @@
     }catch{error('存档不可用，已打开初始画布。');}
     return {getState:()=>copy(active()),getResult:()=>validate(active()),restore,
       exportJSON:()=>JSON.stringify(snapshot()),importJSON:text=>restore(JSON.parse(text)),
+      hideExamples(){shown=0;hint=false;compare=null;paint();},
+      setHint(on){hint=Boolean(on);paint();},
       setStarter(pieces){
         const start={...seed,pieces:copy(pieces),found:active().found};
         validate(start);
