@@ -123,3 +123,17 @@ summary{font-weight:bold}
 @media(max-width:570px){
  #screen .spaceHero{background-size:auto 48vw,59px 67px,auto,auto}
 }
+
+.menu-tools{display:flex;justify-content:space-between;margin-top:12px}
+.menu-tools button{font-size:14px;border:0;color:#536684;font-weight:normal}
+.mirrors .tabs,.mirrors .row{justify-content:flex-start;gap:8px}
+.mirrors .row{margin-top:16px}
+.mirrors h2{margin:.6em 0 0;font-size:clamp(22px,2.2vw,40px)}
+.mirrors p{margin:.3em 0}
+#screen .mirrors button{padding:.45em .72em}
+#screen .mirrors [data-do=check]{background:#185cf1;color:white}
+@media(max-width:850px){
+ .mirrors{text-align:center}
+ .mirrors .row,.mirrors .tabs{justify-content:center;gap:5px}
+ #screen .mirrors button{font-size:14px;padding:6px 8px}
+}

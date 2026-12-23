@@ -1,8 +1,8 @@
 'use strict';
 const assert=require('node:assert/strict');
-const {patterns,cards,mixed,review,stages,solve,rocket,angles,triangle,combine}=require('../labs/school/grade3/lesson01/content.js');
+const {patterns,cards,mixed,review,stages,solve,shapes,angles,triangle,combine}=require('../labs/school/grade3/lesson01/content.js');
 const columns=require('../tools/math/columns.js');
-assert.equal(stages.reduce((s,t)=>s+t[1],0),90);
+assert.equal(stages.length,8);
 assert.deepEqual(patterns.map(([a,b])=>a+b),[690,700,710,720,500,500,500,600]);
 assert.deepEqual(mixed.flat().map(solve),[7,5,1,2,5,4,6,24,60,120,0,61,62,60,61,40,41,12]);
 assert.deepEqual(review.map(solve),[767,789,104,270,108,64,5,60,1001,525]);
@@ -14,7 +14,9 @@ for(const [k,nums] of cards.entries()){
     }
   }
 }
-assert(rocket.every(s=>s.length===10&&s===[...s].reverse().join('')));
+assert.deepEqual(shapes.map(s=>s.name),['正方形','长方形','圆形','火箭']);
+assert.deepEqual(shapes.slice(0,3).map(s=>s.rows.join('').split('1').length-1),[16,32,52]);
+for(const {rows} of shapes)assert(rows.every(s=>s.length===10&&s===[...s].reverse().join('')));
 for(const [x,name] of [[1,'直角'],[0,'锐角'],[2,'钝角']])
   assert.equal(angles([[2,5],[6,x],[10,5]]).name,name+'三角形');
 assert.throws(()=>angles([[0,0],[1,1],[2,2]]));
@@ -33,4 +35,4 @@ for(let k=0;k<10000;k++){
     assert.equal(Number(f.at(-1).answer.reverse().join('')),op==='+'?x+y:x-y);
   }
 }
-console.log('PASS 90 minutes, patterns, 24 pairings, 18 mixed, 10 review, symmetry, angles, six triangles, 20000 column calculations');
+console.log('PASS 8 sections, patterns, 24 pairings, 18 mixed, 10 review, symmetry, angles, six triangles, 20000 column calculations');

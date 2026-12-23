@@ -24,6 +24,9 @@ def check(p,url):
     p.locator('#a').press('ArrowRight')
     act('patternResult')
     assert '610' in p.inner_text('.box')
+    assert not p.locator('header #teacher').count()
+    p.click('#menu')
+    assert '分钟' not in p.inner_text('body')
     p.click('#teacher')
     assert not p.locator('details').first.evaluate('el=>el.open')
     p.click('#close')
@@ -53,18 +56,33 @@ def check(p,url):
     act('combine')
     assert '148' in p.inner_text('.result')
     p.click('#next')
+    assert '正方形' in p.inner_text('.mirrors h2')
+    for k in range(4):
+        act('shape:'+str(k))
+        assert p.locator('[data-pixel][aria-pressed=true]').count()==0
+        act('correct')
+        assert '完全重合' in p.inner_text('.result')
+        act('backPaint')
+        assert not p.evaluate('drawing().paint')
+        if k!=3:p.click('[data-pixel="55"]')
+    act('shape:0')
+    assert p.evaluate('drawing().paint')==[55]
+    act('clearPaint')
+    act('shape:1')
+    assert p.evaluate('drawing().paint')==[55]
+    act('shape:3')
     p.click('[data-pixel="5"]')
-    assert p.evaluate('state.paint.length')==1
+    assert p.evaluate('drawing().paint.length')==1
     act('backPaint')
-    assert not p.evaluate('state.paint')
+    assert not p.evaluate('drawing().paint')
     start=p.locator('[data-pixel="5"]').bounding_box()
     p.mouse.move(start['x']+6,start['y']+6)
     p.mouse.down()
     p.mouse.move(start['x']+6,start['y']+6+start['height']*3,steps=16)
     p.mouse.up()
-    assert p.evaluate('state.paint.length')==4
+    assert p.evaluate('drawing().paint.length')==4
     act('correct')
-    assert p.evaluate('target().every(k=>state.paint.includes(k))')
+    assert p.evaluate('target().every(k=>drawing().paint.includes(k))')
     act('clearPaint')
     p.click('#next')
     for i,r,v in [(0,9,81),(1,2,6)]:
@@ -114,7 +132,7 @@ def check(p,url):
     act('home:1')
     assert p.locator('#screen details').count()==5
     p.reload()
-    assert p.evaluate('state.i===7&&state.found.length===6')
+    assert p.evaluate('state.i===7&&state.found.length===6&&state.drawings[1].paint[0]===55')
     p.click('#menu')
     p.click('[data-page="1"]')
     assert p.locator('#ink polyline').count()==1

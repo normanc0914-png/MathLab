@@ -1,10 +1,16 @@
 'use strict';
 const $=id=>document.getElementById(id);
 const key='MathLab:grade3:lesson01:v1';
-const state={i:0,j:0,ink:{},shown:{},patternIndex:0,ab:[820,130],card:0,pick:[],paint:[],history:[],
+const state={i:0,j:0,ink:{},shown:{},patternIndex:0,ab:[820,130],card:0,pick:[],shape:0,drawings:shapes.map(()=>({paint:[],history:[],checked:false})),
   power:[4,5,9],minus:false,mode:0,group:0,vertical:0,calc:[763,238,'+'],step:0,
   count:0,found:[],selected:[],message:'',home:0};
 try{const old=JSON.parse(localStorage.getItem(key));if(old&&stages[old.i])Object.assign(state,old);}catch{}
+// Earlier lessons stored just the rocket. Keep its drawing, ink and tool keys.
+if(state.paint){
+  state.drawings[3]={paint:state.paint,history:state.history||[],checked:!!state.checked};
+  delete state.paint;delete state.history;delete state.checked;
+}
+const drawing=()=>state.drawings[state.shape];
 function save(){
   try{localStorage.setItem(key,JSON.stringify(state));}
   catch{$('position').title='本机存储不可用，刷新前请导出工具作品。';}
@@ -14,11 +20,11 @@ const btnStyle=b=>b.insertAdjacentHTML('afterbegin',`<svg viewBox="0 0 24 24"><p
 document.querySelectorAll('[data-icon]').forEach(btnStyle);
 let geo;
 function render(){
-  const i=state.i,[title,min,task]=stages[i];
-  state.j=[0,state.patternIndex,state.card,0,state.mode,state.vertical?'col':'mix'+state.group,state.count,state.home][i];
-  state.draftKey='draft-'+i;
-  screenEl.innerHTML=(i?`<div class="heading"><div><strong class="tag">${i===7?'课堂总结':'任务 0'+i}　·　${min} 分钟</strong><h1>${title}</h1></div><p>${task}</p></div>`:'')+views[i]();
-  $('position').innerHTML=`<span>${i+1} / 8　${title} · ${min} 分钟</span><div class="progress">${stages.map((_,k)=>'<i class="'+(k<=i?'on':'')+'"></i>').join('')}</div>`;
+  const i=state.i,[title,task]=stages[i];
+  state.j=[0,state.patternIndex,state.card,state.shape===3?0:'shape'+state.shape,state.mode,state.vertical?'col':'mix'+state.group,state.count,state.home][i];
+  state.draftKey='draft-'+i+(i===3&&state.shape!==3?'-'+state.shape:'');
+  screenEl.innerHTML=(i?`<div class="heading"><div><strong class="tag">${i===7?'课堂总结':'任务 0'+i}</strong><h1>${title}</h1></div><p>${task}</p></div>`:'')+views[i]();
+  $('position').innerHTML=`<span>${i+1} / 8　${title}</span><div class="progress">${stages.map((_,k)=>'<i class="'+(k<=i?'on':'')+'"></i>').join('')}</div>`;
   $('prev').disabled=!i;
   $('next').textContent=i===7?'返回目录':'下一环节 →';
   if($('array'))batteryGrid();
@@ -43,9 +49,9 @@ function patternRow(n){
   state.patternAnswer=false;
 }
 function targetPaint(list){
-  state.history.push(state.paint.slice());
-  state.history=state.history.slice(-100);
-  state.paint=list;state.checked=false;
+  drawing().history.push(drawing().paint.slice());
+  drawing().history=drawing().history.slice(-100);
+  drawing().paint=list;drawing().checked=false;
 }
 function bindPaint(){
   const grid=$('rocketGrid');
@@ -53,23 +59,23 @@ function bindPaint(){
   function draw(el){
     if(!el?.dataset.pixel)return;
     const k=+el.dataset.pixel;
-    if(drag.add!==state.paint.includes(k)){
-      state.paint=drag.add?[...state.paint,k]:state.paint.filter(x=>x!==k);
+    if(drag.add!==drawing().paint.includes(k)){
+      drawing().paint=drag.add?[...drawing().paint,k]:drawing().paint.filter(x=>x!==k);
       el.setAttribute('aria-pressed',drag.add);
     }
   }
   grid.onpointerdown=e=>{
     if(!e.isPrimary||e.button!==0||!e.target.dataset.pixel)return;
     grid.setPointerCapture(e.pointerId);
-    drag={id:e.pointerId,add:!state.paint.includes(+e.target.dataset.pixel)};
-    targetPaint(state.paint);draw(e.target);
+    drag={id:e.pointerId,add:!drawing().paint.includes(+e.target.dataset.pixel)};
+    targetPaint(drawing().paint);draw(e.target);
   };
   grid.onpointermove=e=>{if(drag?.id===e.pointerId)draw(document.elementFromPoint(e.clientX,e.clientY));};
   grid.onlostpointercapture=()=>{if(drag){drag=null;render();}};
   grid.onclick=e=>{
     if(e.detail===0&&e.target.dataset.pixel){
       const k=+e.target.dataset.pixel;
-      targetPaint(state.paint.includes(k)?state.paint.filter(n=>n!==k):[...state.paint,k]);render();
+      targetPaint(drawing().paint.includes(k)?drawing().paint.filter(n=>n!==k):[...drawing().paint,k]);render();
     }
   };
 }
@@ -88,10 +94,11 @@ screenEl.onclick=e=>{
     case 'pick':s.pick=s.pick.includes(n)?s.pick.filter(k=>k!==n):[...s.pick.slice(-1),n];s.combined=false;break;
     case 'combine':s.combined=true;break;
     case 'clearPick':s.pick=[];s.combined=false;break;
+    case 'shape':s.shape=n;break;
     case 'clearPaint':targetPaint([]);break;
-    case 'correct':targetPaint(target());s.checked=true;break;
-    case 'backPaint':if(s.history.length)s.paint=s.history.pop();s.checked=false;break;
-    case 'check':s.checked=true;break;
+    case 'correct':targetPaint(target());drawing().checked=true;break;
+    case 'backPaint':if(drawing().history.length)drawing().paint=drawing().history.pop();drawing().checked=false;break;
+    case 'check':drawing().checked=true;break;
     case 'power':s.power=n?[7,5,3]:[4,5,9];s.minus=!!n;s.mode=0;s.shown.power=false;break;
     case 'mode':case 'vertical':case 'group':case 'count':case 'home':s[action]=n;break;
     case 'sum':s.calc=n?[1203,678,'-']:[763,238,'+'];s.step=0;break;
@@ -145,8 +152,9 @@ function openPanel(title,html){
 }
 $('close').onclick=()=>panel.close();
 function menu(){
-  openPanel('小复习（1） · 90 分钟',stages.map(([title,min],i)=>`<button class="entry" data-page="${i}" aria-current="${i===state.i}">${i+1}　${title}<small>${min} 分钟</small></button>`).join('')+
-    '<small>方向键切换环节，F 全屏。课堂进度和工具作品保存在本机。</small><button id="restart">开始新一轮</button>');
+  openPanel('小复习（1）',stages.map(([title],i)=>`<button class="entry" data-page="${i}" aria-current="${i===state.i}">${i+1}　${title}</button>`).join('')+
+    '<small>方向键切换环节，F 全屏。课堂进度和工具作品保存在本机。</small><div class="menu-tools"><button id="teacher">授课备注</button><button id="restart">开始新一轮</button></div>');
+  $('teacher').onclick=()=>openPanel('教师提示 · 同屏可见','<h3>'+stages[state.i][0]+'</h3><p>请先让学生独立思考、在纸上练习，再邀请他们讲解。</p><details><summary>展开讲解与参考思路</summary>'+stages[state.i][2]+'</details>');
   $('restart').onclick=()=>{
     if(!confirm('清除本课进度和板书重新开始？工具箱及几何作品会保留。'))return;
     try{localStorage.removeItem(key);}catch{}
@@ -160,7 +168,6 @@ $('details').onclick=e=>{
 $('menu').onclick=menu;
 $('prev').onclick=()=>go(state.i-1);
 $('next').onclick=()=>state.i===7?menu():go(state.i+1);
-$('teacher').onclick=()=>openPanel('教师提示 · 同屏可见','<h3>'+stages[state.i][0]+'</h3><p>请先留出独立思考和纸笔练习时间，再邀请学生讲解。</p><details><summary>展开讲解与参考思路</summary>'+stages[state.i][3]+'</details>');
 async function full(){
   if(panel.open)panel.close();
   if(document.fullscreenElement)return document.exitFullscreen();

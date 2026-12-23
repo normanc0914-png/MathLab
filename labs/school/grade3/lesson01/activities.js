@@ -1,12 +1,12 @@
 'use strict';
-const {stages,patterns,cards,mixed,review,solve,rocket,angles,triangle,expression,combine}=moon;
+const {stages,patterns,cards,mixed,review,solve,shapes,angles,triangle,expression,combine}=moon;
 const btn=(action,label,on=false)=>`<button data-do="${action}" aria-pressed="${on}">${label}</button>`;
 const tabs=(key,labels,value)=>'<div class="tabs">'+labels.map((l,k)=>btn(key+':'+k,l,value===k)).join('')+'</div>';
 const note=t=>`<div class="result" role="status">${t}</div>`;
 const input=(name,value,min=0,max=9999)=>`<input aria-label="${name}" type="number" value="${value}" min="${min}" max="${max}" required>`;
 const reveal=(id,q,a)=>btn('show:'+id,q+' = '+(state.shown[id]?a:'？'),!!state.shown[id]);
 function intro(){
-  return `<div class="spaceHero"><div><strong>三年级　/　第 01 讲　·　小复习（1）</strong><h1>登月数学任务</h1><p>${stages[0][2]}</p>${btn('go:1','开始任务　→')}</div></div>
+  return `<div class="spaceHero"><div><strong>三年级　/　第 01 讲　·　小复习（1）</strong><h1>登月数学任务</h1><p>${stages[0][1]}</p>${btn('go:1','开始任务　→')}</div></div>
   <div class="route">${stages.slice(1,7).map(([title],i)=>btn('go:'+(i+1),'<b>0'+(i+1)+'</b>'+title)).join('')}</div>`;
 }
 function pattern(){
@@ -32,16 +32,20 @@ function tricks(){
     ${state.combined?note(combine(nums,pick)):''}</section>`;
 }
 function symmetry(){
-  const filled=state.paint;
+  const {name,hint,rows}=shapes[state.shape];
+  const {paint:filled,checked}=drawing();
   const correct=target();
-  const status=state.checked?(correct.length===filled.length&&correct.every(n=>filled.includes(n))?'两边能完全重合！':'还没有完全重合。逐行检查到轴的距离。'):'';
-  return `<div class="pair"><div id="rocketGrid" class="rocket" aria-label="轴对称火箭">${rocket.map((row,r)=>row.split('').map((v,c)=>{
+  const status=checked?(correct.length===filled.length&&correct.every(n=>filled.includes(n))?'两边能完全重合！':'还没有完全重合。逐行检查到轴的距离。'):'';
+  return `<div class="pair"><div id="rocketGrid" class="rocket" aria-label="轴对称练习 · ${name}">${rows.map((row,r)=>row.split('').map((v,c)=>{
     const n=r*10+c;
     return c<5?`<i class="${v==='1'?'solid':''}"></i>`:`<button data-pixel="${n}" aria-label="第${r+1}行第${c+1}列" aria-pressed="${filled.includes(n)}"></button>`;
-  }).join('')).join('')}</div><section><h2>沿红线对折</h2><p>对应的方格在同一行，格子中心到对称轴的距离相等。</p>
+  }).join('')).join('')}</div><section class="mirrors">
+  ${tabs('shape',shapes.map(s=>s.name),state.shape)}
+  <h2>${state.shape+1} / 4　${name}</h2>
+  <p>${hint}</p><small>沿红线对折，同一行的对应格到轴的距离相等。</small>
   <div class="row">${btn('backPaint','撤销')+btn('clearPaint','重置')+btn('check','检查')+btn('correct','查看正确图形')}</div>${note(status)}</section></div>`;
 }
-const target=()=>rocket.join('').split('').flatMap((v,i)=>v==='1'&&i%10>=5?[i]:[]);
+const target=()=>shapes[state.shape].rows.join('').split('').flatMap((v,i)=>v==='1'&&i%10>=5?[i]:[]);
 function power(){
   const {power:[a,b,n],minus,mode}=state;
   const rows=minus?a-b:a+b;
