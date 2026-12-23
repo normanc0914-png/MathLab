@@ -8,7 +8,9 @@
     redo:'M14 5L21 11L14 17M21 11H10Q3 11 3 20',
     reset:'M4 4V10H10M4 10A9 9 0 1 1 5 17'
   };
-  function create(host,kind,{storageKey='',initial=start(kind),view=kit.views[kind]}={}) {
+  function create(host,kind,options={}) {
+    if(kind==='poly' && kit.poly)return kit.poly(host,options);
+    const {storageKey='',initial=start(kind),view=kit.views[kind]}=options;
     if(!tools.includes(kind)) throw new Error('未知工具');
     compute(kind,initial);
     const key='MathLab:math:1:'+storageKey+':'+kind;

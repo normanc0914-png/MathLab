@@ -1,0 +1,37 @@
+#screen{display:block;padding:1.4vh 3vw}
+.po-topic{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:1.4vh}
+.po-topic h1{margin:0;font-size:clamp(24px,2.2vw,48px)}
+.po-topic small{font-size:14px;color:#255ac3;font-weight:bold}
+.po-topic p{font-size:clamp(17px,1.4vw,29px);margin:0;text-align:right}
+.po-topic .row{justify-content:flex-end;gap:6px;margin-top:5px}
+.po-topic button{padding:5px 12px}
+.po-topic button[aria-pressed=true]{background:#175bf3;color:white}
+#teacher{border:0;color:#546583;font-size:14px}
+#ink{height:var(--height,100%)}
+#screen>details{margin:8px}
+#screen>details summary{font-size:16px}
+@media(min-width:900px) and (max-height:790px){
+ #screen{padding:5px 2vw}
+ header,footer{padding-block:5px}
+ .po-topic{margin-bottom:5px}
+ .po .po-body aside{gap:5px}
+ .po .po-actions button{min-height:33px;font-size:15px;padding:4px}
+ .po .po-head{padding-bottom:5px}
+ .po .po-shelf{padding:5px 0 0}
+ .mt.po{padding:7px 12px}
+ .po svg.po-board{height:44vh}
+}
+@media(max-width:900px){
+ .po-topic{display:block}
+ .po-topic p{text-align:left}
+ .po-topic .row{justify-content:flex-start}
+ .po-topic button{font-size:14px;padding:5px}
+ .mt.po{padding:9px}
+}
+@media(min-width:900px) and (max-height:820px){
+ .po .po-body aside{display:grid;grid-template-columns:1fr 1fr;align-content:center;gap:5px;width:218px}
+ .po .po-body aside>div,.po .po-body aside [data-poly=answer]{grid-column:1/-1}
+ .po .po-body aside>button{font-size:14px;padding:3px;min-height:31px}
+ .po .po-canvas{padding:5px}
+ .po svg.po-board{height:43vh}
+}

@@ -1,5 +1,9 @@
 # MathLab 数学实验室
 
+## 三年级第 2 讲
+
+[正方形组成的图形——多连块](labs/school/grade3/lesson02/index.html) · [自由工作台](tools/math/demo.html#poly) · [教师说明和复用接口](docs/lesson02.md)
+
 ## 校内同步 · 第一阶段
 
 首页 → [校内同步](labs/school/index.html) → [三年级](labs/school/grade3/index.html) → [长方形与正方形面积](labs/school/grade3/rectangle-area.html)
