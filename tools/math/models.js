@@ -66,12 +66,15 @@
     triangle:[[2,5],[6,1],[10,5]],
     trapezoid:[[4,1],[8,1],[10,5],[2,5]]
   };
+  const cut=typeof module==='object'?require('./cut-model.js'):root.MathLabCut;
   const initial={
+    cut:cut.start(),
     geometry:shapes.trapezoid, fractions:[1,2,2,4], counter:298,
     line:{from:-3,to:-3,step:2}, area:board()
   };
   const tools=Object.keys(initial);
   function compute(kind,s) {
+    if(kind==='cut') return cut.measure(s);
     if(kind==='geometry') return polygon(s);
     if(kind==='fractions') {
       requireThat(Array.isArray(s)&&s.length===4);

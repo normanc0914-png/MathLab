@@ -27,10 +27,6 @@ def check(page, url):
         page.locator('#tools').get_by_text(name,exact=True).click()
         box.get_by_role('heading',name=name,exact=True).wait_for()
 
-    def solved():
-        command('check')
-        assert box.locator('.mt-ok').count()==1,box.inner_text()
-
     def slide(key,n):
         slider=box.locator(f'[data-action="{key}"]')
         while int(slider.input_value())!=n:
@@ -53,38 +49,153 @@ def check(page, url):
             page.mouse.move(x+u*step,y+v*step,steps=4)
             page.mouse.up()
 
-    assert not box.locator('details').is_visible()
-    command('check')
-    assert not box.locator('.mt-ok').count()
+    assert not page.locator('#teacher,.mt-task,[data-cmd=check],[data-cmd=again]').count()
+    svg=box.locator('.cut-board')
+    def gesture(a,b=None,touch=False):
+        svg.scroll_into_view_if_needed()
+        def point(coords):
+            return svg.evaluate('''(svg,[x,y])=>{
+              const p=new DOMPoint(x*40,y*40).matrixTransform(svg.getScreenCTM());
+              return {x:p.x,y:p.y};
+            }''',coords)
+        start=point(a)
+        if touch:
+            session.send('Input.dispatchTouchEvent',dict(type='touchStart',touchPoints=[start]))
+            if b:
+                session.send('Input.dispatchTouchEvent',dict(type='touchMove',touchPoints=[point(b)]))
+            session.send('Input.dispatchTouchEvent',dict(type='touchEnd',touchPoints=[]))
+        else:
+            page.mouse.move(**start)
+            page.mouse.down()
+            if b:
+                page.mouse.move(**point(b),steps=4)
+            page.mouse.up()
+
+    def mode(name):
+        box.locator(f'[data-mode="{name}"]').click()
+
+    def draft(action):
+        box.locator('[data-'+action+']').click()
+
+    mode('create')
+    assert not svg.locator('polygon').count()
+    for xy in [[2,1],[6,1],[6,4],[10,4],[10,7],[2,7]]:
+        gesture(xy)
+    draft('apply')
+    assert '36 平方单位' in box.inner_text()
+    assert box.locator('[data-mode=outline]').get_attribute('aria-pressed')=='true'
+    for xy in [[3,2],[5,2],[5,4],[3,4]]:
+        gesture(xy)
+    draft('apply')
+    assert '余块 1 · 32' in box.inner_text() and '图块 2 · 4' in box.inner_text()
+    command('undo')
+    mode('create')
+    box.locator('[data-append]').check()
+    for xy in [[12,2],[14,2],[14,4],[12,4]]:
+        gesture(xy,touch=True)
+    draft('apply')
+    assert svg.locator('polygon').count()==2 and '40 平方单位' in box.inner_text()
+    command('undo')
+    assert '36 平方单位' in box.inner_text()
+    command('reset')
+    for xy in [[6,3],[10,3],[10,6],[6,6]]:
+        gesture(xy)
+    assert svg.locator('[data-pin]').count()==4
+    assert svg.locator('polygon').count()==1 and '1 块' in box.inner_text()
+    assert "第 2 步" in box.inner_text()
+    draft('back')
+    assert svg.locator('[data-pin]').count()==3
+    gesture([6,6])
+    draft('apply')
+    assert svg.locator('[fill-rule=evenodd]').count()==1
+    assert '余块 1 · 28' in box.inner_text() and '图块 2 · 12' in box.inner_text()
+    command('undo')
+    assert not svg.locator('[fill-rule=evenodd]').count()
+    command('redo')
+    gesture([8,4],[14,4])
+    assert svg.locator('polygon').get_attribute('points').startswith('480,120')
+    page.reload()
+    assert svg.locator('[fill-rule=evenodd]').count()==1
+    assert svg.locator('polygon').get_attribute('points').startswith('480,120')
+    command('reset')
+    for xy in [[6,3],[10,6],[10,3],[6,6]]:
+        gesture(xy)
+    draft('apply')
+    assert svg.locator('[data-pin]').count()==4 and '交叉' in box.inner_text()
+    draft('cancel')
+    assert not svg.locator('[data-pin]').count()
+    page.set_viewport_size({'width':375,'height':900})
+    box.locator('[data-border]').check()
+    for xy in [[10,2],[10,4],[12,4]]:
+        gesture(xy,touch=True)
+    draft('apply')
+    assert '余块 1 · 36' in box.inner_text() and '图块 2 · 4' in box.inner_text()
+    command('reset')
+    page.set_viewport_size({'width':1280,'height':960})
+    mode('slice')
+    gesture([8,0],[8,9])
+    assert svg.locator('polygon').count()==2 and '40 平方单位' in box.inner_text()
+    command('undo')
+    assert svg.locator('polygon').count()==1
+    command('redo')
+    mode('label')
+    field=box.locator('.cut-editor input')
+    field.fill('3.5')
+    gesture([6,4])
+    mark=svg.locator('[data-mark]')
+    assert mark.text_content().strip()=='3.5'
+    mode('move')
+    gesture([5,5],[3,5])
+    assert mark.get_attribute('transform')=='translate(160,160)'
+    mode('label')
+    gesture([4,4])
+    field.fill('1/2')
+    box.locator('[data-edit]').click()
+    assert mark.text_content().strip()=='1/2'
+    gesture([4,4],[4,5])
+    assert mark.get_attribute('transform')=='translate(160,200)'
+    gesture([4,5])
+    box.locator('[data-remove]').click()
+    assert not mark.count()
+    command('undo')
+    page.reload()
+    assert mark.text_content().strip()=='1/2'
+    with page.expect_download() as download:
+        page.click('#export')
+    file=download.value.path()
+    command('reset')
+    page.locator('#file').set_input_files(file)
+    page.get_by_text('作品已导入').wait_for()
+    assert mark.text_content().strip()=='1/2'
+    command('reset')
+    page.set_viewport_size({'width':768,'height':1000})
+    mode('slice')
+    gesture([4,2],touch=True)
+    gesture([12,7],touch=True)
+    assert svg.locator('polygon').count()==2
+    gesture([0,4],[16,4],True)
+    assert svg.locator('polygon').count()==4
+    box.locator('select').select_option('square')
+    mode('edit')
+    gesture([5,1],[6,1])
+    assert '33 平方单位' in box.inner_text()
+    tab('几何画板')
     act('triangle')
     drag(1,0,1,False)
-    solved()
+    assert '12 平方单位' in box.inner_text()
     command('undo')
     assert '16 平方单位' in box.inner_text()
     command('redo')
-    solved()
-    command('again')
     act('rectangle')
     drag(1,-2,0,True)
     drag(2,-2,0,True)
-    solved()
-    page.check('#teacher')
-    box.locator('summary').click()
-    assert '参考答案' in box.inner_text()
-    page.uncheck('#teacher')
-    assert not box.locator('details p').text_content()
+    assert '24 平方单位' in box.inner_text()
     tab('分数条')
     slide('den:0',3)
     act('shade:0:2')
     slide('den:2',6)
     act('shade:2:4')
-    solved()
-    command('again')
-    slide('den:0',4)
-    act('shade:0:3')
-    slide('den:2',8)
-    act('shade:2:5')
-    solved()
+    assert '2/3 = 4/6' in box.inner_text()
     tab('计数器')
     act('add:3')
     act('add:3')
@@ -92,76 +203,54 @@ def check(page, url):
     box.locator('.mt-history input').press('Home')
     assert '298' in box.locator('.mt-measures').inner_text()
     box.locator('.mt-history input').press('End')
-    solved()
-    command('again')
     act('sub:3')
     assert '退位' in box.inner_text()
-    solved()
     act('zero')
     act('sub:3')
     assert '9999' in box.inner_text()
-    command('undo')
-    solved()
     tab('数轴')
     slide('step',5)
     act('right')
-    solved()
-    command('again')
-    slide('step',6)
-    act('left')
-    solved()
+    assert '−3 + 5 = 2' in box.inner_text().replace('-','−')
     act('origin:10')
     act('right')
     assert '跳出数轴' in box.inner_text()
     tab('面积割补')
     act('cut')
-    solved()
-    command('again')
-    for n in [2,3,8,9]:
-        act('tile:'+str(n))
-    solved()
-    with page.expect_download() as download:
-        page.click('#export')
-    file=download.value.path()
-    command('reset')
-    assert '24 − 0' in box.inner_text()
-    page.locator('#file').set_input_files(file)
-    page.get_by_text('作品已导入').wait_for()
-    solved()
-    page.reload()
-    solved()
-    tab('计数器')
+    assert '24 − 4 = 20' in box.inner_text()
     page.locator('#file').set_input_files(file)
     page.get_by_text('导入失败',exact=False).wait_for()
-    solved()
+    assert '24 − 4 = 20' in box.inner_text()
     for width in [1280,768,375,320]:
         page.set_viewport_size({'width':width,'height':890})
-        for name in ['几何画板','分数条','计数器','数轴','面积割补']:
+        for name in ['几何画板','分数条','计数器','数轴','面积割补','图形切割']:
             tab(name)
+            if name=='图形切割':
+                mode('outline')
+                assert page.evaluate('document.documentElement.scrollWidth')==width
+                mode('label')
             assert page.evaluate('document.documentElement.scrollWidth')==width,(width,name)
     assert page.evaluate("""() => {
-      const div = document.createElement('div');
-      const a = MathLabTools.create(div,'counter',{initial:9});
-      const b = MathLabTools.create(div,'counter');
+      const div=document.createElement('div');
+      const a=MathLabTools.create(div,'counter',{initial:9});
+      const b=MathLabTools.create(div,'counter');
+      const old={version:1,kind:'counter',cursor:1,history:[{s:298,r:0},{s:1000,r:1}]};
+      b.restore(old);
       let count=0;
       const off=a.onChange(()=>count++);
       div.querySelector('[data-action="add:3"]').click();
       off();
       a.undo();
       a.redo();
-      const ok=a.getState()===10 && b.getState()===298 && count===1;
-      const plain=div.querySelector('.mt-task').hidden;
-      const c=MathLabTools.create(div,'counter',{tasks:[{
-        initial:3,prompt:'试一试',hint:'提示',answer:'答案',validate:s=>s===3
-      }]});
-      const custom=c.check() && c.getState()===3;
-      c.destroy();
+      const ok=a.getState()===10 && b.getState()===1000 && count===1;
+      b.undo();
+      const restored=b.getState()===298;
       a.destroy();
       b.destroy();
-      return ok && custom && plain && !div.children.length;
+      return ok && restored && !div.children.length;
     }""")
     assert not errors,errors
-    print('PASS: ten challenges, gestures, persistence, JSON, teacher, scoped API, 20 viewport checks')
+    print('PASS: cutting, labels, independent tools, old records, touch and 24 viewport checks')
 
 
 if __name__=='__main__':
