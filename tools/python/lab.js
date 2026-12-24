@@ -1,13 +1,13 @@
 (function(root){
   'use strict';
   const url=new URL('worker.js',document.currentScript.src||location.href);
-  const labels={idle:'尚未加载',loading:'正在加载本地 Python…',ready:'Python 3.12 已就绪',running:'运行中…',failed:'加载失败，请通过 HTTP 打开并重试，或下载 .py 在本地运行',stopped:'已停止，可重新运行',timeout:'执行超时，可重新运行',error:'程序报错',limit:'输出超过 12000 字符，已截断',ok:'运行完成'};
+  const labels={idle:'尚未加载',loading:'正在加载本地 Python…',ready:'Python 3.12 已就绪',running:'运行中…',failed:'Python 加载失败',stopped:'已停止，可重新运行',timeout:'执行超时，可重新运行',error:'程序报错',limit:'输出超过 12000 字符，已截断',ok:'运行完成'};
   function runtime({timeout=5000,loadTimeout=60000}={}){
-    let worker,timer,job,status='idle';
+    let worker,timer,job,status='idle',message=labels.idle;
     const listeners=new Set();
-    function update(value){
-      status=value;
-      for(const listener of listeners)listener(status,labels[status]);
+    function update(value,text=labels[value]){
+      status=value;message=text;
+      for(const listener of listeners)listener(status,message);
     }
     function close(){
       clearTimeout(timer);
@@ -17,11 +17,18 @@
       clearTimeout(timer);
       const done=job?.resolve;job=null;
       if(!['ok','error'].includes(result.status))close();
-      update(result.status);
+      update(result.status,result.status==='failed'?result.err:labels[result.status]);
       done?.(result);
     }
     function abort(reason){
       finish({status:reason,out:'',err:labels[reason]});
+    }
+    function failed(reason){
+      const local=location.protocol==='file:' && String(url).startsWith('file:');
+      const hint=local?'请在 MathLab 根目录启动 Live Server，或改用内置 Python 的单文件课件。':
+        String(url).startsWith('blob:')?'请用新版 Chrome 或 Edge 打开完整单文件，检查浏览器是否允许 Worker 和 WebAssembly。':
+        '请确认 Live Server 打开了完整的 MathLab 文件夹，或改用单文件版。';
+      finish({status:'failed',out:'',err:labels.failed+' · '+String(reason).slice(0,400)+'。'+hint});
     }
     function send(){
       clearTimeout(timer);
@@ -33,23 +40,24 @@
       if(worker)return;
       update('loading');
       try{
+        if(typeof WebAssembly==='undefined')return failed('浏览器未提供 WebAssembly');
         const w=worker=new Worker(url);
-        timer=setTimeout(()=>abort('failed'),loadTimeout);
-        w.onerror=e=>{e.preventDefault();if(w===worker)abort('failed');};
+        timer=setTimeout(()=>failed('等待解释器超时，请检查静态资源'),loadTimeout);
+        w.onerror=e=>{e.preventDefault();if(w===worker)failed('worker.js · '+(e.message||'无法启动后台线程'));};
         w.onmessage=({data})=>{
           if(worker!==w)return;
           if(data.status==='ready'){
             clearTimeout(timer);
             if(job)send();else update('ready');
-          }else if(data.status==='failed')abort('failed');
+          }else if(data.status==='failed')failed(data.err);
           else if(job&&['ok','error','limit'].includes(data.status))finish(data);
         };
-      }catch{abort('failed');}
+      }catch(e){failed(e.message);}
     }
     return {
       load,stop(){abort('stopped');},
       get busy(){return !!job;},
-      watch(fn){listeners.add(fn);fn(status,labels[status]);return ()=>listeners.delete(fn);},
+      watch(fn){listeners.add(fn);fn(status,message);return ()=>listeners.delete(fn);},
       run(source,stdin=''){
         if(job)throw Error('请先停止上一次运行');
         return new Promise(resolve=>{

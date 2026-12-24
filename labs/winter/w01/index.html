@@ -22,7 +22,7 @@
 <button id="tools" data-icon="M3 8h18v12H3zM8 8V4h8v4M3 13h18M9 12v3m6-3v3">工具箱</button>
 <button id="full" data-icon="M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5">全屏</button>
 </header>
-<main><article id="screen"></article><svg id="ink" viewBox="0 0 1200 650" preserveAspectRatio="none" aria-label="板书层"></svg></main>
+<main><div id="pyNotice" role="alert" hidden></div><article id="screen"></article><svg id="ink" viewBox="0 0 1200 650" preserveAspectRatio="none" aria-label="板书层"></svg></main>
 <section id="pens" hidden>
 <select id="brush" aria-label="笔型"><option>画笔</option><option>荧光笔</option><option>直线</option><option>虚线</option><option>箭头</option><option>文字</option><option>橡皮擦</option></select>
 <input type="color" id="color" value="#e9483c" aria-label="颜色"><input type="range" id="size" min="2" max="14" value="4" aria-label="粗细">
@@ -50,7 +50,7 @@
 <script src="../../../tools/cpa/assets.js"></script>
 <script src="../../../tools/cpa/grouping.js"></script>
 <script src="../../numbers/number-matrix.js"></script>
-<script src="../../../tools/python/lab.js"></script>
+<script src="../../../tools/python/lab.js?v=2"></script>
 <script src="content.js"></script>
 <script src="scenes.js"></script>
 <script src="player.js"></script>

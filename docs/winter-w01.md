@@ -34,3 +34,9 @@
 ## 部署与验收边界
 
 详见 [Python Lab 接口与限制](../tools/python/README.md)。运行 `node tests/winter-w01.cjs` 检查 14,400 对输入和四段 Python 代码的 24 次本机执行。运行 `python -B tests/winter_browser.py` 在 /MathLab/ 子路径用 Playwright Chromium 检查交互和真实 Pyodide。需预装 Node、Python 3、Playwright 和 Chromium。实际校园网络、班级并发、实体平板、在线 Pages 和投影设备仍需现场核验。
+
+## Live Server 排查
+
+在 VS Code 中打开整个 MathLab 文件夹，通过 Live Server 打开 labs/winter/w01/index.html。若只复制了课程文件夹或站点缺少解释器资源，在站点根目录放入打包后的 W01-Python-Offline.html，直接通过 Live Server 打开这个文件即可，不需要加载其他解释器文件。
+
+点“预载 Python”后如出现 404，请检查 tools/python/pyodide-0.27.7 中报错的文件及服务器根目录。若提示 Worker 或 WebAssembly 受限，请向设备管理员确认。HTTP 是本机提供网页的方式，不代表必须连接外网。

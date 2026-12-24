@@ -16,6 +16,8 @@ engine.watch((s,label)=>{
   $('preload').textContent=s==='idle'?'预载 Python':s==='loading'?'加载中…':s==='failed'?'重试加载':s==='stopped'||s==='timeout'?'重新加载':'Python 已加载';
   $('preload').disabled=!['idle','failed','stopped','timeout'].includes(s);
   $('preload').title=label;
+  $('pyNotice').textContent=s==='failed'?label:'';
+  $('pyNotice').hidden=s!=='failed'||frame>=10;
 });
 $('preload').onclick=engine.load;
 function dropLab(){lab?.destroy();lab=null;}
@@ -32,6 +34,7 @@ function render(){
   $('next').textContent=frame===frames.length?'返回目录':frame?'下一步 →':'开始探索 →';
   $('notes').hidden=$('pen').hidden=!frame;
   $('preload').hidden=frame>=10;
+  $('pyNotice').hidden=frame>=10||!$('pyNotice').textContent;
   $('position').innerHTML=!page?'W01　·　课程封面':`<span>${state.i}/5　${step[1]} · ${page.j+1}/${pages[state.i-1].length}</span><div class="progress">${frames.map((_,j)=>'<i class="'+(j<frame?'on':'')+'"></i>').join('')}</div>`;
   screenEl.className=page?'lesson':'winter-cover';
   screenEl.innerHTML=page?`<div class="heading"><div><small>W01　/　${step[1]}</small><h1>${page.title}</h1></div><p>${page.question}</p></div><section id="activity"></section>`:cover();

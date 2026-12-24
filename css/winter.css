@@ -129,3 +129,6 @@
 #batch{background:#175bef;color:white}
 @media(max-width:850px){.equation{grid-template-columns:100%}.fruit svg{width:32px}header{flex-wrap:wrap}#preload{font-size:12px}.pack>svg{width:38px}}
 @media(prefers-reduced-motion:reduce){.morph i,.morph i svg{transition:none}}
+
+#pyNotice{padding:10px 4vw;background:#fff3dc;color:#813500;overflow-wrap:anywhere}
+.python [role=status]{overflow-wrap:anywhere;max-width:100%}

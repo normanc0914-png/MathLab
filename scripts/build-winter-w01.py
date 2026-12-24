@@ -28,8 +28,9 @@ worker=re.sub('const base=new URL.*',lambda _:bootstrap,(lab/'worker.js').read_t
 s=(d/'index.html').read_text(encoding='utf-8').replace('href="../index.html"','href="#"')
 s=re.sub('<link rel="stylesheet" href="(.*?)">',lambda m:'<style>'+(d/m[1]).read_text(encoding='utf-8')+'</style>',s)
 def inline(m):
- source=(d/m[1]).read_text(encoding='utf-8')
- if m[1].endswith('python/lab.js'):
+ path=m[1].split('?')[0]
+ source=(d/path).read_text(encoding='utf-8')
+ if path.endswith('python/lab.js'):
   source=re.sub('const url=new URL.*',lambda _:'''const url=URL.createObjectURL(new Blob(['''+json.dumps(worker)+'''],{type:"text/javascript"}));''',source)
  return '<script>'+source+'</script>'
 s=re.sub('<script src="(.*?)"></script>',inline,s)
