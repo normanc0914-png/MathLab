@@ -94,3 +94,38 @@
  #position span{font-size:11px}
  .practice pre,#editor{font-size:14px}
 }
+
+.jump{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.jump button{font-size:14px;padding:5px 8px;color:#305889}
+#preload{color:#145ee0;background:#ebf4ff;font-size:15px}
+.pool svg,.manual .rest i{cursor:grab;touch-action:none;user-select:none}
+.activity .moving,.lesson .moving{position:fixed;width:42px;height:42px;pointer-events:none;transform:translate(-50%,-50%);z-index:5;background:#faab2b;border-radius:9px;opacity:.8}
+.lesson svg.moving{background:none}
+.pack>svg{width:54px;display:block;margin:auto}
+.pack b{display:block;margin-bottom:6px}
+.morph i{background:transparent;box-shadow:none;transition:background .65s;display:grid}
+.morph i svg{width:100%;transition:opacity .6s,transform .6s}
+.converted i{background:#3278f8}
+.converted .rest i{background:#ffad27}
+.converted i svg{transform:scale(.5);opacity:0}
+.manual .pack span{min-height:20px}
+.manual .pack{min-width:90px}
+.manual .pack:not(.rest) i{cursor:pointer}
+.manual .pack:hover{border-color:#175bef}
+.single{max-width:1000px;margin:auto}
+.equation{display:grid;grid-template-columns:25fr 40fr 35fr;gap:18px;align-items:center;text-align:center}
+.equation .groups,.sheet .groups,.cue .groups{min-height:0;padding:18px 6px;margin-top:12px;background:#f3f8ff}
+.equation h2{margin:12px 0;color:#185cf1}
+.equation button{margin:auto}
+.fruit{display:flex;justify-content:center;flex-wrap:wrap}
+.fruit svg{width:min(16%,48px)}
+.record{display:flex;justify-content:space-between;gap:8px;padding:6px;border-bottom:1px solid #d7e5fa;flex-wrap:wrap}
+.giant{text-align:center}
+.giant svg{width:33%;vertical-align:middle}
+.giant strong{font-size:clamp(32px,4vw,90px);vertical-align:middle}
+.cue{text-align:center;margin-bottom:10px}
+#runs pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:16px;background:#eff7ff;padding:12px}
+#lab+.sheet{margin-top:12px}
+#batch{background:#175bef;color:white}
+@media(max-width:850px){.equation{grid-template-columns:100%}.fruit svg{width:32px}header{flex-wrap:wrap}#preload{font-size:12px}.pack>svg{width:38px}}
+@media(prefers-reduced-motion:reduce){.morph i,.morph i svg{transition:none}}

@@ -37,78 +37,159 @@ function pair(values,labels,examples,action,run,max=120){
     apply();
   });
 }
+// Click and pointer dragging invoke the same move. No live gesture is kept on navigation.
+function dragTiles(source,targets,move){
+  for(const tile of document.querySelectorAll(source)){
+    tile.onpointerdown=e=>{
+      if(!e.isPrimary||e.button!==0)return;
+      const ghost=tile.cloneNode(true);
+      ghost.classList.add('moving');
+      $('activity').append(ghost);
+      const place=event=>{ghost.style.left=event.clientX+'px';ghost.style.top=event.clientY+'px';};
+      place(e);tile.setPointerCapture(e.pointerId);
+      tile.onpointermove=place;
+      tile.onlostpointercapture=()=>{ghost.remove();tile.onpointermove=null;};
+      tile.onpointerup=event=>{
+        ghost.remove();
+        const target=document.elementFromPoint(event.clientX,event.clientY)?.closest(targets);
+        if(target)move(+target.dataset.bin);
+      };
+    };
+  }
+}
+const keyFor=(n,a)=>n+'-'+a;
+function inspectDeal(deal,a){
+  const groups=Array(a).fill(0),pool=[];
+  for(const item of deal.items){
+    if(item.y===0)pool.push(item);
+    else groups[30*(item.y-1)+item.x]++;
+  }
+  return {groups,pool};
+}
 function sharing(){
+  const first=frame===1,slot=first?'first':'apple';
+  state.first??=[12,2];
+  if(!first&&!state.second){state.apple=[12,3];state.second=true;}
   activity('<div id="controls"></div><div id="result"></div>');
-  function build({n,a},restore=false){
-    state.apple=[n,a];
+  function build({n,a},reset=false){
+    state[slot]=[n,a];
+    const id=(first?'start:':'')+keyFor(n,a);
     let model=MathLabCPA.model({cols:30,rows:5,initial:Array.from({length:n},(_,i)=>({type:'apple',x:i%30,y:0}))});
-    if(restore&&state.deal)try{model=model.restore(state.deal);}catch{}
+    if(!reset&&state.deals[id])model=model.restore(state.deals[id]);
     const give=(item,i)=>model.move(item.id,i%30,1+Math.floor(i/30));
-    function draw(message=''){
-      const groups=Array(a).fill(0),pool=[];
-      for(const item of model.items){
-        if(item.y===0)pool.push(item);
-        else groups[30*(item.y-1)+item.x]++;
+    function draw(message='',initial=false){
+      if(!first&&(!initial||reset)){
+        state.example=false;state.converted=false;
       }
-      $('result').innerHTML=`<div class="pool"><b>待分　${pool.length} 个</b><div>${apples(pool.length)}</div></div>
+      const {groups,pool}=inspectDeal(model,a),left=pool.length;
+      $('result').innerHTML=`<div class="pool"><b>待分　${left} 个</b><div>${apples(left)}</div></div>
         <div class="row">${btn('round','每人分一个')+btn('undoDeal','退回一个')+btn('restart','重新分')+btn('verify','检查分配')}</div>
         <p class="feedback" role="status"></p>
-        <div class="people ${a>6?'compact':''}">${groups.map((count,i)=>`<button data-kid="${i}">${kid(i)}<b>${i+1} 号　·　${count} 个</b><span>${apples(count)}</span></button>`).join('')}</div>`;
-      document.querySelector('.feedback').textContent=message||'先猜一猜，再点头像分一个苹果，或让每人都拿一个。';
-      const left=pool.length;
-      document.querySelectorAll('[data-kid]').forEach((b,i)=>{
-        b.disabled=!left;
-        b.onclick=()=>{give(pool[0],i);draw();};
-      });
+        <div class="people ${a>6?'compact':''}">${groups.map((count,i)=>`<button data-bin="${i}">${kid(i)}<b>${i+1} 号　·　${count} 个</b><span>${apples(count)}</span></button>`).join('')}</div>`;
+      document.querySelector('.feedback').textContent=message||'先猜一猜，再拖动苹果到头像，或点击头像分一个。';
+      function one(i){if(left){give(pool[0],i);draw();}}
+      document.querySelectorAll('.people button').forEach((b,i)=>{b.disabled=!left;b.onclick=()=>one(i);});
+      dragTiles('.pool svg','.people button',one);
       $('round').disabled=left<a;
       on('round',()=>{groups.forEach((_,i)=>give(pool[i],i));draw();});
       $('undoDeal').disabled=!model.cursor;
       on('undoDeal',()=>{model.undo();draw();});
-      on('restart',()=>build({n,a}));
+      on('restart',()=>build({n,a},true));
       on('verify',()=>draw(check(groups,left)));
-      state.deal=model.state();save();
+      state.deals[id]=model.state();save();
     }
-    draw();
+    draw('',true);
   }
-  pair(state.apple,['苹果总数','固定人数'],[2,3,5].map(a=>[a+' 人',[null,a]]),'摆好苹果',build);
-  build(divide(...state.apple),true);
+  pair(state[slot],['苹果总数','固定人数'],(first?[2]:[3,5]).map(a=>[a+' 人',[null,a]]),'摆好苹果',build);
+  build(divide(...state[slot]));
+}
+const tiles=n=>'<i></i>'.repeat(n);
+function bridge(){
+  const [n,a]=state.apple;
+  const deal=state.deals[keyFor(n,a)];
+  const actual=deal?inspectDeal(deal,a):null;
+  function show(example){
+    const groups=example?Array(5).fill(2):actual.groups;
+    const left=example?2:actual.pool.length;
+    const done=groups.every(v=>v===groups[0])&&left<groups.length;
+    const cells=count=>(`<span>${('<i>'+icon('apple')+'</i>').repeat(count)||'0'}</span>`);
+    activity(`<div class="row modes">${actual?btn('own','我的分配 · '+n+' 个分给 '+a+' 人'):''}${btn('example','示例 · 12 个分给 5 人')}</div>
+      <div class="groups morph ${groups.length>6||n>36?'dense':''}">${groups.map((v,i)=>`<div class="pack">${kid(i)}<b>${i+1} 号</b>${cells(v)}</div>`).join('')}
+      <div class="pack rest"><b>${done?'剩余':'待分'} ${left}</b>${cells(left)}</div></div>
+      <p class="feedback">${done?check(groups,left):'上次分配还没有完成。'+check(groups,left)}</p>
+      <div class="row">${btn('convert','苹果变方块')}${btn('backFruit','还原苹果')}</div>
+      <p class="feedback" hidden id="meaning">一个方块表示一个苹果。外形变了，分给每个人的数量和篮子里的数量都没变。</p>`);
+    if(actual){on('own',()=>show(false));$('own').setAttribute('aria-pressed',!example);}
+    $('example').setAttribute('aria-pressed',example);
+    on('example',()=>show(true));
+    function convert(on){
+      document.querySelector('.morph').classList.toggle('converted',on);
+      $('meaning').hidden=!on;state.converted=on;state.example=example;save();
+    }
+    on('convert',()=>convert(true));on('backFruit',()=>convert(false));
+    convert(state.converted||false);
+  }
+  show(!actual||!!state.example);
 }
 function blocks(){
   activity('<div class="row modes">'+btn('per','固定每组数量')+btn('who','固定人数')+'</div><div id="controls"></div><div id="result"></div>');
-  const people=state.people||false;
+  if(!state.boards&&state.deals[keyFor(...state.apple)]){
+    state.blocks=state.example?[12,5]:[...state.apple];
+    state.people=true;
+  }
+  const people=!!state.people;
   ['per','who'].forEach((id,i)=>{
     $(id).setAttribute('aria-pressed',String(people===!!i));
     on(id,()=>{state.people=!!i;save();blocks();});
   });
-  function draw(d){
+  function build(d){
     const {n,a,q,r}=d;
-    state.blocks=[n,a];save();
-    const count=people?a:q,size=people?q:a;
-    const label=people?'每人 '+q+' 个':'完整 '+q+' 组';
-    $('result').innerHTML=`<div class="groups ${n>50||count>12?'dense':''}">${Array.from({length:count},(_,i)=>`<div class="pack">${people?'<b>'+ (i+1)+' 号</b>':''}<span>${'<i></i>'.repeat(size)||'0'}</span></div>`).join('')}
-      ${r?'<div class="pack rest"><b>剩余</b><span>'+'<i></i>'.repeat(r)+'</span></div>':''}</div>
-      <div class="row report"><b>${label}</b><b>剩余 ${r} 个</b>${btn('showMath','揭示算式')+btn('conclude','观察结论')}</div>
-      <p hidden id="equation">${formula(d)}　　${n} = ${a} × ${q} + ${r}</p>
-      <p hidden id="insight">${r?'剩下的 '+r+' 个不够'+(people?'再给每人一个':'再组成一组')+'。':'没有剩余，正好分完。'}余数总比除数小。</p>`;
-    on('showMath',()=>$('equation').hidden=!$('equation').hidden);
-    on('conclude',()=>$('insight').hidden=!$('insight').hidden);
+    state.blocks=[n,a];state.lastPair=[n,a];state.boards??={};
+    const id=people+'-'+keyFor(n,a);
+    const bins=state.boards[id]??=Array(people?a:1).fill(0);
+    function draw(){
+      const left=n-bins.reduce((x,y)=>x+y,0);
+      const done=people?bins.every(v=>v===q):bins.filter(Boolean).length===q&&bins.every(v=>v===a||!v);
+      const full=people?'每人 '+q+' 个':'完整 '+q+' 组';
+      $('result').innerHTML=`<div class="row">${btn('arrange','自动排列')+btn('empty','重新摆')}</div>
+        <div class="groups manual ${n>45||a>12?'dense':''}">
+        <div class="pack rest"><b>${done?'剩余':'待分'} ${left}</b><span>${tiles(left)}</span></div>
+        ${bins.map((v,i)=>`<button class="pack" data-bin="${i}"><b>${i+1} ${people?'号':'组'} · ${v} 个</b><span>${tiles(v)}</span></button>`).join('')}
+        ${!people&&left&&bins.every(Boolean)?btn('addBin','＋ 新一组'):''}</div>
+        <p class="feedback">${done?full+'，剩余 '+left+' 个。':'先猜一猜，再拖动橙色方块或点目标框。点已放好的蓝色方块可以退回。'}</p>
+        <div class="row">${btn('showMath','揭示算式')+btn('conclude','观察结论')}</div>
+        <p hidden id="equation">${formula(d)}　　${n} = ${a} × ${q} + ${r}</p>
+        <p hidden id="insight">${full}，${r?'剩下的 '+r+' 个不够'+(people?'再给每人一个':'再组成一组')+'。':'没有剩余，正好分完。'}余数总比除数小。</p>`;
+      function move(i){
+        if(!left||(!people&&bins[i]===a))return;
+        bins[i]++;draw();
+      }
+      document.querySelectorAll('.manual [data-bin]').forEach((b,i)=>b.onclick=e=>{
+        if(e.target.matches('i')){bins[i]--;draw();}else move(i);
+      });
+      dragTiles('.manual .rest i','.manual [data-bin]',move);
+      if($('addBin'))on('addBin',()=>{bins.push(0);draw();});
+      on('arrange',()=>{bins.splice(0,bins.length,...Array(people?a:q).fill(people?q:a));draw();});
+      on('empty',()=>{bins.splice(0,bins.length,...Array(people?a:1).fill(0));draw();});
+      on('showMath',()=>$('equation').hidden=!$('equation').hidden);
+      on('conclude',()=>$('insight').hidden=!$('insight').hidden);
+      save();
+    }
+    draw();
   }
   pair(state.blocks,['总数',people?'人数':'每组个数'],[...[12,15,17,24].map(n=>['总数 '+n,[n,null]]),
-    ...[2,3,4,5,6].map(a=>[people?a+' 人':a+' 个一组',[null,a]])],'排列方块',draw);
-  draw(divide(...state.blocks));
+    ...[2,3,4,5,6].map(a=>[people?a+' 人':a+' 个一组',[null,a]])],'开始摆放',build);
+  build(divide(...state.blocks));
 }
 function rules(){
-  activity(`<div class="two"><div class="sheet"><h2>试一试，12 能被谁整除？</h2>
+  activity(`<div class="single"><div class="sheet"><h2>试一试，12 能被谁整除？</h2>
     <p>点一个数做除数，先猜余数，再核对。</p><div id="matrix"></div>
     <p id="trial" role="status"></p><p id="record"></p>${btn('clearRecord','清空记录')}
     <details><summary>揭示因数与倍数的关系</summary>
     <p>这里讨论非零自然数。余数是 0，就能整除。</p>
     <p>12 ÷ 3 = 4，所以 3 和 4 都是 12 的因数，12 是 3 和 4 的倍数。</p>
     <p>12 ÷ 5 = 2 …… 2，所以 5 不是 12 的因数。</p></details></div>
-    <div class="sheet"><h2>先判断，再说理由</h2>${questions.map(([n,a,text])=>{
-      const d=divide(n,a);
-      return `<details><summary>${text}</summary><p>${formula(d)}。 ${d.r?'有余数，不能整除。':'没有余数，能整除。'}${text.replace('是不是',d.r?'不是':'是').replace('能否',d.r?'不能':'能').replace('？','。')}</p></details>`;
-    }).join('')}</div></div>`);
+    </div>`);
   function record(){
     $('record').textContent='已验证的因数　'+(state.found.join('、')||'—');
     save();
@@ -125,72 +206,127 @@ function rules(){
   });
   on('clearRecord',()=>{state.found=[];rules();});record();
 }
-async function copySource(text){
-  try{await navigator.clipboard.writeText(text);$('copy').textContent='已复制';}
-  catch{
-    const area=document.createElement('textarea');
-    area.value=text;document.body.append(area);area.select();
-    const ok=document.execCommand('copy');area.remove();
-    $('copy').textContent=ok?'已复制':'请手动选择代码复制';
+function quiz(){
+  activity(`<div class="single"><div class="sheet"><h2>先判断，再说理由</h2>${questions.map(([n,a,text])=>{
+      const d=divide(n,a);
+      return `<details><summary>${text}</summary><p>${formula(d)}。 ${d.r?'有余数，不能整除。':'没有余数，能整除。'}${text.replace('是不是',d.r?'不是':'是').replace('能否',d.r?'不能':'能').replace('？','。')}</p></details>`;
+    }).join('')}</div></div>`);
+}
+function packs({a,q,r}){
+  return '<div class="groups dense">'+('<div class="pack"><span>'+tiles(a)+'</span></div>').repeat(q)+
+    (r?'<div class="pack rest"><span>'+tiles(r)+'</span></div>':'')+'</div>';
+}
+function compare(){
+  function show(n){
+    state.compare=n;state.lastPair=[n,5];
+    if(!state.log.includes(n))state.log.push(n);
+    save();
+    activity(`<div class="row modes">${[12,15,17,24].map(x=>`<button data-total="${x}" aria-pressed="${n===x}">${x} 个</button>`).join('')}</div>
+      <div class="two">${[3,5].map(a=>{
+        const d=divide(n,a);
+        return `<div class="sheet"><h2>每组 ${a} 个</h2>${packs(d)}<p>完整 ${d.q} 组，剩余 ${d.r} 个</p></div>`;
+      }).join('')}</div>
+      <div class="sheet"><b>实验记录 · 完整组数 / 余数</b>
+      ${state.log.map(x=>`<div class="record"><b>${x} 个</b>${[3,5].map(a=>`<span>每组 ${a} 个　${divide(x,a).q} / ${x%a}</span>`).join('')}</div>`).join('')}
+      <details><summary>你发现了什么？</summary>只看橙色部分。没有剩余就能整除，有剩余就不能整除。</details></div>`);
+    document.querySelectorAll('[data-total]').forEach(b=>b.onclick=()=>show(+b.dataset.total));
   }
+  show(state.compare);
+}
+function equations(){
+  const n=state.compare;
+  activity(`<div class="row modes">${btn('classic','12 个苹果')+btn('recent','刚才的记录 · '+n+' 个')}</div><div id="rows"></div>`);
+  function show(x){
+    state.equationN=x;save();
+    $('rows').innerHTML=[3,5].map(a=>{
+      const d=divide(x,a);
+      return `<div class="sheet equation"><div><b>${x} 个苹果</b><div class="fruit">${apples(x)}</div></div>
+        <div><b>每组 ${a} 个</b>${packs(d)}</div>
+        <div><button data-reveal="${a}">揭示算式</button>
+        <div hidden><h2>${formula(d)}</h2><div>总数（被除数） ${x}　每组数（除数） ${a}</div>
+          <div>完整组数（商） ${d.q}　余数 ${d.r}</div></div></div></div>`;
+    }).join('');
+    document.querySelectorAll('[data-reveal]').forEach(b=>b.onclick=()=>{
+      const math=b.nextElementSibling;math.hidden=!math.hidden;
+      b.textContent=math.hidden?'揭示算式':'收起算式';
+      state.lastPair=[x,+b.dataset.reveal];save();
+    });
+  }
+  on('classic',()=>show(12));on('recent',()=>show(n));show(n);
+}
+function variables(){
+  const [n,a]=state.lastPair||[state.compare,5];
+  activity(`<div class="two"><div class="sheet giant">${icon('apple')}<strong>× 123456</strong><p>如果每组放 ${a} 个，怎样知道还剩几个？</p></div>
+    <div class="sheet"><h2>从刚才的 ${n} 个苹果出发</h2>
+    ${[['苹果总数','n = '+n],['每组个数','a = '+a],['剩余的苹果','n % a → '+(n%a)]].map(([label,value])=>`<details><summary>${label} 用什么表示？</summary><pre>${value}</pre></details>`).join('')}
+    <p>把总数改成 123456，计算方法需要变吗？</p></div></div>`);
 }
 function program(){
-  let sample=[12,5];
-  function show(i){
-    const [,code,why]=lessons[i];
-    activity(`<div class="row modes">${lessons.map(([t],k)=>`<button data-task="${k}" aria-pressed="${k===i}">${k+1}　${t}</button>`).join('')}</div>
-      <div class="two practice"><div class="sheet"><div class="row"><b>Python 3</b>${btn('copy','复制代码')}</div>
-      <pre id="source"></pre><p>${why}</p>${i<3?btn('more','下一步 →'):''}</div>
-      <div class="sheet"><h2>运算逻辑演示</h2><p>网页按示例计算，不执行 Python 代码。</p>
-      <div id="controls"></div><div id="result" aria-live="polite"></div>
-      <details><summary>怎样在本地运行？</summary><p>打开 Python 3 的 IDLE，新建文件，粘贴代码，保存为 w01.py。按 F5，按提示依次输入两个正整数，每次按回车。</p></details></div></div>`);
-    $('source').textContent=code;
-    document.querySelectorAll('[data-task]').forEach(b=>b.onclick=()=>show(+b.dataset.task));
-    if(i<3)on('more',()=>show(i+1));
-    on('copy',()=>copySource(code));
-    pair(sample,['总数 n','除数 a'],[...samples,[123456,8]].map(p=>[p.join(' ÷ '),p]),'演示',({n,a,r})=>{
-      sample=[n,a];
-      const text=[n+' '+a,r,r?'False':'True',a+(r?' 不是 ':' 是 ')+n+' 的因数'][i];
-      const trace=['读入 n 和 a',n+' % '+a+' = '+r,r+' == 0 → '+(r?'False':'True'),r?'走 else 分支':'走 if 分支'];
-      $('result').innerHTML='<p>'+trace.slice(0,i+1).join('　·　')+'</p><b>示例输出</b><pre>'+text+'</pre>';
-    },1000000000);
+  function lesson(k){
+    dropLab();
+    const [,code,why]=lessons[k];
+    const [n,a]=state.lastPair||[state.compare,5];
+    activity(`<div class="row modes">${frame===11?btn('mod','取余 %')+btn('equal','比较 =='):''}
+      ${btn('previousInput','实验数据 '+n+' 和 '+a)+btn('bigInput','换成 123456')}</div>
+      <div class="cue">${why} ${frame===11?`<details><summary>回看刚才的方块</summary>${packs(divide(n,a))}</details>`:''}</div><div id="lab"></div>`);
+    const draft=state.drafts[k]||{};
+    if(!draft.stdin && k>0 && state.drafts[k-1])draft.stdin=state.drafts[k-1].stdin;
+    lab=PythonLab.mount($('lab'),{engine,template:code,initial:draft,stdin:n+'\n'+a,onChange:data=>{state.drafts[k]=data;save();}});
+    function setN(x){
+      const input=document.querySelector('.py-in');
+      if(!input.readOnly){input.value=x+'\n'+a;input.dispatchEvent(new Event('input'));}
+    }
+    on('previousInput',()=>setN(n));on('bigInput',()=>setN(123456));
+    if(frame===11){
+      $('mod').setAttribute('aria-pressed',k===1);$('equal').setAttribute('aria-pressed',k===2);
+      on('mod',()=>lesson(1));on('equal',()=>lesson(2));
+      state.modStep=k;save();
+    }
   }
-  show(0);
-}
-function download(name,text){
-  const a=document.createElement('a');
-  a.href=URL.createObjectURL(new Blob([text],{type:'text/plain;charset=utf-8'}));
-  a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+  lesson(frame===10?0:frame===11?(state.modStep||1):3);
 }
 function project(){
-  const level=state.level,work=state.work[level];
-  activity(`<div class="row modes">${['基础 · 修改输入','进阶 · 补全判断','挑战 · 输出余数'].map((s,i)=>`<button data-level="${i}" aria-pressed="${i===level}">${s}</button>`).join('')}</div>
-    <div class="two practice"><div class="sheet"><h2>我的 Python 源代码</h2>
-    <p>${['读懂程序，下载后换三组输入，解释每次输出。','把四个下划线换成判断条件，在本地验证。','增加余数输出。先检查两个输入是否为正整数，再进行取余。'][level]}</p>
-    <textarea id="editor" aria-label="Python 源代码" spellcheck="false" autocapitalize="off"></textarea>
-    <div class="row">${btn('copy','复制代码')+btn('py','下载 .py')+btn('saveWork','保存到本机')}</div><div id="saved" role="status"></div></div>
-    <div class="sheet"><h2>三次测试记录</h2>
-    <p>在本地 Python 3 中用 IDLE 打开下载的文件，按 F5。每组重新运行，输入两个数，把输出填在下面。网页不会运行你的代码。</p>
-    ${samples.map(([n,a],i)=>`<div class="test"><label>${n} 和 ${a} <input id="line${i}" placeholder="记录实际输出"></label><button data-check="${i}">核对</button></div><div id="expected${i}" hidden></div>`).join('')}
-    <label>为什么用余数判断？<textarea id="reason" rows="2"></textarea></label>
-    ${btn('txt','下载测试记录 .txt')}</div></div>`);
+  dropLab();
+  const k=state.level,work=state.work[k],testing=frame===14;
+  const tasks=['换一组输入，解释程序输出。','把四个下划线换成判断条件。','先检查正整数，再输出余数与判断结果。'];
+  activity(`<div class="row modes">${['基础','进阶','挑战'].map((t,i)=>`<button data-level="${i}" aria-pressed="${i===k}">${t}</button>`).join('')}
+    <span>${tasks[k]}</span>${testing?btn('batch','运行三组测试'):''}</div>
+    <div id="lab"></div>
+    ${testing?'<div class="sheet"><h2>本层测试记录</h2><div id="runs"></div>'+btn('txt','下载测试记录 .txt')+'</div>':''}
+    <div class="sheet"><label>为什么能用余数判断？<textarea rows="2" id="reason"></textarea></label>
+    <div class="row">${btn('saveWork','保存到本机')}<span id="saved"></span></div></div>`);
   document.querySelectorAll('[data-level]').forEach(b=>b.onclick=()=>{state.level=+b.dataset.level;save();project();});
-  function bind(id,value,update){
-    const field=$(id);field.value=value;
-    field.oninput=()=>{update(field.value);$('saved').textContent=save()?'已自动保存在本机':'请下载文件保存';};
+  function summary(){
+    if(!work.batch)return '请点击“运行三组测试”，用当前代码验证。';
+    const {source,results,time}=work.batch;
+    return (source===work.code?'':'代码已修改，以下是上一次的记录。请重新运行。\n')+time+'\n'+
+      results.map(({stdin,status,out,err})=>'输入　'+stdin.replace('\n',' 和 ')+'　'+status+'\n实际输出\n'+out+(err?'\n错误信息\n'+err:'')).join('\n');
   }
-  bind('editor',work.code,v=>work.code=v);
-  bind('reason',work.reason,v=>work.reason=v);
-  samples.forEach(([n,a],i)=>{
-    bind('line'+i,work.outputs[i],v=>work.outputs[i]=v);
-    const answer=$('expected'+i);
-    document.querySelector('[data-check="'+i+'"]').onclick=()=>{
-      answer.textContent='参考结果　'+formula(divide(n,a))+'，'+(n%a?'不能':'能')+'整除。';
-      answer.hidden=!answer.hidden;
-    };
-  });
-  on('copy',()=>copySource(work.code));
-  on('saveWork',()=>{if(save())$('saved').textContent='本层代码和记录已保存到当前浏览器。';});
-  on('py',()=>download('w01.py',work.code));
-  on('txt',()=>download('w01-results.txt',['W01 数字分组大师',...samples.map((p,i)=>p.join(' 和 ')+'　'+(work.outputs[i]||'未记录')),'我的解释　'+work.reason].join('\n')));
+  function records(){
+    if(!testing)return;
+    $('runs').innerHTML='<pre></pre><details><summary>展开数学参考答案</summary>'+
+      samples.map(([n,a])=>'<p>'+formula(divide(n,a))+'，'+(n%a?'不能':'能')+'整除。</p>').join('')+'</details>';
+    $('runs').querySelector('pre').textContent=summary();
+  }
+  lab=PythonLab.mount($('lab'),{engine,template:starters[k],stdin:'12\n3',tests:samples.map(p=>p.join('\n')),
+    initial:{...work.draft,source:work.code},onChange:data=>{
+      work.code=data.source;work.draft=data;save();records();
+    }});
+  $('reason').value=work.reason;
+  $('reason').oninput=e=>{work.reason=e.target.value;save();};
+  on('saveWork',()=>{if(save())$('saved').textContent='程序、输出和说明已保存到本机。';});
+  records();
+  if(testing){
+    on('batch',async()=>{
+      const current=lab,source=work.code;
+      $('batch').disabled=true;
+      const results=await current.runTests();
+      if(current!==lab)return;
+      $('batch').disabled=false;
+      if(!results)return;
+      work.batch={source,results,time:new Date().toLocaleString()};
+      records();save();$('runs').scrollIntoView({block:'nearest'});
+    });
+    on('txt',()=>PythonLab.download('w01-results.txt',['W01 数字分组大师',summary(),'我的解释　'+work.reason,'测试时的源代码',work.batch?.source||'尚未运行'].join('\n')));
+  }
 }

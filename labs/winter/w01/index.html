@@ -9,12 +9,14 @@
 <link rel="stylesheet" href="../../../css/lesson09.css">
 <link rel="stylesheet" href="../../../tools/math/poly.css">
 <link rel="stylesheet" href="../../../css/winter.css">
+<link rel="stylesheet" href="../../../tools/python/lab.css">
 </head>
 <body>
 <header>
 <a id="brand" href="../index.html"><img src="../../../assets/logo.svg" alt=""> MathLab</a>
 <button id="menu" data-icon="M4 6h16M4 12h16M4 18h16">目录</button>
 <div class="space"></div>
+<button id="preload">预载 Python</button>
 <button id="notes">讲稿</button>
 <button id="pen" data-icon="M4 16L16 4l4 4L8 20l-5 1zM13 7l4 4" aria-pressed="false">板书</button>
 <button id="tools" data-icon="M3 8h18v12H3zM8 8V4h8v4M3 13h18M9 12v3m6-3v3">工具箱</button>
@@ -27,9 +29,9 @@
 <button id="undo">撤销</button><button id="redo">重做</button><button id="blank">草稿板</button><button id="wipe">清空</button><button id="end">收起</button>
 </section>
 <footer>
-<button id="prev">← 上一环节</button>
+<button id="prev">← 上一步</button>
 <div id="position"></div>
-<button id="next" class="primary">下一环节 →</button>
+<button id="next" class="primary">下一步 →</button>
 </footer>
 <dialog id="panel"><div class="row"><strong id="title"></strong><div class="space"></div><button id="close">关闭 ×</button></div>
 <section id="details"></section>
@@ -48,6 +50,7 @@
 <script src="../../../tools/cpa/assets.js"></script>
 <script src="../../../tools/cpa/grouping.js"></script>
 <script src="../../numbers/number-matrix.js"></script>
+<script src="../../../tools/python/lab.js"></script>
 <script src="content.js"></script>
 <script src="scenes.js"></script>
 <script src="player.js"></script>

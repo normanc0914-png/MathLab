@@ -4,33 +4,49 @@ const key='MathLab:winter:W01:v1';
 const state={i:0,j:0,ink:{},apple:[12,2],blocks:[12,3],found:[],level:1,
   work:starters.map(code=>({code,outputs:['','',''],reason:''}))};
 try{Object.assign(state,JSON.parse(localStorage.getItem(key)));}catch{}
-let resume=state.i;
+const engine=PythonLab.runtime();
+let lab,frame=0;
+let resume=state.frame??([0,1,4,7,10,13][state.i]||0);
+state.drafts??={};
+state.deals??={};
+state.log??=[];
+state.compare??=12;
+if(state.deal&&!state.frame)state.deals[state.apple.join('-')]=state.deal;
+engine.watch((s,label)=>{
+  $('preload').textContent=s==='idle'?'预载 Python':s==='loading'?'加载中…':s==='failed'?'重试加载':s==='stopped'||s==='timeout'?'重新加载':'Python 已加载';
+  $('preload').disabled=!['idle','failed','stopped','timeout'].includes(s);
+  $('preload').title=label;
+});
+$('preload').onclick=engine.load;
+function dropLab(){lab?.destroy();lab=null;}
 state.i=0;
 const main=document.querySelector('main'),screenEl=$('screen'),panel=$('panel');
 document.querySelectorAll('[data-icon]').forEach(b=>b.insertAdjacentHTML('afterbegin',`<svg viewBox="0 0 24 24"><path d="${b.dataset.icon}"/></svg>`));
 function save(){
-  try{localStorage.setItem(key,JSON.stringify({...state,i:resume}));return true;}
+  try{localStorage.setItem(key,JSON.stringify({...state,frame:resume}));return true;}
   catch{$('position').textContent='无法保存到浏览器，请下载作品';return false;}
 }
 function render(){
-  const i=state.i,step=steps[i-1];
-  $('prev').disabled=!i;
-  $('next').textContent=i===5?'返回目录':i?'下一环节 →':'开始探索 →';
-  $('notes').hidden=$('pen').hidden=!i;
-  $('position').innerHTML=!i?'W01　·　课程封面':`<span>${i} / 5　${step[0]}</span><div class="progress">${steps.map((_,j)=>'<i class="'+(j<i?'on':'')+'"></i>').join('')}</div>`;
-  screenEl.className=i?'lesson':'winter-cover';
-  screenEl.innerHTML=i?`<div class="heading"><div><small>W01　/　${step[1]}</small><h1>${step[0]}</h1></div><p>${step[3]}</p></div><section id="activity"></section>`:cover();
-  if(i)[sharing,blocks,rules,program,project][i-1]();
+  const page=frames[frame-1],step=steps[state.i-1];
+  $('prev').disabled=!frame;
+  $('next').textContent=frame===frames.length?'返回目录':frame?'下一步 →':'开始探索 →';
+  $('notes').hidden=$('pen').hidden=!frame;
+  $('preload').hidden=frame>=10;
+  $('position').innerHTML=!page?'W01　·　课程封面':`<span>${state.i}/5　${step[1]} · ${page.j+1}/${pages[state.i-1].length}</span><div class="progress">${frames.map((_,j)=>'<i class="'+(j<frame?'on':'')+'"></i>').join('')}</div>`;
+  screenEl.className=page?'lesson':'winter-cover';
+  screenEl.innerHTML=page?`<div class="heading"><div><small>W01　/　${step[1]}</small><h1>${page.title}</h1></div><p>${page.question}</p></div><section id="activity"></section>`:cover();
+  if(page)[sharing,sharing,bridge,blocks,compare,equations,rules,quiz,variables,program,program,program,project,project][frame-1]();
   main.scrollTop=0;paintInk();
 }
 function go(i){
-  if(i<0||i>5)return;
-  endPen();state.i=i;state.draftKey='draft-'+i;
+  if(i<0||i>frames.length)return;
+  endPen();dropLab();frame=i;
+  state.i=frames[i-1]?.stage||0;state.j=frames[i-1]?.j||0;state.draftKey='draft-'+i;
   if(i)resume=i;
   render();save();
 }
-$('prev').onclick=()=>go(state.i-1);
-$('next').onclick=()=>state.i===5?menu():go(state.i+1);
+$('prev').onclick=()=>go(frame-1);
+$('next').onclick=()=>frame===frames.length?menu():go(frame+1);
 function openPanel(title,html){
   endPen();$('title').textContent=title;$('details').innerHTML=html;
   $('kit').hidden=!!html;panel.classList.toggle('wide',!html);
@@ -38,15 +54,20 @@ function openPanel(title,html){
 }
 $('close').onclick=()=>panel.close();
 function menu(){
-  openPanel('W01　数字分组大师',['课程封面',...steps.map(s=>s[0])].map((t,i)=>
-    `<button class="entry" data-page="${i}" aria-current="${i===state.i}">${i}　${t}</button>`).join(''));
+  openPanel('W01　数字分组大师','<button class="entry" data-page="0">课程封面</button>'+
+    steps.map((step,k)=>{
+      const start=frames.findIndex(f=>f.stage===k+1)+1;
+      return `<button class="entry" data-page="${start}">${k+1}　${step[0]}</button><div class="jump">`+
+        pages[k].map(([t],j)=>`<button data-page="${start+j}" aria-pressed="${frame===start+j}">${t}</button>`).join('')+'</div>';
+    }).join(''));
+
 }
 $('menu').onclick=menu;
 $('details').onclick=e=>{
   if(e.target.dataset.page!=null){panel.close();go(+e.target.dataset.page);}
 };
 $('notes').onclick=()=>{
-  const step=steps[state.i-1];
+  const step=[...steps[state.i-1]];step[3]=frames[frame-1].question;
   openPanel('教师讲稿 · 同屏可见','<details><summary>展开本环节讲稿</summary>'+
     ['建议时间','课堂提问','预计回答','常见错误与引导','小结'].map((label,i)=>'<p><b>'+label+'</b>　'+step[i+2]+'</p>').join('')+'</details>');
 };
@@ -64,8 +85,8 @@ document.onfullscreenchange=()=>{if(!document.fullscreenElement)leave();};
 
 document.addEventListener('keydown',e=>{
   if(panel.open||e.defaultPrevented||e.altKey||e.ctrlKey||e.metaKey||e.isComposing||e.target.matches('input,select,textarea'))return;
-  if(['ArrowRight','PageDown'].includes(e.key))go(state.i+1);
-  else if(['ArrowLeft','PageUp'].includes(e.key))go(state.i-1);
+  if(['ArrowRight','PageDown'].includes(e.key))go(frame+1);
+  else if(['ArrowLeft','PageUp'].includes(e.key))go(frame-1);
   else if(e.key.toLowerCase()==='f')full();
   else if(e.key==='Escape'){leave();endPen();}
   else return;
