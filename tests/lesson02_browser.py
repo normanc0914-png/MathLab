@@ -120,6 +120,35 @@ def check(p,url):
     p.click('#next')
     act('all')
     assert p.locator('.po-gallery svg').count()==12
+    tap(8,2)
+    act('collect')
+    for step in [4,3,2]:
+        if step!=4:
+            p.click('#prev')
+        before=state()
+        assert len(before['found'])==1
+        act('clearAlbum')
+        act('cancelClear')
+        assert state()==before
+        act('clearAlbum')
+        act('confirmClear')
+        assert state()==dict(before,found=[])
+        assert p.locator('[data-poly=clearAlbum]').is_disabled()
+        assert not p.locator('.po-gallery, .po-shelf svg, .po-demo svg').count()
+        act('undo')
+        assert state()==before
+        act('redo')
+        assert state()==dict(before,found=[])
+        if step!=2:
+            act('undo')
+    p.reload()
+    p.click('#resume')
+    assert not state()['found']
+    act('collect')
+    assert len(state()['found'])==1
+    for step in [3,4]:
+        p.click('#next')
+        assert len(state()['found'])==1
     p.click('#next')
     act('stamp:0')
     tap(3,0)

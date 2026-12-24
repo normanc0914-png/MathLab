@@ -122,11 +122,13 @@
       const choices=(s.type?P.catalog[4].filter(t=>t.name===s.type):[...P.catalog[2],...P.catalog[3],...P.catalog[4]]);
       const stamps=fill?'<div class="po-tools po-stamps">'+choices.map(({cells},i)=>button('stamp:'+i,mini(cells,i%6),stamp?.id===i)).join('')+'</div>':'';
       const placeholder=album&&collect?'<span class="missing">'+(s.found.length<P.catalog[s.n].length?'?':'已集齐')+'</span>':'';
-      const shelf=collect?'<div class="po-tools po-shelf"><b>'+(album?'我的图鉴':'收集区')+'</b>'+s.found.map((c,i)=>button('reuse:'+i,mini(c,i%6))).join('')+
+      const shelf=collect?'<div class="po-tools po-shelf"><b>'+(album?'我的图鉴':'收集区')+'</b>'+
+        button('clearAlbum','清空图鉴')+'<div class="po-tools po-confirm" hidden>清空本环节的 '+s.found.length+' 种图形？保留画布。'+
+        button('cancelClear','取消')+button('confirmClear','确认清空')+'</div>'+s.found.map((c,i)=>button('reuse:'+i,mini(c,i%6))).join('')+
         placeholder+button('one','揭示一种')+button('all',shown===P.catalog[s.n].length?'收起示例':'展示全部图形')+'</div>':'';
       const answers=shown?'<div class="po-tools po-gallery">'+P.catalog[s.n].slice(0,shown).map(t=>mini(t.cells)+t.name).join('')+(shown===P.catalog[s.n].length?'　共 '+shown+' 种':'')+'</div>':'';
       el.innerHTML=`<div class="po-tools po-head">${options}<strong>${status}</strong>
-        <span class="po-space"></span>${button('undo','↶ 撤销')+button('redo','↷ 重做')+button('reset','复原')+button('wipe','清空')+button('files','作品')+toggle}</div>
+        <span class="po-space"></span>${button('undo','↶ 撤销')+button('redo','↷ 重做')+button('reset','复原')+button('wipe',collect?'清空画布':'清空')+button('files','作品')+toggle}</div>
         <div class="po-extra"></div>
         <div class="po-body"><div class="po-canvas">${drawing(s.pieces,s.w,s.h,tips+'<g class="po-ghost" opacity=".65"></g>')}</div>
         <aside ${fold?'hidden':''}>${stamps}<div class="po-tools po-colors">${paletteHTML}</div>
@@ -139,6 +141,7 @@
       find('.po-cells').innerHTML=blocks(s.pieces,selected);
       find('[data-poly=undo]').disabled=!cursor;
       find('[data-poly=redo]').disabled=cursor===history.length-1;
+      if(collect)find('[data-poly=clearAlbum]').disabled=!s.found.length;
       find('[data-poly=one]')?.toggleAttribute('disabled',shown>=P.catalog[s.n].length);
       if(stamp)find('.po-msg').innerHTML=mini(stamp.cells,color)+'点空格放置，点旋转或翻转调整方向。';
       else error(fill?'先选图块，再点格子放置。拖动已放好的图块可以移动。':tool==='draw'?'点击增减方格，按住拖动画一笔。相邻同色方格自动连成一块。':'点图块选中或取消，可多选。拖动移位，点空白取消选择。');
@@ -193,6 +196,19 @@
         case 'undo':return jump(cursor-1);
         case 'redo':return jump(cursor+1);
         case 'reset':{const start=locked?copy(seed):{...s,pieces:[]};if(s.mode==='collect'&&s.n===start.n)start.found=s.found;clearSelection();return commit(start);}
+        case 'clearAlbum':
+        case 'cancelClear':{
+          const ask=cmd==='clearAlbum';
+          find('.po-confirm').hidden=!ask;
+          find('[data-poly=clearAlbum]').hidden=ask;
+          find(ask?'[data-poly=cancelClear]':'[data-poly=clearAlbum]').focus();
+          return;
+        }
+        case 'confirmClear':
+          if(!s.found.length||find('.po-confirm').hidden)return;
+          s.found=[];shown=0;
+          commit(s,selected);
+          return error('已清空本环节的图鉴。需要恢复时，点「撤销」。');
         case 'wipe':clearSelection();s.pieces=[];return commit(s);
         case 'fold':fold=!fold;break;
         case 'files':return showFiles();

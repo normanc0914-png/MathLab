@@ -46,3 +46,6 @@
 
 .mt.po .po-msg[role=status]:not(:empty){margin:4px 0 0;padding:3px 8px;background:#f2f7ff;color:#28508d}
 .po .po-colors i{display:block}
+
+.po .po-confirm{color:#82370b;background:#fff3dc;padding:5px 8px;border-radius:10px}
+.po [data-poly=confirmClear]{background:#a63522;color:white}
