@@ -1,7 +1,9 @@
-"""Build a self-contained W01 using the pinned local Pyodide distribution."""
+"""Build a self-contained winter lesson using the pinned local Pyodide distribution."""
 from pathlib import Path
 import base64,json,re,sys
-d=Path('labs/winter/w01')
+lesson=sys.argv[2] if len(sys.argv)>2 else 'w01'
+if lesson not in ('w01','w02'): raise ValueError(lesson)
+d=Path('labs/winter')/lesson
 lab=Path('tools/python')
 vendor=lab/'pyodide-0.27.7'
 def encode(src):return base64.b64encode(src.read_bytes()).decode()

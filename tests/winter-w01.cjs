@@ -3,7 +3,7 @@ const {divide,check}=require('../tools/cpa/grouping');
 const {readFileSync}=require('node:fs');
 const {spawnSync}=require('node:child_process');
 const vm=require('node:vm');
-const content=readFileSync(__dirname+'/../labs/winter/w01/content.js','utf8');
+const content=readFileSync(__dirname+'/../labs/winter/checker.js','utf8')+readFileSync(__dirname+'/../labs/winter/w01/content.js','utf8');
 const {lessons,samples}=vm.runInNewContext(content+'\n({lessons,samples})');
 for(let n=1;n<=120;n++)for(let a=1;a<=120;a++){
   const {q,r}=divide(n,a);

@@ -20,7 +20,7 @@ def check(p,url):
     widths()
     click=p.click
     click('a[href="labs/winter/index.html"]')
-    assert p.locator('.syllabus>div').count()==9
+    assert p.locator('.syllabus>div').count()==8
     widths()
     click('a[href="w01/index.html"]')
     p.wait_for_selector(".basket svg")
