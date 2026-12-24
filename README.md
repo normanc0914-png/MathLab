@@ -1,5 +1,9 @@
 # MathLab 数学实验室
 
+## 寒假班 · 数字的秘密——Python 数学探索营
+
+首页 → [寒假班](labs/winter/index.html) → [W01 数字分组大师](labs/winter/w01/index.html)。仅开放第一课，W02～W10 预留。直接打开 HTML 即可。课堂按具体操作、图形表达、抽象理解和编程验证展开，教师手动推进。详见[授课与测试说明](docs/winter-w01.md)。
+
 ## 三年级第 2 讲
 
 [正方形组成的图形——多连块](labs/school/grade3/lesson02/index.html) · [自由工作台](tools/math/demo.html#poly) · [教师说明和复用接口](docs/lesson02.md)
