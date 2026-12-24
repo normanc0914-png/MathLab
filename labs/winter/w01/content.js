@@ -16,13 +16,6 @@ const questions=[
   [24,6,'24 是不是 6 的倍数？'],[17,2,'17 能否被 2 整除？']
 ];
 const samples=[[12,3],[15,4],[24,6]];
-const readTwo='n = int(input("请输入一个正整数："))\na = int(input("请输入另一个正整数："))';
-const finalCode=readTwo+`
-
-if n % a == 0:
-    print(a, "是", n, "的因数")
-else:
-    print(a, "不是", n, "的因数")`;
 const lessons=[
   ['读入两个数',readTwo+'\nprint(n, a)','input 读入文字，int 转成整数。n 保存总数，a 保存除数。print 把两个值显示出来。'],
   ['找出余数',readTwo+'\nprint(n % a)','% 取余。如同分完苹果后，看看篮子里还剩几个。'],

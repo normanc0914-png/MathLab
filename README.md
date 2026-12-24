@@ -2,7 +2,7 @@
 
 ## 寒假班 · 数字的秘密——Python 数学探索营
 
-首页 → [寒假班](labs/winter/index.html) → [W01 数字分组大师](labs/winter/w01/index.html)。仅开放第一课，W02～W10 预留。Python 3.12 通过本地静态文件与 Web Worker 运行，请用 HTTP 服务打开项目，或使用内置解释器的单文件版。课堂按具体操作、图形表达、抽象理解和编程验证展开，教师手动推进。详见[授课与测试说明](docs/winter-w01.md)。
+首页 → [寒假班](labs/winter/index.html) → [W01 数字分组大师](labs/winter/w01/index.html) 和 [W02 寻找数字的伙伴](labs/winter/w02/index.html)。W03～W10 预留。Python 3.12 通过本地静态文件与 Web Worker 运行，请用 HTTP 服务打开项目，或使用内置解释器的单文件版。课堂按具体操作、图形表达、抽象理解和编程验证展开，教师手动推进。详见 [W01 授课说明](docs/winter-w01.md) 和 [W02 授课说明](docs/winter-w02.md)。
 
 ## 三年级第 2 讲
 

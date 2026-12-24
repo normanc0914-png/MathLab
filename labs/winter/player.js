@@ -1,6 +1,6 @@
 'use strict';
 const $=id=>document.getElementById(id);
-const key='MathLab:winter:W01:v1';
+const key='MathLab:winter:'+camp.id+':v1';
 const state={i:0,j:0,ink:{},apple:[12,2],blocks:[12,3],found:[],level:1,
   work:starters.map(code=>({code,outputs:['','',''],reason:''}))};
 try{Object.assign(state,JSON.parse(localStorage.getItem(key)));}catch{}
@@ -17,7 +17,7 @@ engine.watch((s,label)=>{
   $('preload').disabled=!['idle','failed','stopped','timeout'].includes(s);
   $('preload').title=label;
   $('pyNotice').textContent=s==='failed'?label:'';
-  $('pyNotice').hidden=s!=='failed'||frame>=10;
+  $('pyNotice').hidden=s!=='failed'||camp.coding.includes(frame);
 });
 $('preload').onclick=engine.load;
 function dropLab(){lab?.destroy();lab=null;}
@@ -33,17 +33,17 @@ function render(){
   $('prev').disabled=!frame;
   $('next').textContent=frame===frames.length?'返回目录':frame?'下一步 →':'开始探索 →';
   $('notes').hidden=$('pen').hidden=!frame;
-  $('preload').hidden=frame>=10;
-  $('pyNotice').hidden=frame>=10||!$('pyNotice').textContent;
-  $('position').innerHTML=!page?'W01　·　课程封面':`<span>${state.i}/5　${step[1]} · ${page.j+1}/${pages[state.i-1].length}</span><div class="progress">${frames.map((_,j)=>'<i class="'+(j<frame?'on':'')+'"></i>').join('')}</div>`;
+  $('preload').hidden=camp.coding.includes(frame);
+  $('pyNotice').hidden=camp.coding.includes(frame)||!$('pyNotice').textContent;
+  $('position').innerHTML=!page?camp.id+'　·　课程封面':`<span>${state.i}/5　${step[1]} · ${page.j+1}/${pages[state.i-1].length}</span><div class="progress">${frames.map((_,j)=>'<i class="'+(j<frame?'on':'')+'"></i>').join('')}</div>`;
   screenEl.className=page?'lesson':'winter-cover';
-  screenEl.innerHTML=page?`<div class="heading"><div><small>W01　/　${step[1]}</small><h1>${page.title}</h1></div><p>${page.question}</p></div><section id="activity"></section>`:cover();
-  if(page)[sharing,sharing,bridge,blocks,compare,equations,rules,quiz,variables,program,program,program,project,project][frame-1]();
+  screenEl.innerHTML=page?`<div class="heading"><div><small>${camp.id}　/　${step[1]}</small><h1>${page.title}</h1></div><p>${page.question}</p></div><section id="activity"></section>`:cover();
+  if(page)camp.views[frame-1]();
   main.scrollTop=0;paintInk();
 }
 function go(i){
   if(i<0||i>frames.length)return;
-  endPen();dropLab();frame=i;
+  endPen();camp.pause?.();dropLab();frame=i;
   state.i=frames[i-1]?.stage||0;state.j=frames[i-1]?.j||0;state.draftKey='draft-'+i;
   if(i)resume=i;
   render();save();
@@ -57,7 +57,7 @@ function openPanel(title,html){
 }
 $('close').onclick=()=>panel.close();
 function menu(){
-  openPanel('W01　数字分组大师','<button class="entry" data-page="0">课程封面</button>'+
+  openPanel(camp.id+'　'+camp.title,'<button class="entry" data-page="0">课程封面</button>'+
     steps.map((step,k)=>{
       const start=frames.findIndex(f=>f.stage===k+1)+1;
       return `<button class="entry" data-page="${start}">${k+1}　${step[0]}</button><div class="jump">`+
