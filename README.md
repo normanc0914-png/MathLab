@@ -1,5 +1,13 @@
 # MathLab 数学实验室
 
+## 寒假班 · 数字的秘密——Python 数学探索营
+
+首页 → [寒假班](labs/winter/index.html) → [W01 数字分组大师](labs/winter/w01/index.html) 和 [W02 寻找数字的伙伴](labs/winter/w02/index.html)。W03～W10 预留。Python 3.12 通过本地静态文件与 Web Worker 运行，请用 HTTP 服务打开项目，或使用内置解释器的单文件版。课堂按具体操作、图形表达、抽象理解和编程验证展开，教师手动推进。详见 [W01 授课说明](docs/winter-w01.md) 和 [W02 授课说明](docs/winter-w02.md)。
+
+## 三年级第 2 讲
+
+[正方形组成的图形——多连块](labs/school/grade3/lesson02/index.html) · [自由工作台](tools/math/demo.html#poly) · [教师说明和复用接口](docs/lesson02.md)
+
 ## 校内同步 · 第一阶段
 
 首页 → [校内同步](labs/school/index.html) → [三年级](labs/school/grade3/index.html) → [长方形与正方形面积](labs/school/grade3/rectangle-area.html)
@@ -173,3 +181,12 @@
 - 点击「开始上课」或「继续上次课堂」。方向键和空格推进演示，PageUp / PageDown 切换环节，F 切换全屏。目录可重演当前环节或清除本课数据。
 - 选择「板书」可直接书写、画辅助线或打开独立草稿。教师提示与学生共用屏幕，答案需手动展开。课中请保留同一设备和浏览器，工具箱作品可单独导出。
 - [第一阶段教学及验收说明](docs/lesson09-v2.md)。浏览器测试运行命令为 `python -B tests/lesson09_browser.py`，使用项目已有的 Playwright 与 Chromium。
+
+### 三年级 · 第 1 讲《小复习（1）》
+
+从「校内同步 → 三年级 → 小复习（1）」进入[登月数学任务](labs/school/grade3/lesson01/index.html)。本地可直接打开该 HTML，保留项目目录结构。八个环节由教师自行控制进度。
+
+- 方向键或 PageUp、PageDown 切换环节，F 全屏。输入框和画板顶点保留自己的键盘操作。从「目录 → 授课备注」进入后手动展开参考思路，内容与学生同屏。
+- 点击算式核对单题。竖式支持 0～9999 的非负整数，差不能为负。三角形计数按 A 和两个底边点记录，点击名称可回看。
+- 课前可用「目录 → 开始新一轮」清除本课进度、涂格和板书。几何作品及工具箱历史仍保留，请按需单独重置。课堂题选用原测试第 1、4、6、7、10 题，其余五题在课后练习。
+- 复用第 9 讲的课堂样式、板书、方格和公共数学工具。此课须与上述目录一起部署。课堂状态保存在当前浏览器，工具箱 JSON 导出只包含所选工具的作品与历史。试讲说明见 [验收记录](docs/lesson01.md)。
