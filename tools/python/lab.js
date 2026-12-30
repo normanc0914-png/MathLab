@@ -85,7 +85,7 @@
     });
     host.append('\n');
   }
-  function mount(host,{engine=runtime(),template='',storageKey,initial={},stdin='',tests=[],onChange=()=>{}}={}){
+  function mount(host,{engine=runtime(),template='',storageKey,initial={},stdin='',validate,tests=[],onChange=()=>{}}={}){
     let draft={source:template,stdin,...initial},disposed=false;
     if(storageKey)try{Object.assign(draft,JSON.parse(localStorage.getItem(storageKey)));}catch{}
     host.innerHTML=`<section class="python">
@@ -156,7 +156,13 @@
         return results;
       }finally{batch=false;if(!disposed)lock(false);}
     }
-    action('run').onclick=()=>execute();
+    action('run').onclick=()=>{
+      const message=validate?.(input.value);
+      if(message){input.setCustomValidity(message);input.reportValidity();return;}
+      input.setCustomValidity('');
+      execute();
+    };
+    input.addEventListener('input',()=>input.setCustomValidity(''));
     action('stop').onclick=engine.stop;
     action('load').onclick=engine.load;
     action('clear').onclick=()=>{draft.last=null;output();persist();};

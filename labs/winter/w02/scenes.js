@@ -16,13 +16,6 @@ function cover(){
     <text x="250" y="365" font-size="43">? × ? = 12</text></svg></div>`;
 }
 
-function python(template,stdin){
-  const key=state.draftKey,previous=state.drafts[key];
-  const initial=previous?.example===stdin?previous:{source:previous?.source??template};
-  lab=PythonLab.mount($('lab'),{engine,template,stdin,initial,onChange:data=>{
-    state.drafts[key]={...data,example:stdin};save();
-  }});
-}
 function review(){
   const [n,a]=state.first||[12,2],deal=state.deals['start:'+keyFor(n,a)];
   const {groups,pool}=deal?inspectDeal(deal,a):{groups:Array(a).fill(0),pool:Array(n)};
@@ -31,13 +24,6 @@ function review(){
   python(finalCode,n+'\n'+a);
 }
 
-// The short final row always stays separate from the complete rows.
-function arrayPicture({n,a,q,r},fruit=false){
-  const width=Math.min(a,n),size=Math.min(64,510/width,265/Math.ceil(n/a));
-  return `<div class="arrayBox"><div class="array" style="--cols:${width};--unit:${size}px">`+
-    Array.from({length:n},(_,i)=>`<span class="${i>=q*a?'extra':''}">${fruit?apples(1):''}</span>`).join('')+
-    `</div></div><strong>${q} 行 × ${a} 个${r?'，另剩 '+r+' 个':'，正好排满'}</strong>`;
-}
 function options(values,selected,choose){
   $('options').innerHTML=values.map(a=>`<button aria-pressed="${selected===a}">${a}</button>`).join('');
   $('options').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>choose(values[i]));

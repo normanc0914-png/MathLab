@@ -1,0 +1,38 @@
+.compare .sheet{padding:clamp(12px,1.4vw,26px)}
+.compare section:last-child{--tile:#0d9d91}
+.compare .row{margin:8px 0;gap:8px}
+.compare .row h2{margin:0 auto 0 0}
+.compare input{width:4.5em}
+.compare form{display:flex;gap:4px}
+.compare [aria-pressed=true]{background:#e1eeff;color:#184db6}
+.build{display:grid;place-items:center;gap:8px;min-height:clamp(170px,32vh,350px);background:radial-gradient(#ccdbef 1px,transparent 1px) 0 0/19px 19px,#f5faff;padding:10px;border-radius:18px;overflow:hidden}
+.build strong{color:#193d77;background:white;border-radius:8px;padding:4px}
+.pile{display:flex;gap:5px;justify-content:center;flex-wrap:wrap;max-width:84%}
+.pile i,.build .array span:empty:not(.extra){background:var(--tile,#2374e9)}
+.pile i{width:clamp(22px,3vw,54px);aspect-ratio:1;border-radius:21%;box-shadow:inset 0 -4px #11377133;transform:rotate(8deg)}
+.pile i:nth-child(3n){transform:rotate(-12deg) translateY(5px)}
+.hits b,.pairs b{padding:5px 10px;border-radius:9px;background:#e7effe;color:#1244ac}
+.hits b{background:#cdf6ed;color:#075c56}
+.scrollTable{overflow:auto}
+.scrollTable table{border-collapse:collapse;width:100%;text-align:center}
+.scrollTable th{color:#204e90;background:#edf4fd}
+.scrollTable :is(td,th){padding:10px;border-bottom:1px solid #d5e5fa}
+.identities{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.identities strong{font-size:4em;color:#175bee}
+.identities .hits{justify-content:start}
+.countBox{background:#e7f3ff;color:#154ca6;border-radius:22px;display:flex;align-items:center;justify-content:space-around;font-size:1.45em;gap:8px;padding:14px}
+.countBox strong{background:#1761de;color:white;min-width:1.65em;text-align:center;line-height:1.65;border-radius:20%;font-size:2.5em}
+.route{display:grid;justify-items:center;gap:10px;text-align:center}
+.route [id^=branch]{display:flex;align-items:center;justify-content:space-between;background:#eff5ff;padding:1em;border-radius:16px;width:min(100%,35em);gap:12px}
+.route [id].taken{background:#cbf6e6;color:#035946;animation:appearTile .4s ease-out}
+.route [id].skipped{background:#ffe8c5;color:#834600}
+.route .skipped span{text-decoration:line-through}
+#startNode{color:#1555bc;font-size:1.32em;font-weight:700}
+#numbers{flex-wrap:wrap}
+#trace{font-size:clamp(14px,1.4vw,26px)}
+@media(max-width:760px){
+ .identities{grid-template-columns:1fr}
+ .compare .row{gap:5px}
+ .compare button{padding:6px}
+ .scrollTable :is(td,th){min-width:4em;padding:6px 3px}
+}

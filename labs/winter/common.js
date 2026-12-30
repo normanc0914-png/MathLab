@@ -58,12 +58,13 @@ function inspectDeal(deal,a){
   return {groups,pool};
 }
 function sharing(){
-  const first=frame===1,slot=first?'first':'apple';
+  const first=frame===(camp.shareAt||1),slot=first?'first':'apple';
   state.first??=[12,2];
   if(!first&&!state.second){state.apple=[12,3];state.second=true;}
   activity('<div id="controls"></div><div id="result"></div>');
   function build({n,a},reset=false){
     state[slot]=[n,a];
+    camp.onShare?.(n,a);
     const id=(first?'start:':'')+keyFor(n,a);
     let model=MathLabCPA.model({cols:30,rows:5,initial:Array.from({length:n},(_,i)=>({type:'apple',x:i%30,y:0}))});
     if(!reset&&state.deals[id])model=model.restore(state.deals[id]);
@@ -97,16 +98,16 @@ function sharing(){
 function project(){
   dropLab();
   const k=state.level,work=state.work[k],testing=frame===frames.length;
-  const tasks=camp.tasks;
+  const tasks=camp.tasks,batchLabel='运行'+samples.length+' 组测试';
   activity(`<div class="row modes">${['基础','进阶','挑战'].map((t,i)=>`<button data-level="${i}" aria-pressed="${i===k}">${t}</button>`).join('')}
-    <span>${tasks[k]}</span>${testing?btn('batch','运行三组测试'):''}</div>
+    <span>${tasks[k]}</span>${testing?btn('batch',batchLabel):''}</div>
     <div id="lab"></div>
     ${testing?'<div class="sheet"><h2>本层测试记录</h2><div id="runs"></div>'+btn('txt','下载测试记录 .txt')+'</div>':''}
     <div class="sheet"><label>${camp.reason}<textarea rows="2" id="reason"></textarea></label>
     <div class="row">${btn('saveWork','保存到本机')}<span id="saved"></span></div></div>`);
   document.querySelectorAll('[data-level]').forEach(b=>b.onclick=()=>{state.level=+b.dataset.level;save();project();});
   function summary(){
-    if(!work.batch)return '请点击“运行三组测试”，用当前代码验证。';
+    if(!work.batch)return '请点击“'+batchLabel+'”，用当前代码验证。';
     const {source,results,time}=work.batch;
     return (source===work.code?'':'代码已修改，以下是上一次的记录。请重新运行。\n')+time+'\n'+
       results.map(({stdin,status,out,err})=>'输入　'+stdin.replace('\n',' 和 ')+'　'+status+'\n实际输出\n'+out+(err?'\n错误信息\n'+err:'')).join('\n');
@@ -117,7 +118,7 @@ function project(){
       samples.map(pair=>'<p>'+camp.reference(pair)+'</p>').join('')+'</details>';
     $('runs').querySelector('pre').textContent=summary();
   }
-  lab=PythonLab.mount($('lab'),{engine,template:starters[k],stdin:camp.input(),tests:samples.map(p=>p.join('\n')),
+  lab=PythonLab.mount($('lab'),{engine,validate:camp.validate,template:starters[k],stdin:camp.input(),tests:samples.map(p=>p.join('\n')),
     initial:{...work.draft,source:work.code},onChange:data=>{
       work.code=data.source;work.draft=data;save();records();
     }});
