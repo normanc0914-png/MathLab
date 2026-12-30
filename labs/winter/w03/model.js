@@ -19,3 +19,12 @@ function counterStep(n,i,found){
   const r=n%i;
   return {n,i,r,found:r?found:[...found,i],before:found.length};
 }
+const subjects=[1,2,3,4,7,9,12,17,24];
+const groups=['质数','合数','既不是质数，也不是合数'];
+function knownFactors(book,tests,n){
+  const hits=(tests[n]||[]).filter(i=>n%i===0);
+  return [...new Set([...discoveries(book,n),...hits])].sort((a,b)=>a-b);
+}
+function identity(n){
+  return groups.indexOf(classify(factors(n).length));
+}

@@ -13,45 +13,75 @@ def check(p,url):
     p.goto(url+'labs/winter/')
     click=p.click
     click('[href="w03/index.html"]')
+    p.wait_for_selector(".winter-cover .copy")
     assert '质数' not in p.inner_text('main')
+    assert '数字身份研究所' in p.inner_text('main')
+    for k in [1,2]:
+        click('#next')
+        assert p.locator('.review').count()==2
+        for card in p.locator('.review').all():
+            card.locator('button').first.click()
+            assert not card.locator('p').is_visible()
+            card.locator('summary').click()
+            assert card.locator('p').is_visible()
+        click('#clearReview')
+        assert not p.locator('.review details[open]').count()
     click('#next')
-    left='.compare section:first-child '
-    right='.compare section:last-child '
-    p.fill(left+'label input','3')
-    click(left+'[data-try]')
-    assert p.is_disabled(left+'[data-add]')
-    assert p.locator(left+'.extra').count()==1
-    p.fill(right+'label input','3')
-    click(right+'[data-try]')
-    click(right+'[data-add]')
-    click(right+'[data-turn]')
-    click(right+'[data-add]')
-    assert p.locator(right+'.pairs b').count()==1
+    p.get_by_role('button',name='12',exact=True).click()
+    p.fill('#width','3')
+    click('form button')
+    click('#record')
+    click('#rotate')
+    click('#record')
+    assert p.locator('.hits b').all_text_contents()==['3','4']
     click('#next')
-    assert p.input_value('.py-in')=='12'
+    assert p.locator('.leaf').count()==2
+    click('#tryNext')
+    click('#tryNext')
+    click('#tryNext')
+    assert p.locator('.leaf text').all_text_contents()==['1','2','3','4']
+    assert p.locator('#candidates .miss').count()==1
+    p.fill('#custom','0')
+    click('form button')
+    assert p.inner_text('#warn')
     click('#next')
-    assert p.input_value('#v0')=='12'
-    click('#round')
-    click('#next')
-    click('#convert')
-    assert p.locator('.array svg').count()==12
-    click('#convert')
-    assert p.locator('.array span:empty').count()==12
-    click('#next')
-    assert p.locator(left+'.hits b').all_text_contents()==['3','4']
-    click(left+'[data-add]')
-    assert p.locator(left+'.hits b').all_text_contents()==['2','3','4','6']
-    p.select_option(right+'select','1')
-    click(right+'[data-try]')
-    click(right+'[data-add]')
-    assert p.locator(right+'.hits b').all_text_contents()==['1']
-    click('#next')
+    assert p.locator('[data-tree]').first.locator('.leaf').count()==4
+    p.locator('[data-show]').first.click()
+    assert p.locator('[data-tree]').first.locator('.leaf').count()==6
+    p.locator('[data-study]').first.click()
+    assert p.locator('.leaf').count()==4
+    p.get_by_role('button',name='1',exact=True).click()
+    click('#tryNext')
+    assert p.locator('.leaf').count()==1
+    assert p.is_disabled('#tryNext')
+    click('#resetTree')
+    assert p.locator('.leaf').count()==0
+    p.evaluate('go(6)')
     assert '质数' not in p.inner_text('tbody')
     for j,name in enumerate(['质数','合数','质数','合数','既不是质数，也不是合数'],1):
         row=f'tbody tr:nth-child({j}) '
         click(row+'td:nth-child(3) button')
         click(row+'td:nth-child(5) button')
         assert p.inner_text(row+'td:nth-child(5)')==name
+    p.evaluate('go(8)')
+    assert p.locator('.caseCard').count()==9
+    p.drag_and_drop('[data-number="1"]','[data-bin="0"]')
+    assert p.locator('[data-bin="0"] [data-number="1"]').count()==1
+    click('#checkCards')
+    assert '请查看 1' in p.inner_text('#feedback')
+    click('#inspect')
+    assert p.locator('#evidence .leaf').count()==1
+    click('#closeTree')
+    for group,nums in enumerate([[2,3,7,17],[4,9,12,24],[1]]):
+        for n in nums:
+            click(f'[data-number="{n}"]')
+            click(f'[data-bin="{group}"] .slot')
+    click('#checkCards')
+    assert '全部归档正确' in p.inner_text('#feedback')
+    click('#undoCard')
+    assert p.locator('.folder .caseCard').count()==8
+    click('#next')
+    assert p.input_value('.py-in')=='1'
     p.evaluate('go(11)')
     assert p.inner_text('#tally')=='0'
     click('#step')
@@ -99,8 +129,10 @@ def check(p,url):
     assert '200' in p.input_value('.py-editor textarea')
     for selector in ['#txt','[data-p=download]']:
         with p.expect_download():click(selector)
-    p.evaluate('go(5)')
-    assert p.locator(right+'.hits b').count()==1
+    p.evaluate('go(8)')
+    assert p.locator('.folder .caseCard').count()==8
+    click('#clearCards')
+    assert p.locator('.folder .caseCard').count()==0
     click('#notes')
     click('#close')
     click('#tools')
