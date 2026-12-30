@@ -15,10 +15,5 @@ const pages=[
 ];
 const frames=pages.flatMap((group,k)=>group.map(([title,question],j)=>({title,question,stage:k+1,j})));
 const counting='n = int(input())\n\nfor i in range(1, n+1):\n    print(i)';
-const finder=`n = int(input())
-
-for i in range(1, n+1):
-    if n % i == 0:
-        print(i)`;
 const starters=[finder,'# 读取 n，依次检查每一个候选数，输出因数\n',finder.replace('for i','count = 0\nfor i')+'\n        # 在这里更新 count\n# 在循环结束后打印总数，再试试输入 16'];
 const samples=[[12],[17],[1]];

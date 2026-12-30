@@ -1,0 +1,62 @@
+.build{display:grid;place-items:center;gap:8px;min-height:clamp(170px,32vh,350px);background:radial-gradient(#ccdbef 1px,transparent 1px) 0 0/19px 19px,#f5faff;padding:10px;border-radius:18px;overflow:hidden}
+.build strong{color:#193d77;background:white;border-radius:8px;padding:4px}
+.pile{display:flex;gap:5px;justify-content:center;flex-wrap:wrap;max-width:84%}
+.pile i,.build .array span:empty:not(.extra){background:var(--tile,#2374e9)}
+.pile i{width:clamp(22px,3vw,54px);aspect-ratio:1;border-radius:21%;box-shadow:inset 0 -4px #11377133;transform:rotate(8deg)}
+.pile i:nth-child(3n){transform:rotate(-12deg) translateY(5px)}
+.hits b,.pairs b{padding:5px 10px;border-radius:9px;background:#e7effe;color:#1244ac}
+.hits b{background:#cdf6ed;color:#075c56}
+.scrollTable{overflow:auto}
+.scrollTable table{border-collapse:collapse;width:100%;text-align:center}
+.scrollTable th{color:#204e90;background:#edf4fd}
+.scrollTable :is(td,th){padding:10px;border-bottom:1px solid #d5e5fa}
+.identities{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.identities strong{font-size:4em;color:#175bee}
+.identities .hits{justify-content:start}
+.countBox{background:#e7f3ff;color:#154ca6;border-radius:22px;display:flex;align-items:center;justify-content:space-around;font-size:1.45em;gap:8px;padding:14px}
+.countBox strong{background:#1761de;color:white;min-width:1.65em;text-align:center;line-height:1.65;border-radius:20%;font-size:2.5em}
+.route{display:grid;justify-items:center;gap:10px;text-align:center}
+.route [id^=branch]{display:flex;align-items:center;justify-content:space-between;background:#eff5ff;padding:1em;border-radius:16px;width:min(100%,35em);gap:12px}
+.route [id].taken{background:#cbf6e6;color:#035946;animation:appearTile .4s ease-out}
+.route [id].skipped{background:#ffe8c5;color:#834600}
+.route .skipped span{text-decoration:line-through}
+#startNode{color:#1555bc;font-size:1.32em;font-weight:700}
+#numbers{flex-wrap:wrap}
+#trace{font-size:clamp(14px,1.4vw,26px)}
+@media(max-width:760px){
+ .identities{grid-template-columns:1fr}
+ .scrollTable :is(td,th){min-width:4em;padding:6px 3px}
+}
+.review small{color:#1255bf;font-weight:bold}
+.review h2{margin:.7em 0}
+.review pre{background:#112955;color:white;padding:1em;border-radius:14px;white-space:pre-wrap;line-height:1.6}
+.review button{display:block;text-align:left;margin:.65em 0;width:100%;white-space:normal}
+.review p,.filing details p{color:#075c56}
+.tree{overflow-x:auto;background:radial-gradient(#ccdbef 1px,transparent 1px) 0 0/20px 20px,#f6faff;border-radius:16px;margin:12px 0}
+.tree svg{display:block;width:100%;max-height:34vh}
+@media(prefers-reduced-motion:no-preference){
+ .leaf{animation:grow .35s ease-out}
+ @keyframes grow{from{opacity:0;transform:translateY(-12px)}}
+}
+#candidates{margin-bottom:1em}
+#activity form{display:flex;flex-wrap:wrap;gap:6px}
+.build{grid-template-columns:minmax(0,1fr)}
+.filing .row{gap:.55em}
+.filing .caseCard,.cardGhost{display:grid;place-items:center;min-width:2.6em;min-height:2.75em;font-weight:800;font-size:1.16em;color:#144cad;background:white;border:2px solid #aec8ef;box-shadow:0 3px 0 #bed6f4;touch-action:none;user-select:none;cursor:grab;padding:.3em}
+.caseCard[aria-pressed=true]{background:#195fe2;color:white;border-color:#0a47b6}
+.folder{background:#f0f6ff;border:2px dashed #92baf5;border-radius:16px;min-height:10em;padding:10px;cursor:pointer}
+.folder:nth-child(2){background:#effbf8;border-color:#60b8a5}
+.folder:nth-child(3){background:#fff8eb;border-color:#e8b050}
+.folder.over{outline:4px solid #175bee}
+.folder .slot{width:100%;font-size:1.12em;font-weight:700;background:transparent;border:none;white-space:normal;box-shadow:none}
+.folder .row{margin:12px 0}
+#feedback{text-align:center;font-weight:bold;color:#134ea9}
+#evidence{text-align:center}
+#evidence .tree{max-width:630px;margin:12px auto}
+#meter{margin-top:12px}
+@media(max-width:760px){
+ .filing .identities{gap:8px;grid-template-columns:repeat(3,minmax(0,1fr))}
+ .folder{padding:3px}
+ .folder .slot{padding:5px;font-size:13px;min-height:4.4em}
+ .filing .caseCard{font-size:15px}
+}
