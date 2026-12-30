@@ -1,0 +1,76 @@
+#activity>.row,.sheet>.row{margin:12px 0 18px}
+.center{text-align:center}
+#activity h2{font-size:1.35em}
+.sheet summary{cursor:pointer}
+.sheet details p{color:#095f55}
+#parts{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+#parts button,.big button,.tray button{font-size:clamp(22px,2.35vw,42px);font-weight:750;padding:.55em .85em;box-shadow:0 4px #d1e3ff}
+.big button{touch-action:none}
+.tray{border:2px dashed #96bbe9;background:#f0f6ff;border-radius:20px;padding:12px;min-height:7em}
+#tray button,.chips b{background:#d0f8ea;color:#065c49;border:1px solid #5bceb5;box-shadow:0 3px #64c9b2}
+.chips{gap:10px;min-height:3em}
+.chips b{padding:.3em .68em;font-size:1.35em;border-radius:12px}
+#tip,.readout,#endResult{color:#144ca7;font-size:1.23em;text-align:center;font-weight:700}
+.routes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.routes .sheet{padding:15px}
+.canvas .node.hit,.tray button.hit{color:#056447;background:#c9f7e3;opacity:1}
+.canvas .node.checking,.tray button.checking{color:#703100;background:#ffc167;border-color:#eb8f29}
+.canvas span.node.tested{color:#485875;background:#dfe5ed}
+.canvas .node,.tray button.tested{background:#d9eaff;color:#1245a0}
+.canvas button.node{cursor:pointer}
+.canvas .branch .node{font-size:1.18em;font-weight:bold}
+.routes .branch{min-width:60px}
+.routes .branch .node{min-width:44px;margin:0 3px}
+.routes .canvas{min-height:275px}
+#ladder{width:max-content;margin:10px auto;font:bold 1.65em/1.7 monospace}
+#ladder div{display:grid;grid-template-columns:2em 3em}
+#ladder b{color:#087763}
+#ladder span{border:solid #2852a1;border-width:0 0 2px 2px}
+#ladder strong{display:block;margin-left:2em;width:3em}
+.bundles{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:2em auto;max-width:780px}
+.bundles span{display:flex;gap:5px;border:2px solid #8cbafa;padding:9px;border-radius:12px}
+.bundles i{width:1.15em;height:1.15em;background:#1762ee;border-radius:50%}
+.bundles .extra{border-color:#f7bc69}
+.extra i{background:#f7a441}
+.operator{background:#eff5ff;font-size:1.25em;padding:.85em;border-radius:15px}
+pre:not(.python pre){border-radius:14px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere;background:#102858;color:white;padding:1em}
+#lines{padding:12px 0;margin:0;font-size:clamp(14px,1.22vw,25px)}
+#lines span{display:block}
+#lines em{display:inline-block;text-align:center;width:2.5em;font-size:.83em;opacity:.7}
+#lines .lit,.operator.lit{background:#ffdf90;color:#603900;font-weight:bold}
+#message{padding:14px;border-radius:14px;color:#794010;background:#fff3cc;font-weight:700;margin-top:14px}
+.variables{display:flex;gap:8px}
+.variables div{flex:1;background:#eaf3ff;color:#1149a6;border-radius:16px;text-align:center;padding:12px 4px}
+.variables b{display:block;font-size:1.9em}
+#controls .row{margin:6px 0}
+#warning{color:#a1361d}
+@media(prefers-reduced-motion:no-preference){
+ .pod{animation:openPod .5s calc(var(--k)*.11s) backwards}
+ .fork{animation:openPod .32s}
+ @keyframes openPod{from{opacity:0;transform:translateY(-10px)}}
+}
+@media(max-width:840px){
+ .two,.routes{grid-template-columns:minmax(0,1fr)}
+ #parts{grid-template-columns:repeat(3,1fr)}
+ .lesson .sheet{padding:12px}
+ #parts button,.big button,.tray button{padding:.45em .65em}
+ .canvas .branch{min-width:54px}
+ .lesson input{width:4.5em}
+}
+#activity>.sheet:has(#lines){padding:12px 18px}
+#activity>.sheet:has(#lines)>.row{margin:0 auto 10px}
+#activity .two>div{min-width:0}
+#activity #lines{font-size:clamp(14px,min(1.28vw,2.15vh),23px);line-height:1.42}
+#activity #output{margin:6px auto}
+@media(min-width:841px) and (max-height:850px){
+ .lesson{padding:1vh 3vw}
+ .lesson .heading{margin-bottom:8px}
+ .lesson .row{gap:7px}
+ .lesson .routes .canvas{margin:6px 0;padding:5px 0;min-height:240px}
+ .routes .canvas .node{height:35px}
+ .routes .chips{margin:8px 0 0}
+ .lesson .routes h2{margin-bottom:5px}
+ #activity>.row{margin:8px 0}
+ #lines+div p{margin:8px 0}
+ .lesson .center{padding:14px}
+}

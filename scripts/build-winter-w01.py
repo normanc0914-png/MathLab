@@ -2,7 +2,7 @@
 from pathlib import Path
 import base64,json,re,sys
 lesson=sys.argv[2] if len(sys.argv)>2 else 'w01'
-if lesson not in ('w01','w02','w03','w04'): raise ValueError(lesson)
+if lesson not in ('w01','w02','w03','w04','w05'): raise ValueError(lesson)
 d=Path('labs/winter')/lesson
 lab=Path('tools/python')
 vendor=lab/'pyodide-0.27.7'
