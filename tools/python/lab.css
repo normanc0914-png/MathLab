@@ -1,0 +1,21 @@
+.python{background:white;border:1px solid #d7e4fe;border-radius:20px;padding:12px 18px}
+.py-panes{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:16px}
+.py-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:6px 0}
+.py-bar [role=status]{font-size:15px;color:#365887}
+.python .py-bar button{font-size:16px;padding:5px 11px}
+.python [data-p=run]{background:#1655e5;color:white}
+.python [data-p=run]:hover{background:#103fbf;color:white}
+.py-editor{position:relative;height:clamp(235px,35vh,480px);background:#102653;color:white;border-radius:12px;overflow:hidden}
+.python .py-editor :is(pre,textarea){position:absolute;inset:0 0 0 3em;width:calc(100% - 3em);height:100%;box-sizing:border-box;resize:none;white-space:pre;overflow:auto;border:0;margin:0;padding:12px 8px;font:clamp(15px,1.3vw,26px)/1.65 Consolas,monospace;tab-size:4;letter-spacing:normal;font-variant-ligatures:none;border-radius:0;background:transparent}
+.python .py-editor pre{pointer-events:none;scrollbar-width:none}
+.python .py-editor textarea{color:transparent;caret-color:white}
+.python .py-editor textarea:focus{outline:2px solid #56c5fd;outline-offset:-3px}
+.python pre.py-lines{left:0;width:3em;text-align:right;color:#94addb;background:#0b1f40}
+.py-color .comment{color:#abc5da}
+.py-color .keyword{color:#ffbf77}
+.py-color .string{color:#78edcb}
+.python .py-in,.py-out,.py-err{width:100%;font:inherit;font-family:monospace;white-space:pre-wrap;overflow-wrap:anywhere;padding:8px;margin:4px 0;border-radius:10px;max-height:28vh;overflow:auto}
+.py-out{min-height:70px;background:#edf5ff}
+.py-err{background:#ffefea;color:#8b2016}
+.py-err:empty{display:none}
+@media(max-width:850px){.py-panes{grid-template-columns:100%}.python{padding:6px}.python .py-bar button{font-size:14px}}

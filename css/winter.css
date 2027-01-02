@@ -1,0 +1,134 @@
+.camp .bar{justify-content:space-between}
+.camp main{padding:4vh 0}
+.banner{border-radius:28px;background:radial-gradient(circle at 85% 20%,#2b96df,transparent 40%),linear-gradient(110deg,#112f73,#2055d1);color:white;padding:5vh 4vw;margin-bottom:28px}
+.banner h1{font-size:clamp(28px,3.4vw,60px);margin:12px 0}
+.banner p{color:#def1ff;font-size:19px}
+.syllabus{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px;margin-top:16px}
+.syllabus>*{display:flex;align-items:center;justify-content:space-between;padding:24px 18px;border-radius:18px;background:white;color:#607391;border:1px solid #deebfa}
+.syllabus a{background:#175bef;color:white;grid-column:1/-1;font-size:clamp(15px,2vw,24px)}
+.syllabus a:hover{background:#144ac2}
+.winter-cover{grid-template-columns:1fr 1fr;padding:3vh 6vw;gap:2vw;background:linear-gradient(115deg,#fff 10%,#eef8ff 60%,#cee9ff)}
+.winter-cover .row{justify-content:flex-start;margin-top:4vh}
+.winter-cover .primary{font-size:clamp(18px,1.65vw,30px);padding:.76em 1.6em;box-shadow:0 10px 20px #1052c52c}
+.winter-cover p{color:#36527b;font-weight:600;font-size:clamp(18px,1.68vw,32px)}
+.winter-cover h1{font-size:clamp(36px,6.1vw,120px);line-height:1.2;margin:3vh 0}
+.winter-cover small{display:block;color:#175bee;font-size:.48em;margin-bottom:10px}
+.snow{position:relative;isolation:isolate;display:grid;place-items:center;padding:10% 3% 3%;background:radial-gradient(white 2px,transparent 3px) 0 0/38px 46px,linear-gradient(#79caff,#d9f2ff);border-radius:48% 48% 30% 30%;box-shadow:inset 0 0 0 8px #ffffff75;overflow:hidden}
+.snow:before,.snow:after{content:"";position:absolute;bottom:-16%;left:-10%;width:125%;height:54%;background:#fff;border-radius:50%;z-index:-1;transform:rotate(8deg)}
+.snow:after{bottom:4%;background:#eefaff;transform:rotate(-15deg);z-index:-2}
+.basket{width:58%;position:relative;padding-bottom:8%;margin-bottom:4%}
+.basket>div{display:grid;grid-template-columns:repeat(4,1fr);gap:0 4%}
+.basket svg{width:100%;filter:drop-shadow(0 3px 2px #20386425)}
+.basket:after{content:"";position:absolute;bottom:0;left:-4%;width:108%;height:20%;border-radius:6px 6px 24px 24px;background:repeating-linear-gradient(95deg,#d07935 0 5%,#f3a64b 5% 10%);border-top:8px solid #ffa935;box-shadow:0 6px 12px #89552a22}
+.kids{display:flex;gap:4%;width:90%;justify-content:center}
+.kids svg{width:29%;filter:drop-shadow(0 6px 3px #618dc033)}
+.lesson{display:block;padding:2vh 4vw;font-size:clamp(16px,1.28vw,26px)}
+.heading,.sheet,#controls{margin-bottom:14px}
+.heading{display:flex;justify-content:space-between;align-items:center;gap:1em}
+.heading small{color:var(--blue);font-weight:bold}
+.heading h1{font-size:clamp(26px,2.45vw,51px);margin:3px 0}
+.heading p{font-size:clamp(18px,1.6vw,32px);max-width:63%;font-weight:bold}
+#activity{max-width:1600px;margin:auto}
+.lesson p{font-size:1.12em}
+.lesson :is(button,input,textarea){padding:.42em .78em;font:inherit;border-radius:11px}
+.lesson :is(input,textarea){color:inherit;max-width:100%;background:#f7faff;border:1px solid #c4d6ee}
+.lesson input{width:5.4em}
+.lesson .primary:hover,.winter-cover .primary:hover{background:#1248bd;color:white}
+.presets,.modes{margin:10px auto}
+.presets button{font-size:.92em;padding:4px 12px}
+#error,#saved{text-align:center;color:#a23e20}
+.pool,.sheet,.groups,.people button{background:white;border:1px solid #dce8f8;border-radius:20px;box-shadow:0 10px 25px #19437a08}
+.pool{padding:14px;text-align:center;margin:12px auto}
+.pool>div,.people span,.pack span{display:flex;flex-wrap:wrap;justify-content:center;gap:3px}
+.pool svg{width:clamp(34px,4.6vw,85px)}
+.pool:has(svg:nth-child(25)) svg{width:30px}
+.people,.groups{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.people button{width:clamp(170px,20vw,380px);flex-direction:column;color:#173972}
+.people button:disabled{opacity:1}
+.people button svg{width:clamp(60px,7vw,135px);stroke:none}
+.people span svg{width:30px}
+.people.compact button{width:130px;padding:6px;font-size:15px}
+.people.compact button>svg{width:45px}
+.feedback,.report,#equation,#insight{text-align:center;color:#1750ab}
+.groups{padding:3vh 2vw;min-height:30vh;align-items:center}
+.pack{padding:12px;border:2px solid #7aa9ff;background:#edf4ff;border-radius:14px;text-align:center;max-width:100%}
+.pack i{width:clamp(26px,3vw,52px);aspect-ratio:1;border-radius:6px;background:#3278f8;box-shadow:inset 0 -4px #193b7524}
+.dense .pack{padding:5px;font-size:14px}
+.dense i{width:22px}
+.rest{background:#fff4db;border-color:#ffb239}
+.rest i{background:#ffad27}
+.report{gap:1em;margin-top:20px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.sheet{padding:clamp(14px,2vw,36px);min-width:0}
+.sheet h2{margin:0 0 .6em}
+.sheet details{border-top:1px solid #d7e4f3;padding:.85em 0;margin-top:10px}
+.sheet summary{font-size:1.15em}
+#matrix{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+#matrix button[aria-pressed=true],.modes button[aria-pressed=true]{background:#165bea;color:white}
+.practice input{width:7em}
+.practice pre,#editor{background:#102653;color:#e0f4ff;white-space:pre-wrap;overflow-wrap:anywhere;font:clamp(15px,1.28vw,26px)/1.65 monospace;border:0;border-radius:14px;padding:1em}
+#editor{height:16em;white-space:pre;tab-size:4}
+.sheet textarea{width:100%;resize:vertical}
+.test,.test label{display:flex;align-items:center;gap:8px;margin:8px 0;flex-wrap:wrap}
+.test label,.test input{flex:1}
+.test input{min-width:6em}
+.sheet label{display:block}
+#position{text-align:center}
+@media(max-width:900px){
+ .winter-cover,.two{grid-template-columns:100%}
+ .winter-cover{justify-items:center;padding:4vw;text-align:center}
+ .winter-cover .row{justify-content:center;margin-top:12px}
+ .winter-cover h1{margin:10px}
+ .snow{width:min(80vw,46vh);padding:5%}
+ .heading{display:block}
+ .heading p{max-width:none;margin:4px 0}
+ .lesson{padding:12px}
+ .people button{width:43%}
+}
+@media(max-width:520px){
+ .lesson button{font-size:14px}
+ .lesson #matrix button{padding:6px}
+ .people button{font-size:15px}
+ .sheet{padding:12px}
+ .test input{width:8em}
+ #position span{font-size:11px}
+ .practice pre,#editor{font-size:14px}
+}
+
+.jump{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.jump button{font-size:14px;padding:5px 8px;color:#305889}
+#preload{color:#145ee0;background:#ebf4ff;font-size:15px}
+.pool svg,.manual .rest i{cursor:grab;touch-action:none;user-select:none}
+.activity .moving,.lesson .moving{position:fixed;width:42px;height:42px;pointer-events:none;transform:translate(-50%,-50%);z-index:5;background:#faab2b;border-radius:9px;opacity:.8}
+.lesson svg.moving{background:none}
+.pack>svg{width:54px;display:block;margin:auto}
+.pack b{display:block;margin-bottom:6px}
+.morph i{background:transparent;box-shadow:none;transition:background .65s;display:grid}
+.morph i svg{width:100%;transition:opacity .6s,transform .6s}
+.converted i{background:#3278f8}
+.converted .rest i{background:#ffad27}
+.converted i svg{transform:scale(.5);opacity:0}
+.manual .pack span{min-height:20px}
+.manual .pack{min-width:90px}
+.manual .pack:not(.rest) i{cursor:pointer}
+.manual .pack:hover{border-color:#175bef}
+.single{max-width:1000px;margin:auto}
+.equation{display:grid;grid-template-columns:25fr 40fr 35fr;gap:18px;align-items:center;text-align:center}
+.equation .groups,.sheet .groups,.cue .groups{min-height:0;padding:18px 6px;margin-top:12px;background:#f3f8ff}
+.equation h2{margin:12px 0;color:#185cf1}
+.equation button{margin:auto}
+.fruit{display:flex;justify-content:center;flex-wrap:wrap}
+.fruit svg{width:min(16%,48px)}
+.record{display:flex;justify-content:space-between;gap:8px;padding:6px;border-bottom:1px solid #d7e5fa;flex-wrap:wrap}
+.giant{text-align:center}
+.giant svg{width:33%;vertical-align:middle}
+.giant strong{font-size:clamp(32px,4vw,90px);vertical-align:middle}
+.cue{text-align:center;margin-bottom:10px}
+#runs pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:16px;background:#eff7ff;padding:12px}
+#lab+.sheet{margin-top:12px}
+#batch{background:#175bef;color:white}
+@media(max-width:850px){.equation{grid-template-columns:100%}.fruit svg{width:32px}header{flex-wrap:wrap}#preload{font-size:12px}.pack>svg{width:38px}}
+@media(prefers-reduced-motion:reduce){.morph i,.morph i svg{transition:none}}
+
+#pyNotice{padding:10px 4vw;background:#fff3dc;color:#813500;overflow-wrap:anywhere}
+.python [role=status]{overflow-wrap:anywhere;max-width:100%}

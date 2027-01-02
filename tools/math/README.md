@@ -1,6 +1,6 @@
 # MathLab 数学工具箱
 
-[自由工具箱](demo.html)提供六个工具。默认进入图形切割，也可在地址末尾加 #cut、#geometry、#fractions、#counter、#line、#area。当前版本移除了工具箱的题目、判题和教师答案接口。旧版作品可继续读取，忽略旧的题号。原有课程页独立运行。
+[自由工具箱](demo.html)提供七个工具。默认进入图形切割，也可在地址末尾加 #cut、#geometry、#fractions、#counter、#line、#area、#poly。当前版本移除了工具箱的题目、判题和教师答案接口。旧版作品可继续读取，忽略旧的题号。原有课程页独立运行。
 
 ## 图形切割
 
@@ -54,3 +54,7 @@
 ## 复测
 
 在根目录执行 node tests/math-tools.cjs 和 python -B tests/math_tools_browser.py。后者沿用仓库已有的 Playwright、Chromium 和本地子目录服务器。可用 python -m http.server 8765 在浏览器访问 /tools/math/demo.html。
+
+## 多连块
+
+打开[自由工作台](demo.html#poly)。使用原工具箱脚本后，再加载 poly.js、poly-board.js 及样式 poly.css。用 `MathLabTools.create(host, 'poly', options)` 嵌入。[课程配置、存储与接口](../../docs/lesson02.md)
